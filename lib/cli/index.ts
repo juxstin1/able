@@ -1,0 +1,78 @@
+// Command registry for the `able` CLI. Argument parsing lives in each command, inside the daemon.
+import { parseArgs } from "./args.js";
+import { status, track, params, clips } from "./inspect.js";
+import { get, set, tune, raw } from "./edit.js";
+import { newTrack, load } from "./tracks.js";
+import { gen, notes } from "./notes.js";
+import { fire, play, stop, tempo, levels } from "./transport.js";
+import type { Command } from "./types.js";
+
+const batchCmd: Command = {
+  summary: "run many commands in one request: stdin = JSON array of argv arrays",
+  usage: `echo '[["tempo","124"],["track","Bass"]]' | able batch [--keep-going]\n       an element may also be {"argv": [...], "stdin": <json>} to feed a notes command`,
+  async run(args, ctx) {
+    const p = parseArgs(args, ["keep-going"]);
+    if (!ctx.stdin?.trim()) throw new Error(this.usage);
+    const list = JSON.parse(ctx.stdin) as unknown[];
+    if (!Array.isArray(list)) throw new Error("batch input must be a JSON array");
+    const out: unknown[] = [];
+    for (const item of list) {
+      const { argv, stdin } = Array.isArray(item) ? { argv: item as string[], stdin: null } : (item as { argv: string[]; stdin?: unknown });
+      try {
+        out.push(await ctx.exec(argv.map(String), stdin === undefined || stdin === null ? null : typeof stdin === "string" ? stdin : JSON.stringify(stdin)));
+      } catch (e) {
+        out.push({ error: (e as Error).message });
+        if (!p.flags["keep-going"]) throw Object.assign(new Error(`step ${out.length - 1} ("${argv.join(" ")}") failed: ${(e as Error).message}`), { partial: out });
+      }
+    }
+    return out;
+  },
+};
+
+const GRAMMAR = `Paths (for get / set)
+  path  = step ("." step)*        step = name | name[ref]
+  ref   = exact name (trimmed), else a 0-based index. Escape ] and \\ with a backslash.
+  root  = song (optional: "track[0]" means "song.track[0]")
+  song     -> track[ref] return[ref] scene[ref] master
+  track    -> device[ref] slot[N] arr[ref] mixer          (arr = Arrangement clip)
+  scene    -> slot[N]          slot -> clip          device -> param[ref]
+  mixer    -> volume panning send[N]                      (all params)
+  Any LAST step that is not a child is a property:
+    song.tempo   track[Bass].mute   scene[2].name   track[Bass].slot[3].clip.name
+    track[0].device[Operator].param[Filter Freq].value   master.device[Limiter].param[Gain].value
+    track[Bass].mixer.volume.value
+  A path ending on an object (track, device, param) prints its summary.
+  set: param .value accepts "40%" = 40% of min..max. Other values are JSON (1, true, "x") or bare text; .name is always text.
+Numbers: paths and --slot are 0-based. fire / --scene / --bar are 1-based, as in scripts/.`;
+
+const COMMANDS: Record<string, Command> = {
+  status, track, params, get, set, tune, "new-track": newTrack, load, notes, gen, clips, fire, play, stop, tempo, levels, batch: batchCmd, raw,
+  help: {
+    summary: "this list; `able help <command>`; `able help paths`",
+    usage: "able help [command|paths]",
+    async run(args) {
+      const topic = args[0];
+      if (topic === "paths") return GRAMMAR;
+      if (topic) {
+        const c = COMMANDS[topic];
+        if (!c) throw new Error(`no command "${topic}"`);
+        return `${c.summary}\n${c.usage}${c.help ? "\n" + c.help : ""}`;
+      }
+      const w = Math.max(...Object.keys(COMMANDS).map((k) => k.length));
+      const lines = Object.entries(COMMANDS).map(([k, c]) => `  ${k.padEnd(w)}  ${c.summary}`);
+      return [
+        "able - drive Ableton Live from one fast command. Output is JSON; errors go to stderr, exit 1.",
+        "",
+        ...lines,
+        `  ${"daemon".padEnd(w)}  daemon status | stop | restart   (the daemon starts itself on first use)`,
+        "",
+        GRAMMAR,
+        "",
+        "Live-needing commands run through one daemon holding one connection. gen/help never touch Live.",
+        "Install remote-script/patch-batch.py once (then toggle AbletonJS) for one-tick batching; without it everything works, slower.",
+      ].join("\n");
+    },
+  },
+};
+
+export const lookup = (name: string | undefined): Command | undefined => (name && Object.hasOwn(COMMANDS, name) ? COMMANDS[name] : undefined);

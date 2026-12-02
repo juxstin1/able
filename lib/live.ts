@@ -6,8 +6,12 @@ import { join } from "node:path";
 const SERVER_PORT_FILE = join(tmpdir(), "ableton-js-server.port");
 const CONNECT_MS = 5000;
 
-/** Open a connection, run fn, always close. Live must have the AbletonJS control surface enabled. */
-export async function withLive<T>(fn: (live: Ableton) => Promise<T>): Promise<T> {
+/**
+ * Open a connection to Live and return it; the caller closes it. Live must have the AbletonJS
+ * control surface enabled. withLive wraps this for one-shot scripts; the `able` daemon keeps one
+ * open for its whole life. `connectMs` shortens the wait for a Live that is not answering.
+ */
+export async function connect(connectMs = CONNECT_MS): Promise<Ableton> {
   // ableton-js start() waits FOREVER for the server port file before its own timeout even
   // arms - so a dead Remote Script hangs every call silently. Fail fast instead.
   if (!existsSync(SERVER_PORT_FILE)) {
@@ -28,8 +32,8 @@ export async function withLive<T>(fn: (live: Ableton) => Promise<T>): Promise<T>
           // The port file outlives Live. If Live restarted and AbletonJS has not started, the file is
           // stale and nothing answers - say so rather than leaving a bare timeout.
           const since = statSync(SERVER_PORT_FILE).mtime.toLocaleTimeString();
-          rej(new Error(`No answer from Live in ${CONNECT_MS}ms. AbletonJS last started at ${since} - if Live restarted since, toggle the AbletonJS control surface off/on.`));
-        }, CONNECT_MS);
+          rej(new Error(`No answer from Live in ${connectMs}ms. AbletonJS last started at ${since} - if Live restarted since, toggle the AbletonJS control surface off/on.`));
+        }, connectMs);
       }),
     ]);
   } catch (e) {
@@ -38,6 +42,12 @@ export async function withLive<T>(fn: (live: Ableton) => Promise<T>): Promise<T>
   } finally {
     clearTimeout(timer);
   }
+  return live;
+}
+
+/** Open a connection, run fn, always close. */
+export async function withLive<T>(fn: (live: Ableton) => Promise<T>): Promise<T> {
+  const live = await connect();
   try {
     return await fn(live);
   } finally {
