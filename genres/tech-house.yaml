@@ -1,0 +1,325 @@
+id: tech-house
+name: Tech House
+also: [rolling tech house, minimal tech]
+artists: [Fisher, John Summit, Chris Stussy, Chris Lake]
+bpm: [126, 130]
+swing: { amount: [0.52, 0.58], grid: 16, note: "Less swing than garage/old-school house (Silva Bumpa: techy modern tunes use less). Swing is set by ear in the tutorials; keep shakers close to straight, put the swing on ghost hits." }
+summary: >
+  Four-on-the-floor with a hat on the offbeat, clap on every other beat, layered shaker/percussion loops,
+  and a rolling mono bassline in minor, sidechained so the kick stays on top. The hook is minimal: a chopped vocal
+  or a short melody that does not overshadow the drums. Built from 8-bar blocks behind a long DJ intro.
+  Fisher and John Summit specifics are NOT sourced here - see sources note in the report.
+
+drums:
+  kick:
+    want: { decay: short, punch: punchy, sub: some }
+    tags: ["Drums|Kick", "Character|Punchy"]
+    pattern: "every quarter note; tune to the key; sources disagree on tail length (short and punchy vs boomy) - his keeps are the 909 and the AG Techno door-slam kick"
+    claims: [tech-kick-4x4, tech-kick-short, tech-kick-boomy, tech-kick-tuned]
+  clap:
+    want: { decay: short, punch: snappy }
+    tags: ["Drums|Clap"]
+    pattern: "every other beat (2 and 4); a ghost clap 6 dB quieter on the 16th after the last clap"
+    claims: [tech-clap]
+  chat:
+    want: { decay: short, brightness: bright }
+    tags: ["Drums|Hihat|Closed Hihat"]
+    pattern: "offbeat closed hat on a 16th grid, with the 1st/2nd/4th 16th of each beat as a rolling closed pattern; high-pass it. His top pick pattern: tech-rolling-16ths"
+    claims: [tech-hat-offbeat]
+  ohat:
+    want: { decay: short, brightness: bright }
+    tags: ["Drums|Hihat|Open Hihat"]
+    pattern: "offbeat, used sparingly for variation"
+    claims: [tech-hat-offbeat]
+  ride:
+    want: { decay: short, brightness: bright }
+    tags: ["Drums|Cymbal|Ride"]
+    pattern: "every beat under the kick (909-style ride) or a shaker/ride filling the highs"
+    claims: [tech-ride, tech-perc-layering]
+  perc:
+    want: { decay: short, tone: noisy }
+    tags: ["Drums|Percussion|Shaker", "Drums|Percussion|Misc Percussion"]
+    pattern: "one or two percussion loops layered, shaker on the same rhythm as the main hat; mix loops with one-shots"
+    claims: [tech-perc-layering, tech-shaker-match]
+  snare:
+    want: { decay: short, tone: noisy }
+    tags: ["Drums|Snare"]
+    pattern: "16th-note snare roll builds into drops"
+    claims: [tech-snare-roll]
+  kits:
+    tags: ["Drums|Drum Kit|Drum Machine Kit"]
+    find: ["ag techno", "909 core", "warehouse", "lo-fi tech", "straight techno"]
+    avoid: ["trap", "boom bap", "big room", "ag techno clap (his bin: clap-ag-techno)"]
+    claims: [tech-perc-layering]
+
+sounds:
+  bass:
+    role: "rolling mono bassline: near-continuous 16ths in the gaps around the kick, saw body + sine sub, low-pass that opens on each note, sidechained"
+    tags: ["Sounds|Bass|Synth Bass", "Character|Sub", "Character|Punchy"]
+    find: ["saturated bass", "sub bass", "fm bass"]
+    devices: [wavetable, operator, drift, analog]
+    key_params: "mono ON, glide 0, saw body 30-40% plus sine sub -1 oct, LP 24 dB with cutoff opening ~200 to ~600-800 Hz per note; minor key (F, F#, G minor); 1-3 note pattern"
+    claims: [tech-rolling-def, tech-bass-saw-sub, tech-bass-filter-env, tech-bass-mono, tech-bass-minor, tech-bass-simple, tech-bass-sidechain]
+  keys:
+    role: "dry percussive stab or atmosphere, filtered above the bass body; minimal"
+    tags: ["Character|Stab", "Sounds|Piano & Keys|Synth Keys", "Sounds|Ambience & FX|Atmosphere"]
+    find: ["stab", "dry pluck"]
+    devices: [wavetable, operator, electric]
+    key_params: "short, dry and percussive then reverb + delay; high-pass so it starts above ~300 Hz; layer a perfect fifth (+7) on the melody"
+    claims: [tech-stab-hpf, tech-stab-dry, tech-hook-minimal]
+  vox:
+    role: "chopped, pitch-shifted vocal phrases locked to the grid; vocals are a huge part of modern tech house"
+    tags: ["Sounds|Voice", "Character|Chopped"]
+    find: ["vocal chop", "vocal phrase"]
+    devices: [simpler, sampler, shifter, nectar-4-pitch]
+    key_params: "short samples, pitch-shifted for texture, chopped on-grid; record or source an original vocal to avoid reusing a known sample"
+    claims: [tech-vocals, tech-hook-minimal]
+  lead:
+    role: "minimal melody that does not overshadow the drums; perfect-fifth layer"
+    tags: ["Sounds|Lead", "Character|Stab"]
+    find: ["lead", "pluck"]
+    devices: [wavetable, operator, drift]
+    key_params: "keep it in the same minor key as the bass; layer +7 semitones"
+    claims: [tech-hook-minimal]
+
+fx_chains:
+  - for: bass
+    nodes:
+      - { ref: wavetable,  slot: source,   note: "saw body ~35% + sine sub -1 oct, mono, glide 0, LP 24 dB envelope-driven (200 -> ~600-800 Hz)" }
+      - { ref: eq-eight,   slot: shape,    note: "HP ~65 Hz on the mid layer, LP ~350 Hz, low shelf off below ~30 Hz" }
+      - { ref: saturator,  slot: shape,    note: "light drive so the rolling band reads on small speakers; keep the sub clean" }
+      - { ref: compressor, slot: dynamics, note: "sidechain from kick, 5-7 dB gain reduction, release ~110 ms (too short = obvious wub-wub pumping)" }
+      - { ref: utility,    slot: bus,      note: "mono" }
+    claims: [tech-bass-saw-sub, tech-bass-sidechain, tech-bass-eq, tech-bass-mono]
+  - for: drums
+    nodes:
+      - { ref: drum-rack,  slot: source }
+      - { ref: eq-eight,   slot: shape,    note: "low shelf off below ~30 Hz; HP the percussion loops; cut ~-4.5 dB around the bass note's fundamental (~98 Hz for G2) on the kick" }
+      - { ref: compressor, slot: dynamics, note: "slower attack so the transient survives while sustain is reduced" }
+    claims: [tech-bass-eq, tech-drum-comp, tech-kick-eq-cut]
+  - for: perc
+    nodes:
+      - { ref: simpler,   slot: source,  note: "percussion one-shots / a kick copy for the percussive layer" }
+      - { ref: eq-eight,  slot: shape,   note: "HP so it stays out of the sub" }
+      - { ref: echo,      slot: space,   note: "1/16, 100% wet on the percussive layer" }
+      - { ref: utility,   slot: bus,     note: "widen so it stands out from the low end" }
+    claims: [tech-perc-layer-delay, tech-perc-layering]
+  - for: vox
+    nodes:
+      - { ref: simpler,   slot: source,  note: "slice, pitch-shift for texture, on-grid" }
+      - { ref: eq-eight,  slot: shape,   note: "HP" }
+      - { ref: echo,      slot: space }
+      - { ref: reverb,    slot: space }
+    claims: [tech-vocals]
+  - for: keys
+    nodes:
+      - { ref: wavetable, slot: source,  note: "dry percussive stab" }
+      - { ref: eq-eight,  slot: shape,   note: "HP so it starts above ~300 Hz" }
+      - { ref: echo,      slot: space }
+      - { ref: reverb,    slot: space }
+    claims: [tech-stab-hpf, tech-stab-dry]
+
+arrangement:
+  bars: "8-bar sections; 32-bar DJ intro; alternate bass-heavy drops with melodic breaks"
+  notes: "Elements swap every 8 bars to keep it moving; minimalist arrangement with the bassline and hook doing the work; 16th snare roll into a drop."
+  claims: [tech-arrangement, tech-snare-roll]
+
+avoid:
+  - "Elaborate bass sound design in place of rhythm and groove"
+  - "Poly bass patches - overlapping notes mud the low end and kill the roll"
+  - "A lead or hook that overshadows the drums"
+  - "Heavy swing on every element (that is garage / old-school house)"
+  - "AG Techno Kit clap (his bin: clap-ag-techno); trap and big-room kicks"
+  - "Using a vocal sample everyone already has - record or flip an original"
+
+claims:
+  - id: tech-tempo
+    text: "Tech house runs about 120-130 BPM; most tutorials sit 125-128, one at 130."
+    sources:
+      - { url: "https://www.edmprod.com/how-to-make-tech-house/", publication: "EDMProd", quote: "Basically for Tech House, you want to go between 125 to 128 BPM." }
+      - { url: "https://samplefocus.com/blog/make-tech-house-track-chris-lake.md", publication: "Sample Focus", quote: "Set the BPM between 120–126 to capture the tech house vibe." }
+      - { url: "https://www.native-instruments.com/de/blogs/blog/tech-house", publication: "Native Instruments", quote: "Stelle zu Beginn dein Projekttempo auf flotte 130 BPM ein." }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-kick-4x4
+    text: "Kick on every quarter note."
+    sources:
+      - { url: "https://www.musicradar.com/how-to/tech-house-groove", publication: "MusicRadar", quote: "Put in a kick on every quarter note." }
+      - { url: "https://www.loopcloud.com/articles/4300-How-To-Make-A-Tech-House-Beat-Bass-Tutorial", publication: "Loopcloud / Loopmasters", quote: "Sequence this with a four-to-the-floor pattern" }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-kick-short
+    text: "The tech house kick is short and punchy to leave room for the bass."
+    sources:
+      - { url: "https://www.musicradar.com/how-to/tech-house-groove", publication: "MusicRadar", quote: "The kick used in this genre tends to be short and punchy, to leave room for the bass." }
+    status: single-source
+    verdict_conflict: null
+  - id: tech-kick-boomy
+    text: "Counterpoint to the short kick: another source wants a boomy tail for club energy. Sources disagree; his keeps include both short 909 and door-slam techno kicks."
+    sources:
+      - { url: "https://www.edmprod.com/how-to-make-tech-house/", publication: "EDMProd", quote: "In Tech House, you want a kick that's got a 'boomy' tail to get that club energy." }
+    status: single-source
+    verdict_conflict: null
+  - id: tech-kick-tuned
+    text: "Tune the kick to the track's key."
+    sources:
+      - { url: "https://samplefocus.com/blog/make-tech-house-track-chris-lake.md", publication: "Sample Focus", quote: "Use a punchy kick tuned to the track’s key (e.g., G for G minor)." }
+    status: single-source
+    verdict_conflict: null
+  - id: tech-kick-eq-cut
+    text: "Cut the kick about -4.5 dB with a bell around 98 Hz to make room for a G2 bassline."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/tutorials/warehouse-rolling-techno-bass/", publication: "Attack Magazine", quote: "make a cut of around -4.5db at around 98Hz with a bell-shaped curve" }
+    status: single-source
+    verdict_conflict: null
+  - id: tech-clap
+    text: "Clap on every other beat, plus a ghost clap 6 dB quieter on the 16th after the last clap."
+    sources:
+      - { url: "https://www.loopcloud.com/articles/4300-How-To-Make-A-Tech-House-Beat-Bass-Tutorial", publication: "Loopcloud / Loopmasters", quote: "adding a 6dB quieter ghost clap on the first sixteenth after the last clap" }
+    status: single-source
+    verdict_conflict: clap-ag-techno
+  - id: tech-hat-offbeat
+    text: "The hat sits on the offbeat between kick and clap on a 16th grid; closed hats on the offbeats, open hats sparingly."
+    sources:
+      - { url: "https://www.edmprod.com/how-to-make-tech-house/", publication: "EDMProd", quote: "We are going to program the hat on the offbeat, which is between the kick and the clap." }
+      - { url: "https://www.musicradar.com/how-to/tech-house-groove", publication: "MusicRadar", quote: "Create a MIDI clip and program the hats on the off-beats using a 1/16 note grid" }
+      - { url: "https://samplefocus.com/blog/make-tech-house-track-chris-lake.md", publication: "Sample Focus", quote: "Layer closed hi-hats on the off-beats and open hi-hats sparingly for variation." }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-ride
+    text: "A ride, ideally the 909 one, plays every beat under the kick."
+    sources:
+      - { url: "https://www.loopcloud.com/articles/4300-How-To-Make-A-Tech-House-Beat-Bass-Tutorial", publication: "Loopcloud / Loopmasters", quote: "Sequence this on every beat under the kick." }
+    status: single-source
+    verdict_conflict: pattern-hat-H06-tech-ride-driver
+  - id: tech-perc-layering
+    text: "Layer one or two percussion loops and mix loops with one-shots; shakers/rides fill the highs, panned for width."
+    sources:
+      - { url: "https://www.edmprod.com/how-to-make-tech-house/", publication: "EDMProd", quote: "Try to use a combination of loops and one-shots. Don't stick to just dragging loops in your projects." }
+      - { url: "https://www.musicradar.com/how-to/tech-house-groove", publication: "MusicRadar", quote: "Layer one or two percussive loops together so that they complement each other." }
+      - { url: "https://samplefocus.com/blog/make-tech-house-track-chris-lake.md", publication: "Sample Focus", quote: "Use shakers or ride cymbals to fill high frequencies. Pan them slightly left and right for width." }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-shaker-match
+    text: "Program the shaker on the same rhythm as the main hat."
+    sources:
+      - { url: "https://www.musicradar.com/how-to/tech-house-groove", publication: "MusicRadar", quote: "Find a shaker sample and program in the same rhythm as the main hat." }
+    status: single-source
+    verdict_conflict: null
+  - id: tech-swing
+    text: "Techy, modern tunes use less swing than old-school garage/house."
+    sources:
+      - { url: "https://www.musicradar.com/music-tech/sometimes-swinging-all-the-elements-of-the-drums-doesnt-make-it-groove-better-breakout-producer-silva-bumpa-on-the-secret-to-creating-sub-bass-and-ukg-rhythms", publication: "MusicRadar", quote: "But if I'm making more of a techy, jacking, modern kind of tune, I'd probably use less swing" }
+    status: single-source
+    verdict_conflict: null
+  - id: tech-snare-roll
+    text: "16th-note snare roll builds ramp up intensity into tech house drops."
+    sources:
+      - { url: "https://www.musicradar.com/how-to/how-to-program-6-different-four-to-the-floor-grooves", publication: "MusicRadar", quote: "especially 16th-note snare roll builds, which are used to ramp up the intensity" }
+    status: single-source
+    verdict_conflict: null
+  - id: tech-drum-comp
+    text: "Compression adds punch by keeping the transient while reducing sustain."
+    sources:
+      - { url: "https://www.musicradar.com/how-to/tech-house-groove", publication: "MusicRadar", quote: "Compression can add more punch by allowing your transient to remain the same volume while reducing the sustain." }
+    status: single-source
+    verdict_conflict: null
+  - id: tech-rolling-def
+    text: "A rolling bassline plays near-continuous 16ths and leaves the kick's slot clear; it is not the sub alone."
+    sources:
+      - { url: "https://theproducerschool.com/blogs/featured-blogs/building-a-rolling-bassline-like-chris-stussy-the-3-note-pattern-that-defines-modern-tech-house", publication: "The Producer School", quote: "Plays 16th notes (or close to continuous 16ths) for most of the bar" }
+      - { url: "https://www.attackmagazine.com/technique/tutorials/warehouse-rolling-techno-bass/", publication: "Attack Magazine", quote: "Leaving the first 16th-note of every beat empty is important to prevent clashing with the kick." }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-bass-saw-sub
+    text: "Rolling bass body is a saw with a sine sub one octave down."
+    sources:
+      - { url: "https://theproducerschool.com/blogs/featured-blogs/building-a-rolling-bassline-like-chris-stussy-the-3-note-pattern-that-defines-modern-tech-house", publication: "The Producer School", quote: "Sub Oscillator: - Sine - Octave: -1" }
+      - { url: "https://samplefocus.com/blog/make-tech-house-track-chris-lake.md", publication: "Sample Focus", quote: "Start with a saw wave for fullness and layer a sine wave an octave lower for sub-bass." }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-bass-filter-env
+    text: "A low-pass filter on a short envelope opens on each note attack (about 200 to 600-800 Hz) for the talking quality."
+    sources:
+      - { url: "https://theproducerschool.com/blogs/featured-blogs/building-a-rolling-bassline-like-chris-stussy-the-3-note-pattern-that-defines-modern-tech-house", publication: "The Producer School", quote: "so the cutoff opens from 200 Hz to around 600 to 800 Hz on each note attack" }
+      - { url: "https://www.loopcloud.com/articles/4300-How-To-Make-A-Tech-House-Beat-Bass-Tutorial", publication: "Loopcloud / Loopmasters", quote: "use a low-pass filter modulated by an envelope with a short decay time" }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-bass-mono
+    text: "The bass must be monophonic with no glide; overlapping notes muddy the roll."
+    sources:
+      - { url: "https://theproducerschool.com/blogs/featured-blogs/building-a-rolling-bassline-like-chris-stussy-the-3-note-pattern-that-defines-modern-tech-house", publication: "The Producer School", quote: "Mono mode ON (this is critical, polyphonic mode kills the rolling feel because overlapping notes muddy the low end)" }
+      - { url: "https://www.loopcloud.com/articles/4300-How-To-Make-A-Tech-House-Beat-Bass-Tutorial", publication: "Loopcloud / Loopmasters", quote: "set it to monophonic to avoid any unwanted overlaps" }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-bass-minor
+    text: "Tech house is generally in a minor key (F, F# or G minor)."
+    sources:
+      - { url: "https://www.edmprod.com/how-to-make-tech-house/", publication: "EDMProd", quote: "Generally, it's a minor key, so usually F minor, F# minor, or G minor will work." }
+      - { url: "https://www.musicradar.com/how-to/tech-house-groove", publication: "MusicRadar", quote: "generally tech house is written in minor keys." }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-bass-simple
+    text: "The bass is about rhythm and groove, not elaborate sound design; one or two notes can work."
+    sources:
+      - { url: "https://www.edmprod.com/how-to-make-tech-house/", publication: "EDMProd", quote: "In Tech House, the bassline is less about crazy sound design and more about the rhythm and groove." }
+      - { url: "https://www.musicradar.com/how-to/tech-house-groove", publication: "MusicRadar", quote: "a simple bassline with one or two notes can work well." }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-bass-sidechain
+    text: "Sidechain the bass to the kick; roughly 5-7 dB gain reduction and a release near 110 ms."
+    sources:
+      - { url: "https://theproducerschool.com/blogs/featured-blogs/building-a-rolling-bassline-like-chris-stussy-the-3-note-pattern-that-defines-modern-tech-house", publication: "The Producer School", quote: "Drop a compressor on your bass channel, sidechain to the kick." }
+      - { url: "https://www.musicradar.com/how-to/tech-house-groove", publication: "MusicRadar", quote: "Sidechain the bass to the kick drum using a compressor" }
+      - { url: "https://www.edmprod.com/how-to-make-tech-house/", publication: "EDMProd", quote: "This will allow the kick to come through even when the bass is playing." }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-bass-eq
+    text: "High-pass the mid bass around 65 Hz, low-pass ~350 Hz, and roll off below ~30 Hz."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/tutorials/warehouse-rolling-techno-bass/", publication: "Attack Magazine", quote: "drag the highpass up to around 65Hz" }
+      - { url: "https://www.musicradar.com/how-to/tech-house-groove", publication: "MusicRadar", quote: "Use an EQ with a low shelf to roll off frequencies below 30 Hz." }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-perc-layer-delay
+    text: "A percussive layer built from a kick copy with a 100% wet 1/16 delay, widened, gives the rolling bass its tick."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/tutorials/warehouse-rolling-techno-bass/", publication: "Attack Magazine", quote: "copy your kick to this channel and then add a 16th-note delay." }
+    status: single-source
+    verdict_conflict: null
+  - id: tech-stab-hpf
+    text: "Filter the chord stab to start above ~300 Hz so it does not fight the bass body."
+    sources:
+      - { url: "https://theproducerschool.com/blogs/featured-blogs/building-a-rolling-bassline-like-chris-stussy-the-3-note-pattern-that-defines-modern-tech-house", publication: "The Producer School", quote: "Chord stab: Should be filtered to start above 300 Hz so it doesn't fight with the bass body." }
+    status: single-source
+    verdict_conflict: sound:stardust-vamp-treated
+  - id: tech-stab-dry
+    text: "A dry, percussive stab-style synth with reverb and delay added is a typical tech house keys/atmosphere layer."
+    sources:
+      - { url: "https://www.native-instruments.com/de/blogs/blog/tech-house", publication: "Native Instruments", quote: "Dieser Sound ist ziemlich trocken und perkussiv" }
+    status: single-source
+    verdict_conflict: null
+  - id: tech-hook-minimal
+    text: "The hook is a catchy vocal or short melody, kept from overshadowing the drums; layer a perfect fifth."
+    sources:
+      - { url: "https://www.musicradar.com/how-to/tech-house-groove", publication: "MusicRadar", quote: "Tech house has a slower BPM than techno, it tends to orbit a catchy hook and have a bassline that grooves." }
+      - { url: "https://www.edmprod.com/how-to-make-tech-house/", publication: "EDMProd", quote: "Finally, I'm going to layer in the perfect fifth (i.e. up 7 semitones from our main melody) to our MIDI notes." }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-vocals
+    text: "Vocals are central; chop short phrases on-grid and pitch-shift for texture."
+    sources:
+      - { url: "https://www.edmprod.com/how-to-make-tech-house/", publication: "EDMProd", quote: "chop up each phrase and drag it perfectly in time with the track" }
+      - { url: "https://samplefocus.com/blog/make-tech-house-track-chris-lake.md", publication: "Sample Focus", quote: "Chop a short vocal sample and pitch-shift it for texture." }
+    status: corroborated
+    verdict_conflict: null
+  - id: tech-arrangement
+    text: "8-bar sections, a typical 32-bar DJ intro, elements swapping every 8 bars, alternating bass-heavy drops and melodic breaks."
+    sources:
+      - { url: "https://www.edmprod.com/how-to-make-tech-house/", publication: "EDMProd", quote: "It's quite typical for Tech House tracks to have a full intro of 32 bars, to make the DJ's job easier when mixing." }
+      - { url: "https://www.native-instruments.com/de/blogs/blog/tech-house", publication: "Native Instruments", quote: "Im weiteren Verlauf des Arrangements wechseln die Elemente alle acht Takte ab, damit der Track spannend bleibt." }
+      - { url: "https://samplefocus.com/blog/make-tech-house-track-chris-lake.md", publication: "Sample Focus", quote: "Minimalist arrangements alternate between bass-heavy drops and melodic breaks." }
+    status: corroborated
+    verdict_conflict: null
+
+sources_checked: 2026-12-02

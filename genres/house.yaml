@@ -1,0 +1,314 @@
+id: house
+name: House
+also: [four-to-the-floor, deep house, jackin house, french house]
+artists: [Fred again.., Bicep, Fisher, John Summit]
+bpm: [122, 126]
+swing: { amount: [0.54, 0.65], grid: 16, note: "50% = straight. Attack: jackin 60-65, deep house 70-80; MusicRadar's classic recipe only nudges the 2nd/4th 16th back a touch. Modern 'techy' house wants less. Start 0.56-0.60." }
+summary: >
+  Four-on-the-floor 909-descended kick, clap on 2 and 4, open hat on every offbeat, closed hats and ghost snares
+  filling the 16ths with swing. Short-tailed kick with a weighty sidechained bass, a repeated chord stab or pad as the main
+  motif, and sliced/pitched vocal samples as hooks. Arrangements build from stripped drums in long DJ-friendly sections.
+
+drums:
+  kick:
+    want: { decay: short, punch: punchy, sub: heavy }
+    tags: ["Drums|Kick", "Character|Punchy"]
+    pattern: "every quarter note; optional quiet ghost kicks between"
+    claims: [house-kick-4x4, house-kick-short, house-kick-layered, house-909-origin]
+  clap:
+    want: { decay: short, punch: punchy }
+    tags: ["Drums|Clap"]
+    pattern: "beats 2 and 4, short reverb; nudge slightly late with track delay"
+    claims: [house-clap-24, house-track-delay]
+  snare:
+    want: { decay: short, tone: noisy }
+    tags: ["Drums|Snare"]
+    pattern: "sparse ghost snares on even 16ths; 16th snare rolls for builds"
+    claims: [house-ghost-notes, house-snare-fills]
+  chat:
+    want: { decay: short, brightness: bright }
+    tags: ["Drums|Hihat|Closed Hihat"]
+    pattern: "closed hat on quarter notes or even 16ths, quieter than the open hat, with ghost hits"
+    claims: [house-ghost-notes, house-swing-range]
+  ohat:
+    want: { decay: short, brightness: bright }
+    tags: ["Drums|Hihat|Open Hihat"]
+    pattern: "every 8th offbeat between the kicks; its length sets the feel (short decay for tight, longer for loose)"
+    claims: [house-ohat-offbeat, house-ohat-length]
+  perc:
+    want: { decay: short, tone: noisy }
+    tags: ["Drums|Percussion|Shaker"]
+    pattern: "shaker or loop mixed quietly; add velocity variation"
+    claims: [house-shaker]
+  kits:
+    tags: ["Drums|Drum Kit|Drum Machine Kit"]
+    find: ["909 core", "707 core", "svensk house", "clubber", "909 flavour"]
+    avoid: ["trap", "big room", "acoustic"]
+    claims: [house-909-origin]
+
+sounds:
+  bass:
+    role: "weighty but simple riff that leaves the kick's space, sidechained; a higher-register percussive layer plus sub; his keep is the FM house pluck-bass, not the default pulse"
+    tags: ["Sounds|Bass|Synth Bass", "Character|Punchy"]
+    find: ["fm house", "sub", "pluck bass"]
+    devices: [operator, wavetable, drift]
+    key_params: "Operator FM, short amp decay, a filter env on the attack; avoid OP_PULSE as shipped (binned 'defaulty'); double the line an octave up with a quieter synth"
+    claims: [house-bass-riff, house-bass-sidechain, house-bass-register, house-bass-double]
+  keys:
+    role: "repeated chord motif: syncopated stabs on minor 7 voicings that skip the drum hits, bright percussive piano or electric piano"
+    tags: ["Sounds|Piano & Keys", "Sounds|Piano & Keys|Synth Keys", "Character|Stab", "Character|Chord"]
+    find: ["piano stab", "electric piano", "chord stab"]
+    devices: [electric, wavetable, operator]
+    key_params: "channel-EQ the lows out, push mids/highs, Utility width up, reverb mix automated up through a build then cut on the drop"
+    claims: [house-chord-motif, house-stab-minor7, house-piano-stab]
+  pad:
+    role: "filtered chord pad as the foundation under vocal loops; his kept builds: Operator saw+square pad and the Stardust Electric 16th-chops chain at stock settings"
+    tags: ["Sounds|Pad", "Character|Evolving", "Character|Soft"]
+    find: ["pad", "warm pad"]
+    devices: [operator, electric, wavetable, analog]
+    key_params: "per his keeps: saw + square parallel stack (operator); Electric into EQ8 > Saturator > Auto Filter > Phaser-Flanger > Compressor > Utility at stock settings"
+    claims: []
+  vox:
+    role: "sliced and pitched vocal-sample hooks; formant shifts; found-sound texture; vocal riff pitched onto chord tones"
+    tags: ["Sounds|Voice", "Character|Chopped"]
+    find: ["vocal chop", "vocal loop"]
+    devices: [simpler, sampler, shifter, nectar-4-pitch, vocalsynth-2]
+    key_params: "Simpler slicing, Gate on so slices do not play out; formant up independent of pitch; pitch the chops onto the key (his keep: pitch has to be part of the chop)"
+    claims: [house-vox-hooks, house-vox-simpler, house-vox-formant, house-vox-fx]
+
+fx_chains:
+  - for: drums
+    nodes:
+      - { ref: drum-rack,  slot: source }
+      - { ref: eq-eight,   slot: shape,    note: "gentle shelf roll-off above ~7.5 kHz on the drum submix; HP the top-drum loop" }
+      - { ref: compressor, slot: dynamics, note: "on the kick: fast attack, auto release, ~4 dB gain reduction" }
+      - { ref: limiter,    slot: master,   note: "to lift overall loudness of the beat" }
+    claims: [house-drum-bus]
+  - for: bass
+    nodes:
+      - { ref: operator,   slot: source,   note: "FM pluck/house bass, short decay, filter env; double an octave up with a quieter layer" }
+      - { ref: eq-eight,   slot: shape,    note: "a couple of cuts so it sits under the stab; HP the upper doubling layer" }
+      - { ref: compressor, slot: dynamics, note: "sidechain from kick, fast attack/release" }
+      - { ref: utility,    slot: bus,      note: "mono under ~120 Hz" }
+    claims: [house-bass-sidechain, house-bass-double]
+  - for: keys
+    nodes:
+      - { ref: electric,   slot: source,   note: "Rhodes/e-piano stab; not the default plucky patch (his 'meh')" }
+      - { ref: eq-eight,   slot: shape,    note: "remove lows, accentuate mids and highs" }
+      - { ref: reverb,     slot: space,    note: "mix automated 0 to 100% across the build, cut hard on the drop" }
+      - { ref: utility,    slot: bus,      note: "width maxed" }
+    claims: [house-piano-stab, house-stab-minor7]
+  - for: pad
+    nodes:
+      - { ref: electric,        slot: source }
+      - { ref: eq-eight,        slot: shape }
+      - { ref: saturator,       slot: shape }
+      - { ref: auto-filter,     slot: shape,    note: "closed 24 dB LP so the 16th chops smear into a pad" }
+      - { ref: phaser-flanger,  slot: shape }
+      - { ref: compressor,      slot: dynamics, note: "hard knee; the whole keep is this chain at STOCK settings, dialling it in the textbook way made it worse" }
+      - { ref: utility,         slot: bus }
+    claims: []
+  - for: vox
+    nodes:
+      - { ref: simpler,          slot: source,   note: "slice mode, one chop per key, Gate on" }
+      - { ref: eq-eight,         slot: shape,    note: "HP ~200 Hz on chops" }
+      - { ref: compressor,       slot: dynamics, note: "moderate - the 'heavy compression' variant is in conflict with his binned treated chops" }
+      - { ref: chorus-ensemble,  slot: space }
+      - { ref: echo,             slot: space }
+      - { ref: reverb,           slot: space,    note: "automate send per section rather than a static level" }
+    claims: [house-vox-fx, house-vox-reverb-auto]
+
+arrangement:
+  bars: "8-bar A/B sections; intro/outro 16-32 bars of drums"
+  notes: "Intro > build-up > first breakdown > main A/B > second breakdown > main A/B > outro. Keep chords, complex bass and vocal hooks out of intro/outro so DJs can blend. Breakdowns cut kick and/or bass and lead back in with a vocal hook or stab; swap piano for a pad to vary a repeat. Open and close with stripped drums and add layers."
+  claims: [house-arrangement]
+
+avoid:
+  - "Boom-bap or trap kits (his bin: boombap, kick-big-room)"
+  - "The default Operator pulse bass and default Electric pluck patch (his bin / meh: sound:operator-pulse, sound:electric-default)"
+  - "Uniform LFO tremolo gating a drone as a 'Bicep gate' (his bin: sound:chop-a-gate)"
+  - "Re-dialling the French-house pad chain 'by the book' (his bin: sound:stardust-vamp-treated)"
+  - "Long boomy kick tails that fight the bass"
+  - "Chords or vocal hooks in the first and last bars of a DJ intro/outro"
+
+claims:
+  - id: house-tempo
+    text: "House sits roughly 115-130 BPM; his 122-126 is inside it."
+    sources:
+      - { url: "https://musicradar.com/news/house-music-2023", publication: "MusicRadar", quote: "usually between 115 and 130" }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/simple-jackin-house/", publication: "Attack Magazine", quote: "120-125bpm" }
+    status: corroborated
+    verdict_conflict: null
+  - id: house-kick-4x4
+    text: "The house kick is four-on-the-floor, the heart of the genre; ghost kicks can add bounce."
+    sources:
+      - { url: "https://www.musicradar.com/news/beat-building-how-to-make-classic-house", publication: "MusicRadar", quote: "Start with a quantised KICK pattern on all quarter notes" }
+      - { url: "https://www.izotope.com/en/learn/9-tips-for-producing-and-mixing-house-music.html", publication: "iZotope", quote: "The kick drum is the heart of house music." }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/simple-jackin-house/", publication: "Attack Magazine", quote: "The kick plays a four-to-the-floor pattern with added ghost notes to give a bouncy groove." }
+    status: corroborated
+    verdict_conflict: null
+  - id: house-kick-short
+    text: "House kicks are short and heavy without a long tail, leaving space for the bass."
+    sources:
+      - { url: "https://musicradar.com/news/house-music-2023", publication: "MusicRadar", quote: "The kick is punchy, but doesn’t feature a long tail, leaving space for a weighty bassline to work around it." }
+      - { url: "https://www.musicradar.com/news/beat-building-how-to-make-classic-house", publication: "MusicRadar", quote: "You want to look for short, heavy kicks without too much pitch in them" }
+    status: single-source
+    verdict_conflict: null
+  - id: house-kick-layered
+    text: "Layer a snappy kick (low end cut below ~150-250 Hz) over a deeper 808/909 hit; compress fast attack, ~4 dB."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/simple-jackin-house/", publication: "Attack Magazine", quote: "For our kick drum, we’re layering a snappy sound with a deeper hit." }
+    status: single-source
+    verdict_conflict: null
+  - id: house-909-origin
+    text: "Classic house drums are Roland 909 kicks, hats and snares/claps."
+    sources:
+      - { url: "https://www.musicradar.com/news/beat-building-how-to-make-classic-house", publication: "MusicRadar", quote: "House started out using the classic drum machine sounds of the time, particularly Roland 909 kicks, hats and snares." }
+    status: single-source
+    verdict_conflict: null
+  - id: house-clap-24
+    text: "Clap on beats 2 and 4, with reverb."
+    sources:
+      - { url: "https://www.musicradar.com/news/beat-building-how-to-make-classic-house", publication: "MusicRadar", quote: "now we're adding a clap with reverb to quarter notes 2 and 4 of each bar." }
+      - { url: "https://musicradar.com/news/house-music-2023", publication: "MusicRadar", quote: "A clap sample, again from the TR-909, is placed on beats 2 and 4 of each bar." }
+    status: single-source
+    verdict_conflict: null
+  - id: house-track-delay
+    text: "Nudging parts with track delay is the key to a great dance groove."
+    sources:
+      - { url: "https://www.musicradar.com/tuition/tech/26-house-production-tips-486841", publication: "MusicRadar", quote: "The key to a great dance groove lies in the careful setting of track delay." }
+    status: single-source
+    verdict_conflict: null
+  - id: house-ohat-offbeat
+    text: "The open hat sits on the offbeat between kicks."
+    sources:
+      - { url: "https://www.musicradar.com/news/beat-building-how-to-make-classic-house", publication: "MusicRadar", quote: "add an offbeat OPEN HI-HAT on all the 1/8th notes between the kicks" }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/dusted-deep-house/", publication: "Attack Magazine", quote: "The hats are triggered on each offbeat." }
+    status: corroborated
+    verdict_conflict: null
+  - id: house-ohat-length
+    text: "Open hat length shapes the feel; a short decay keeps it tight."
+    sources:
+      - { url: "https://www.musicradar.com/news/beat-building-how-to-make-classic-house", publication: "MusicRadar", quote: "The length of the open hi-hat influences the overall feel" }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/dusted-deep-house/", publication: "Attack Magazine", quote: "We've used TR-808 open hat samples with quite a short decay." }
+    status: corroborated
+    verdict_conflict: null
+  - id: house-ghost-notes
+    text: "Ghost snares/hats/percussion on even 16ths and quieter closed hats give house its bounce."
+    sources:
+      - { url: "https://www.musicradar.com/how-to/how-to-program-6-different-four-to-the-floor-grooves", publication: "MusicRadar", quote: "plenty more ghost snares, closed hats and percussion across even 16th-notes" }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/simple-jackin-house/", publication: "Attack Magazine", quote: "This plays a more complex pattern, with ghost hits helping to bring out the swing of the beat." }
+    status: corroborated
+    verdict_conflict: null
+  - id: house-swing-range
+    text: "House swing ranges from a light MPC nudge to 60-65% (jackin) and 70-80% (old school deep); more swing for funkier house."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/simple-jackin-house/", publication: "Attack Magazine", quote: "This type of beat can handle quite a lot of 16th-note swing – somewhere in the region of 60-65% works well." }
+      - { url: "https://musicradar.com/news/house-music-2023", publication: "MusicRadar", quote: "moving every second and fourth 16th-note back a touch" }
+    status: corroborated
+    verdict_conflict: null
+  - id: house-snare-fills
+    text: "16th-note snare rolls and 909 snares/claps drive fills and builds."
+    sources:
+      - { url: "https://www.musicradar.com/how-to/how-to-create-a-hot-since-82-inspired-groove", publication: "MusicRadar", quote: "16th-note 909 snare roll" }
+      - { url: "https://www.musicradar.com/news/beat-building-how-to-make-classic-house", publication: "MusicRadar", quote: "909 snares and claps can be particularly handy for fills and builds" }
+    status: single-source
+    verdict_conflict: null
+  - id: house-shaker
+    text: "A quiet shaker/percussion loop with velocity variation adds the 16th-note shuffle."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/simple-jackin-house/", publication: "Attack Magazine", quote: "we add a simple percussion sound – in this case a shaker sample." }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/dusted-deep-house/", publication: "Attack Magazine", quote: "This is mixed in very quietly to add a subtle background groove." }
+    status: single-source
+    verdict_conflict: null
+  - id: house-drum-bus
+    text: "Drum submix: gentle shelf roll-off above ~7.5 kHz, then a limiter for loudness; high-pass-filtered loop layers and kick-driven pumping help it slot in."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/simple-jackin-house/", publication: "Attack Magazine", quote: "We’ve used a shelving EQ to roll off frequencies above 7.5 kHz fairly gently" }
+      - { url: "https://www.musicradar.com/how-to/how-to-create-a-hot-since-82-inspired-groove", publication: "MusicRadar", quote: "a dense, high-pass-filtered drum loop" }
+    status: corroborated
+    verdict_conflict: null
+  - id: house-bass-sidechain
+    text: "Sidechain compression from the kick to the bass is a staple of house."
+    sources:
+      - { url: "https://www.izotope.com/en/learn/9-tips-for-producing-and-mixing-house-music.html", publication: "iZotope", quote: "Sidechain compression is one of the staples of house music production." }
+      - { url: "https://musicradar.com/how-to/bassline-house-production-tips", publication: "MusicRadar", quote: "Sidechain compression on sub bass can be great for giving a kick drum more breathing room" }
+    status: corroborated
+    verdict_conflict: null
+  - id: house-bass-riff
+    text: "A simple, groovy one-bar bass riff is enough."
+    sources:
+      - { url: "https://www.musicradar.com/how-to/how-to-create-a-hot-since-82-inspired-groove", publication: "MusicRadar", quote: "a groovy one-bar bass riff" }
+    status: single-source
+    verdict_conflict: sound:operator-pulse
+  - id: house-bass-register
+    text: "A bass in a higher register (from ~100 Hz) is more percussive."
+    sources:
+      - { url: "https://www.izotope.com/en/learn/9-tips-for-producing-and-mixing-house-music.html", publication: "iZotope", quote: "Putting the bass in a higher register (starting at say, 100 Hz) allows you to get a more percussive" }
+    status: single-source
+    verdict_conflict: null
+  - id: house-bass-double
+    text: "Double the bassline an octave or more up with a quieter synth."
+    sources:
+      - { url: "https://www.izotope.com/en/learn/9-tips-for-producing-and-mixing-house-music.html", publication: "iZotope", quote: "add a quieter synth that doubles your bassline pattern further up the spectrum." }
+    status: single-source
+    verdict_conflict: null
+  - id: house-chord-motif
+    text: "The main motif in many house styles is a repeated synth chord."
+    sources:
+      - { url: "https://www.izotope.com/en/learn/9-tips-for-producing-and-mixing-house-music.html", publication: "iZotope", quote: "In many styles of house music, the main motif is a repeated synth chord." }
+    status: single-source
+    verdict_conflict: null
+  - id: house-stab-minor7
+    text: "Stabs start from minor 7 voicings with the root left to the bass, played syncopated around the drum hits."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/passing-notes/levelling-up-your-chord-stabs/", publication: "Attack Magazine", quote: "The pattern adds syncopation because it leaves out notes occupied by the main drum hits" }
+    status: single-source
+    verdict_conflict: null
+  - id: house-piano-stab
+    text: "A house piano stab is bright, loud and percussive: Channel EQ out the lows, Utility width maxed, reverb automated up through the build and cut after the drop."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/tutorials/creating-house-piano-chords-with-toontracks-ezkeys/", publication: "Attack Magazine", quote: "I’m going to add a Channel EQ to remove the lows and accentuate the mids and highs of the piano." }
+    status: single-source
+    verdict_conflict: null
+  - id: house-vox-hooks
+    text: "House builds hooks from sampled vocals, sliced, deconstructed and rearranged."
+    sources:
+      - { url: "https://musicradar.com/news/house-music-2023", publication: "MusicRadar", quote: "slicing a sample into parts and resequencing them" }
+      - { url: "https://www.musicradar.com/news/make-a-fred-again-style-track-free-samples", publication: "MusicRadar", quote: "A choppy vocal loop from Ableton's factory library" }
+    status: single-source
+    verdict_conflict: null
+  - id: house-vox-simpler
+    text: "Slice vocals in Simpler (one chop per key) with Gate on so each slice stops."
+    sources:
+      - { url: "https://www.edmprod.com/vocal-chops/", publication: "EDMProd", quote: "Make sure to switch on ‘Gate’ so that the note doesn’t play out the full phrase" }
+      - { url: "https://musicradar.com/how-to/quick-tips-vocal-chops", publication: "MusicRadar", quote: "use Live's Simpler device to slice vocals and to trigger slices with MIDI" }
+    status: corroborated
+    verdict_conflict: null
+  - id: house-vox-formant
+    text: "Change the vocal's pitch and formant separately; formant shifts alter perceived age without changing pitch."
+    sources:
+      - { url: "https://www.musicradar.com/artists/the-best-feeling-is-when-you-play-back-the-thing-youve-made-that-day-and-you-actually-feel-good-about-it-thats-the-drug-im-chasing-every-day-unlocking-the-production-tricks-that-fred-again-swears-by", publication: "MusicRadar", quote: "try messing with the pitch and formant of the sound." }
+    status: single-source
+    verdict_conflict: null
+  - id: house-vox-fx
+    text: "Chop FX: heavy compression to bring out brightness, then chorus, delay and reverb, filtering around 200 Hz."
+    sources:
+      - { url: "https://www.edmprod.com/vocal-chops/", publication: "EDMProd", quote: "I’ve gone for some heavy compression first to bring out some brightness, Then I’ve added some chorus, delay and reverb" }
+    status: single-source
+    verdict_conflict: part:pierstan/chops-treated
+  - id: house-vox-reverb-auto
+    text: "Automate reverb sends to specific sections rather than a static level."
+    sources:
+      - { url: "https://www.musicradar.com/artists/the-best-feeling-is-when-you-play-back-the-thing-youve-made-that-day-and-you-actually-feel-good-about-it-thats-the-drug-im-chasing-every-day-unlocking-the-production-tricks-that-fred-again-swears-by", publication: "MusicRadar", quote: "rather than just set a static send level to the reverb, use your DAW automation to pick out specific sections." }
+    status: single-source
+    verdict_conflict: null
+  - id: house-arrangement
+    text: "House arrangement: stripped-drum intro, build, breakdown, A/B main sections, second breakdown, outro; no chords, complex bass or vocal hooks in intro/outro."
+    sources:
+      - { url: "https://musicradar.com/news/house-music-2023", publication: "MusicRadar", quote: "Intro section > build-up > first breakdown > main A/B sections > second breakdown > main A/B sections > outro." }
+      - { url: "https://www.izotope.com/en/learn/9-tips-for-producing-and-mixing-house-music.html", publication: "iZotope", quote: "many house tracks open—and close—with stripped-down drums and gradually add layers of instruments" }
+    status: corroborated
+    verdict_conflict: null
+
+sources_checked: 2026-12-02

@@ -1,0 +1,308 @@
+id: emotive-house
+name: Emotive house (Fred again.. style, Actual Life / USB)
+also: [vocal-sample house, found-sound house, emotional garage-house]
+artists: [Fred again.., Sammy Virji, Bicep]   # Fred again.. is on Justin's list (docs/profile.md)
+bpm: [124, 132]    # sources do not pin Fred's tempo; 4x4 house end 124-128, garage-leaning end ~130 (Native Instruments: "around 130 BPM"). Justin's home ranges: house 122-126, UKG 130-136.
+swing: { amount: [0.52, 0.60], grid: 16, note: "light shuffle on 16ths; garage-leaning builds swing the late 16ths more. No source gives Fred's exact amount." }
+summary: >
+  Built around a sampled voice - a voice memo, a social-media clip, a friend on a phone - looped one or two bars
+  and pitched/formant-shifted until it is a hook. Under it: a plain four-on-the-floor or 2-step kick, sparse
+  tight percussion ducked to the kick, a sine-ish sub, melancholic piano chords, a soft pluck, and a long
+  sidechained reverb. Slow stretched textures (not synth presets) make the pad bed.
+
+drums:
+  kick:
+    want: { decay: short, punch: punchy, sub: some, brightness: mid }
+    tags: ["Character|Punchy"]
+    pattern: "4x4 on every beat; or garage-leaning 2-step: kick on 1 and halfway through beat 3; Kammy-style variant: pairs of 16th kicks with the first of each pair at lower velocity"
+    claims: [eh-kick-4x4, eh-kick-2step, eh-kick-kammy]
+  snare:
+    want: { decay: short, punch: punchy, tone: pitched, brightness: bright }
+    tags: ["Drums|Snare|Rim"]
+    pattern: "tight rimshot (pitched up an octave) on every offbeat plus a two-sixteenth roll at the start of every second bar, three-note fill at the end of the 4-bar loop"
+    claims: [eh-snare-rim, eh-found-drums]
+  rim:
+    want: { decay: short, tone: pitched }
+    pattern: "same as snare: the rimshot is the backbeat"
+    claims: [eh-snare-rim]
+  chat:
+    want: { decay: short, brightness: mid, tone: noisy }
+    tags: ["Drums|Hihat|Closed Hihat"]
+    pattern: "repeating 909 closed-hat pattern with the final quarter of the bar left empty; band-pass ~4.8 kHz"
+    claims: [eh-hat-bandpass]
+  perc:
+    want: { decay: short, tone: noisy }
+    tags: ["Drums|Percussion|Shaker", "Drums|Percussion|Tambourine"]
+    pattern: "shaker, tambourine, cabasa layers, ducked to the kick; sparse"
+    claims: [eh-perc-duck, eh-found-drums]
+  kits:
+    tags: ["Drums|Drum Kit|Drum Machine Kit"]
+    find: ["909 core", "garage kit", "svensk house", "crisp", "lo-fi tech", "subtle electronics"]
+    avoid: ["trap", "boom bap", "acoustic"]
+    claims: [eh-kick-4x4, eh-kick-2step, eh-found-drums]
+
+sounds:
+  vox:
+    role: "the hook: a 1-2 bar loop of a found vocal, pitched and formant-shifted, repeated; sits in the middle of the arrangement, effects-heavy"
+    tags: ["Sounds|Voice|Solo Voice", "Character|Chopped", "Character|Rhythmic"]
+    find: ["vocal loop", "chopped vocal", "ambient vocal", "vocal chop"]
+    devices: [simpler, sampler, shifter, vocalsynth-2, echo, hybrid-reverb, saturator]
+    key_params: "slice-to-MIDI in Simpler; keep sections 1-2 bars; pitch some chops and formant-shift one section; pitch has to be a musical part of the chop (Justin kept part:pierstan/chops-melodic after binning two dry/treated versions)"
+    claims: [eh-found-sources, eh-short-loops, eh-pitch-formant, eh-sample-led, eh-phone-record, eh-month-on-sample]
+  pad:
+    role: "stretched / granular texture bed under the vocal loop, not a preset pad"
+    tags: ["Sounds|Pad", "Sounds|Ambience & FX|Atmosphere", "Character|Textural", "Character|Spacious"]
+    find: ["drone", "texture", "ambient vocal pad"]
+    devices: [paulxstretch, auto-filter, hybrid-reverb, valhallasupermassive, neutone-morpho]
+    key_params: "PaulXStretch on a one-bar loop, very long stretch; low-pass it closed (Justin's kept stardust-vamp: closed 24 dB LP at stock settings; the heavily EQ'd version was binned)"
+    claims: [eh-stretch-bed]
+  piano:
+    role: "melancholic chord pattern, 4 bars, same key as the bass"
+    tags: ["Sounds|Piano & Keys|Piano", "Character|Soft"]
+    find: ["upright piano", "felt piano", "lofi piano"]
+    devices: [pack-upright-piano-by-spitfire-audio, electric, sampler, simpler]
+    key_params: "soft felt/upright piano playing a 4-bar chord pattern; low-cut so it clears the sub"
+    claims: [eh-piano]
+  pluck:
+    role: "16th-note synth pluck that follows the piano's bass notes"
+    tags: ["Character|Arpeggiated", "Character|Bright"]
+    find: ["pluck"]
+    devices: [wavetable, drift]
+    key_params: "short Wavetable pluck, EQ'd to sit above the bass"
+    claims: [eh-pluck]
+  bass:
+    role: "sub: lightly overdriven sine / sampled 808 loop sidechained to the kick; or a detuned-saw Reese for the heavier end"
+    tags: ["Sounds|Bass|Synth Bass", "Sounds|Bass|808 Bass", "Character|Sub"]
+    find: ["sub bass", "808", "reese"]
+    devices: [operator, wavetable, fabfilter-twin-3, serum2, fabfilter-saturn-2, saturator]
+    key_params: "sine through light overdrive; or Reese = two saws detuned about +-0.07 st, low-passed, chorus. Saturn split ~400 Hz."
+    claims: [eh-bass-sine, eh-bass-sidechain, eh-bass-reese, eh-reese-split]
+
+fx_chains:
+  - for: vox
+    nodes:
+      - { ref: simpler,       slot: source,   note: "slice to MIDI, 1-2 bar sections" }
+      - { ref: shifter,       slot: shape,    note: "pitch / formant move on one section" }
+      - { ref: saturator,     slot: shape,    note: "tape-style drive; the source is phone-quality so it needs grit, not polish" }
+      - { ref: echo,          slot: space,    note: "rhythmic repeat on the hook" }
+      - { ref: hybrid-reverb, slot: space,    note: "long, dark tail" }
+    claims: [eh-pitch-formant, eh-short-loops, eh-phone-record]
+  - for: pad
+    nodes:
+      - { ref: paulxstretch,  slot: source,   note: "one-bar loop stretched very long" }
+      - { ref: auto-filter,   slot: shape,    note: "closed low-pass, slow movement" }
+      - { ref: hybrid-reverb, slot: space,    note: "wash" }
+    claims: [eh-stretch-bed]
+  - for: bass
+    nodes:
+      - { ref: fabfilter-twin-3,    slot: source,   note: "Reese: mono, 2 detuned saws +-0.07 st, LP ~600 Hz, Metal filter for grit" }
+      - { ref: fabfilter-saturn-2,  slot: shape,    note: "band split 400 Hz: low band Warm Tube, high band Warm Tape" }
+      - { ref: compressor,          slot: dynamics, note: "sidechain from the kick" }
+      - { ref: utility,             slot: bus,      note: "mono below ~120 Hz" }
+    claims: [eh-bass-reese, eh-reese-split, eh-bass-sidechain]
+  - for: pad
+    nodes:
+      - { ref: reverb,     slot: space,    note: "send: decay ~10 s, 100% late reflections, low shelf cut from ~500 Hz down" }
+      - { ref: compressor, slot: bus,      note: "on the return, sidechained from the kick for pump (no dynamics-after-space in slot order, so it is logged as bus)" }
+    claims: [eh-reverb-big, eh-sidechain-reverb]
+
+arrangement:
+  bars: "8-16 bar sections; the arrangement follows the sample's own story"
+  notes: >
+    Start from the sample and an ambient bed, add the plain beat, then percussion, then bass + piano chords,
+    then a counter-melody/pluck, and bring the found vocal in last with riser/downer/noise. Let the track
+    "reveal a journey by itself". Spend long on the one sample.
+  claims: [eh-journey, eh-month-on-sample, eh-tempo-130, eh-swing]
+avoid:
+  - "a dry, un-pitched vocal chop with no musical role (Justin binned part:pierstan/chops dry and treated; kept the melodic rebuild)"
+  - "over-processed filtered pad (Justin binned sound:stardust-vamp-treated: 'sounded better before')"
+  - "factory 'defaulty' sounds for bass/keys (sound:operator-pulse bin, sound:electric-default meh)"
+  - "busy hat/perc programming - Fred-style percussion is sparse and tight"
+  - "trap 808 slides and boom-bap swing"
+
+claims:
+  - id: eh-found-sources
+    text: "Vocal and texture material is found audio: voice notes, social-media clips, recorded life sounds."
+    sources:
+      - { url: "https://www.thefader.com/2022/10/27/fred-again-the-fader-interview-actual-life-3", publication: "The FADER", quote: "began accumulating found samples and voice notes from across the expanses of the internet" }
+      - { url: "https://www.musicradar.com/artists/the-best-feeling-is-when-you-play-back-the-thing-youve-made-that-day-and-you-actually-feel-good-about-it-thats-the-drug-im-chasing-every-day-unlocking-the-production-tricks-that-fred-again-swears-by", publication: "MusicRadar", quote: "sample real life sounds and then manipulate them using processing to create something new" }
+      - { url: "https://mixmag.net/feature/fred-again-cover-feature-interview", publication: "Mixmag", quote: "scrolling too long on social media" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: eh-sample-led
+    text: "The sample comes first and drives the track."
+    sources:
+      - { url: "https://www.thefader.com/2022/10/27/fred-again-the-fader-interview-actual-life-3", publication: "The FADER", quote: "usually I want everything to be driven by samples; that's the emotional epicenter of any song I do." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-short-loops
+    text: "Vocal hooks are one- or two-bar sections repeated, sometimes a single looped bar slowed right down."
+    sources:
+      - { url: "https://www.musicradar.com/artists/the-best-feeling-is-when-you-play-back-the-thing-youve-made-that-day-and-you-actually-feel-good-about-it-thats-the-drug-im-chasing-every-day-unlocking-the-production-tricks-that-fred-again-swears-by", publication: "MusicRadar", quote: "Stick to shorter sections, no more than one or two bars." }
+      - { url: "https://www.thefader.com/2022/10/27/fred-again-the-fader-interview-actual-life-3", publication: "The FADER", quote: "what if I just took this one bar and looped it and slowed it down by 900%?" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: eh-pitch-formant
+    text: "Samples are pitched hard and formant-shifted rather than used at source pitch."
+    sources:
+      - { url: "https://www.musicradar.com/artists/the-best-feeling-is-when-you-play-back-the-thing-youve-made-that-day-and-you-actually-feel-good-about-it-thats-the-drug-im-chasing-every-day-unlocking-the-production-tricks-that-fred-again-swears-by", publication: "MusicRadar", quote: "changing formants in particular can be a great way to make a vocal part sound younger or older." }
+      - { url: "https://www.soundonsound.com/people/fred-gibson-aka-fred-again", publication: "Sound On Sound", quote: "pitch a sound down like 20 semitones really quickly and mash it through tape saturation" }
+    status: corroborated
+    verdict_conflict: null   # agrees with technique:pitch-has-to-be-part-of-the (keep) in verdicts.yaml
+
+  - id: eh-phone-record
+    text: "Parts are recorded on a phone and the room/phone sound is kept as part of the record."
+    sources:
+      - { url: "https://mixmag.net/feature/fred-again-cover-feature-interview", publication: "Mixmag", quote: "I record everything from drums, vocals, piano, all on my phone." }
+    status: single-source
+    verdict_conflict: "part:pierstan/chops"   # Justin binned a dry, unprocessed chop: 'sounds like ass without cheese'. Follow him: do not leave chops raw.
+
+  - id: eh-month-on-sample
+    text: "He will spend months on one sample looking for where it belongs."
+    sources:
+      - { url: "https://mixmag.net/feature/fred-again-cover-feature-interview", publication: "Mixmag", quote: "I'll spend months working on one sample just trying to find its emotional home." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-kick-4x4
+    text: "The reference build starts from a simple four-to-the-floor kick."
+    sources:
+      - { url: "https://www.musicradar.com/news/make-a-fred-again-style-track-free-samples", publication: "MusicRadar", quote: "simple four-to-the-floor kick drum" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-kick-2step
+    text: "The garage-leaning kick plays on beat 1 and halfway through beat 3."
+    sources:
+      - { url: "https://www.native-instruments.com/blogs/blog/uk-garage-music", publication: "Native Instruments", quote: "with C1 kicks on the first beat, and halfway through the third beat" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-kick-kammy
+    text: "Kammy-style kick programming uses back-to-back 16th kicks with the first one softer."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/breaking-down-how-to-make-beats-inspired-by-fred-again/", publication: "Attack Magazine", quote: "Reduce the velocity of the first kick, whenever there are two sixteenth-note kicks in a row." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-snare-rim
+    text: "A tight rimshot, pitched up an octave, plays on every offbeat in place of a big snare."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/breaking-down-how-to-make-beats-inspired-by-fred-again/", publication: "Attack Magazine", quote: "place a hit on every offbeat" }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/breaking-down-how-to-make-beats-inspired-by-fred-again/", publication: "Attack Magazine", quote: "pitch it up an octave once you've loaded the sample in Drum Rack." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-hat-bandpass
+    text: "Closed hat is a 909 hat band-passed around 4.8 kHz, with the last quarter of the bar left empty."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/breaking-down-how-to-make-beats-inspired-by-fred-again/", publication: "Attack Magazine", quote: "a 12 dB/oct band pass filter set at around 4.8 kHz" }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/breaking-down-how-to-make-beats-inspired-by-fred-again/", publication: "Attack Magazine", quote: "Leave the final quarter bar free of any hi hats." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-perc-duck
+    text: "Percussion loops are sidechained to the kick so they duck out of its way."
+    sources:
+      - { url: "https://www.musicradar.com/news/make-a-fred-again-style-track-free-samples", publication: "MusicRadar", quote: "Sidechain compression is applied from the kick drum so that the percussion loops duck out of the way" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-found-drums
+    text: "Snare/hat are sliced from a processed atmospheric drum loop, and found taps and finger-drumming serve as percussion."
+    sources:
+      - { url: "https://www.musicradar.com/news/make-a-fred-again-style-track-free-samples", publication: "MusicRadar", quote: "industrial sounding snare and hi-hat both sliced from a processed, atmospheric drum loop" }
+      - { url: "https://www.musicradar.com/artists/the-best-feeling-is-when-you-play-back-the-thing-youve-made-that-day-and-you-actually-feel-good-about-it-thats-the-drug-im-chasing-every-day-unlocking-the-production-tricks-that-fred-again-swears-by", publication: "MusicRadar", quote: "some recorded table taps" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-swing
+    text: "Playing the 16th notes late gives the shuffle; a modest amount, not MPC-heavy."
+    sources:
+      - { url: "https://www.native-instruments.com/blogs/blog/uk-garage-music", publication: "Native Instruments", quote: "Playing these 16th notes late gives the track swing" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-bass-sine
+    text: "Bass can be a plain sine wave with light overdrive."
+    sources:
+      - { url: "https://www.soundonsound.com/people/fred-gibson-aka-fred-again", publication: "Sound On Sound", quote: "there is nothing purer and louder and bassier than a sine wave." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-bass-sidechain
+    text: "The sub is sidechained to the kick so the two low elements do not clash."
+    sources:
+      - { url: "https://www.musicradar.com/news/make-a-fred-again-style-track-free-samples", publication: "MusicRadar", quote: "This is sidechained against the kick, to avoid the two low elements clashing." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-bass-reese
+    text: "The heavier Fred-style bass is a Reese: two detuned sawtooth waves, filtered."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/synth-secrets/fred-again-inspired-reese-basslines-with-twin-3/", publication: "Attack Magazine", quote: "The Reese bassline is two sawtooth waveforms, detuned and filtered." }
+    status: single-source
+    verdict_conflict: null   # Justin kept bass-reese ('the classic reese')
+
+  - id: eh-reese-split
+    text: "Saturn-style band split at 400 Hz with different saturation per band (Warm Tube low, Warm Tape high) keeps the Reese controlled."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/synth-secrets/fred-again-inspired-reese-basslines-with-twin-3/", publication: "Attack Magazine", quote: "Add a band split at 400hz." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-piano
+    text: "A soft, melancholic piano plays the chord pattern, and piano is a core recorded instrument."
+    sources:
+      - { url: "https://www.musicradar.com/news/make-a-fred-again-style-track-free-samples", publication: "MusicRadar", quote: "a nicely melancholic sound that works great with this style of track" }
+      - { url: "https://mixmag.net/feature/fred-again-cover-feature-interview", publication: "Mixmag", quote: "I record everything from drums, vocals, piano, all on my phone." }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: eh-pluck
+    text: "A Wavetable pluck plays 16ths following the piano's bass notes and is EQ'd to sit above the sub."
+    sources:
+      - { url: "https://www.musicradar.com/news/make-a-fred-again-style-track-free-samples", publication: "MusicRadar", quote: "We EQ this so that it sits above our 808 bass sound" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-reverb-big
+    text: "Long algorithmic reverb on a send, 100% late reflections, low-cut from ~500 Hz down."
+    sources:
+      - { url: "https://www.musicradar.com/artists/the-best-feeling-is-when-you-play-back-the-thing-youve-made-that-day-and-you-actually-feel-good-about-it-thats-the-drug-im-chasing-every-day-unlocking-the-production-tricks-that-fred-again-swears-by", publication: "MusicRadar", quote: "long decay time of 10 secs" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-sidechain-reverb
+    text: "Sidechain compression (on the reverb return rather than the source) is a key part of the sound."
+    sources:
+      - { url: "https://www.musicradar.com/artists/the-best-feeling-is-when-you-play-back-the-thing-youve-made-that-day-and-you-actually-feel-good-about-it-thats-the-drug-im-chasing-every-day-unlocking-the-production-tricks-that-fred-again-swears-by", publication: "MusicRadar", quote: "a key aspect of Fred's sound" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-stretch-bed
+    text: "Slowed, stretched or granular-processed audio forms the atmospheric bed instead of a synth pad."
+    sources:
+      - { url: "https://www.thefader.com/2022/10/27/fred-again-the-fader-interview-actual-life-3", publication: "The FADER", quote: "what if I just took this one bar and looped it and slowed it down by 900%?" }
+      - { url: "https://www.soundonsound.com/people/fred-gibson-aka-fred-again", publication: "Sound On Sound", quote: "dragging a whole finished song into a granular synth" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: eh-journey
+    text: "Arrangements follow what the sample suggests rather than a template."
+    sources:
+      - { url: "https://mixmag.net/feature/fred-again-cover-feature-interview", publication: "Mixmag", quote: "Tracks usually reveal a journey by themselves." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: eh-tempo-130
+    text: "Garage-leaning tracks sit around 130 BPM."
+    sources:
+      - { url: "https://www.native-instruments.com/blogs/blog/uk-garage-music", publication: "Native Instruments", quote: "Tracks in this style tend to be around 130 BPM" }
+    status: single-source
+    verdict_conflict: null
+
+sources_checked: 2026-12-02

@@ -15,7 +15,7 @@ Use `bin/able` first; write a new script only when no command fits. It is one fa
 warm, vs ~0.5s+ for a tsx script) backed by a daemon (`lib/daemon.ts`) that holds one Live connection
 and starts itself on first use. Output is JSON; errors go to stderr with exit 1. Details: `able help`.
 
-- Find: `find "808 pure" [--root sounds] [--cat Bass]` (browser cache, rows load straight into `load`), `find "warm bass" --devices` (catalog). Use this, not browser-find/catalog-find - same results, no startup cost.
+- Find: `find "dark pad" [--root sounds] [--cat Bass] [--char dark,punchy] [--tag "Drums|Hihat"] [--tags] [--all]` (browser cache + Ableton's own XMP tags from `out/tags.json`; tag hits rank first, same-FileId views collapse; rows load straight into `load`), `tags [facet]` (the tag vocabulary with counts), `find "warm bass" --devices` (catalog). Use this, not browser-find/catalog-find - same results, no startup cost.
 - Inspect: `status`, `track <ref>`, `params <track> <device> [--filter t]`, `clips <track> [--kit X.adg] [--grid]`, `levels [--scene N] [--ms 4000]`
 - Read/write anything: `get <path>`, `set <path> <value>`, `tune <track> <device> Name=value ...` (`40%` = 40% of min..max)
 - Make: `new-track <name> [--audio] [--load <id|root:Seg/Seg>]` (idempotent), `load <id|root:Seg/Seg> --track <ref>`
@@ -130,6 +130,7 @@ generating drums; never assume the GM layout in `DRUM`.
 | script | what |
 |---|---|
 | `able` (`bin/able.mjs`) | the generic CLI: status, track, params, get/set by path, tune, new-track, load, notes, gen, clips, fire/play/stop/tempo, levels, batch, raw. Use before writing a script |
+| `tags-build.ts` | offline: parse every XMP tag sidecar (Core, packs, User Library), join onto `out/browser.json`, write `out/tags.json`, print coverage. Rerun after `browser-dump.ts` |
 | `live-tracks.ts` | smoke test against the open set |
 | `live-params.ts "<track>"` | every device param name + range - run before `setParams` on a device you haven't touched |
 | `live-load.ts <catalog-id \| root:Seg/Seg> --track <name\|i> [--new-midi]` | load a device or preset |

@@ -3,12 +3,14 @@
 export interface Parsed {
   pos: string[];
   flags: Record<string, string | true>;
+  all: Record<string, string[]>; // every value of a repeated --flag, in order
 }
 
 /** `bool` lists the flags that take no value; every other --flag consumes the next token (or --flag=value). */
 export function parseArgs(args: string[], bool: string[] = []): Parsed {
   const pos: string[] = [];
   const flags: Parsed["flags"] = {};
+  const all: Parsed["all"] = {};
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
     if (!a.startsWith("--") || a === "--") {
@@ -24,8 +26,9 @@ export function parseArgs(args: string[], bool: string[] = []): Parsed {
       if (v === undefined) throw new Error(`--${name} needs a value`);
       flags[name] = v;
     }
+    if (typeof flags[name] === "string") (all[name] ??= []).push(flags[name] as string);
   }
-  return { pos, flags };
+  return { pos, flags, all };
 }
 
 export const str = (p: Parsed, n: string): string | undefined => {
