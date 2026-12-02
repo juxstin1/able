@@ -5,6 +5,7 @@ import { get, set, tune, raw } from "./edit.js";
 import { newTrack, load } from "./tracks.js";
 import { gen, notes } from "./notes.js";
 import { fire, play, stop, tempo, levels } from "./transport.js";
+import { find } from "./find.js";
 import type { Command } from "./types.js";
 
 const batchCmd: Command = {
@@ -46,7 +47,7 @@ const GRAMMAR = `Paths (for get / set)
 Numbers: paths and --slot are 0-based. fire / --scene / --bar are 1-based, as in scripts/.`;
 
 const COMMANDS: Record<string, Command> = {
-  status, track, params, get, set, tune, "new-track": newTrack, load, notes, gen, clips, fire, play, stop, tempo, levels, batch: batchCmd, raw,
+  status, track, params, find, get, set, tune, "new-track": newTrack, load, notes, gen, clips, fire, play, stop, tempo, levels, batch: batchCmd, raw,
   help: {
     summary: "this list; `able help <command>`; `able help paths`",
     usage: "able help [command|paths]",

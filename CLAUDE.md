@@ -15,6 +15,7 @@ Use `bin/able` first; write a new script only when no command fits. It is one fa
 warm, vs ~0.5s+ for a tsx script) backed by a daemon (`lib/daemon.ts`) that holds one Live connection
 and starts itself on first use. Output is JSON; errors go to stderr with exit 1. Details: `able help`.
 
+- Find: `find "808 pure" [--root sounds] [--cat Bass]` (browser cache, rows load straight into `load`), `find "warm bass" --devices` (catalog). Use this, not browser-find/catalog-find - same results, no startup cost.
 - Inspect: `status`, `track <ref>`, `params <track> <device> [--filter t]`, `clips <track> [--kit X.adg] [--grid]`, `levels [--scene N] [--ms 4000]`
 - Read/write anything: `get <path>`, `set <path> <value>`, `tune <track> <device> Name=value ...` (`40%` = 40% of min..max)
 - Make: `new-track <name> [--audio] [--load <id|root:Seg/Seg>]` (idempotent), `load <id|root:Seg/Seg> --track <ref>`
