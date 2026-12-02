@@ -25,10 +25,10 @@ const tryConnect = () =>
   });
 
 function spawnDaemon() {
-  // node + tsx's own entry, not .bin/tsx: that is a .cmd shim on Windows and spawning it needs a shell.
-  const tsx = path.join(ROOT, "node_modules", "tsx", "dist", "cli.mjs");
-  if (!fs.existsSync(tsx)) fail(`cannot start the daemon: ${tsx} not found (run pnpm install)`);
-  spawn(process.execPath, [tsx, path.join(ROOT, "lib", "daemon.ts")], { cwd: ROOT, detached: true, stdio: "ignore", windowsHide: true }).unref();
+  // `node --import tsx`, not tsx's cli: the cli re-spawns node as a child, and on Windows a child
+  // of a detached (console-less) process opens a visible console window - one per daemon start.
+  if (!fs.existsSync(path.join(ROOT, "node_modules", "tsx"))) fail("cannot start the daemon: tsx not installed (run pnpm install)");
+  spawn(process.execPath, ["--import", "tsx", path.join(ROOT, "lib", "daemon.ts")], { cwd: ROOT, detached: true, stdio: "ignore", windowsHide: true }).unref();
 }
 
 async function connectOrStart() {
