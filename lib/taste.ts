@@ -1,9 +1,8 @@
 // Verdicts on things that are not device chains: loops, patterns, sounds, whole scenes.
 // One append-only file. Subjects are free text but follow "kind:id" (loop:trap-7, sound:operator-pulse, part:trap-7/hats).
-import fs from "node:fs";
 import path from "node:path";
-import YAML from "yaml";
 import { ROOT } from "./paths.js";
+import { loadRows, saveRows, localDate } from "./yamlstore.js";
 
 export const TASTE_FILE = path.join(ROOT, "graph", "verdicts.yaml");
 export const LOOPS_FILE = path.join(ROOT, "graph", "loops.yaml");
@@ -29,12 +28,9 @@ export interface LoopRecord {
   sounds: Record<string, string>; // part -> device/preset description
 }
 
-const today = () => new Date().toISOString().slice(0, 10);
-const load = <T>(f: string, key: string): T[] => (fs.existsSync(f) ? (YAML.parse(fs.readFileSync(f, "utf8"))?.[key] ?? []) : []);
-const save = (f: string, key: string, rows: unknown[]) => {
-  fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, YAML.stringify({ [key]: rows }));
-};
+const today = localDate;
+const load = <T>(f: string, key: string): T[] => loadRows<T>(f, key); // throws on an empty/damaged file
+const save = (f: string, key: string, rows: unknown[]) => saveRows(f, key, rows); // atomic
 
 export function logVerdict(subject: string, v: Verdict, note?: string, context?: string, tag?: string): VerdictRow {
   const rows = load<VerdictRow>(TASTE_FILE, "verdicts");
@@ -44,11 +40,16 @@ export function logVerdict(subject: string, v: Verdict, note?: string, context?:
   return row;
 }
 
-/** Latest verdict per subject carrying a given tag - the point of tagging across unrelated subjects. */
+/** Latest verdict per subject, for subjects that were ever tagged `tag`. The newest row decides even if
+ *  it carries no tag - a later untagged `bin` is the current verdict and must not be skipped. */
 export function byTag(tag: string): VerdictRow[] {
   const latest = new Map<string, VerdictRow>();
-  for (const r of verdicts()) if (r.tag === tag) latest.set(r.subject, r);
-  return [...latest.values()];
+  const tagged = new Set<string>();
+  for (const r of verdicts()) {
+    latest.set(r.subject, r);
+    if (r.tag === tag) tagged.add(r.subject);
+  }
+  return [...latest.values()].filter((r) => tagged.has(r.subject));
 }
 
 export function verdicts(filter?: (r: VerdictRow) => boolean): VerdictRow[] {

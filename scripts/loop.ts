@@ -6,6 +6,11 @@
 // --only drums,bass,keys (default all three) - build/replace just those parts. In
 // --arrangement mode, parts left out have their clip in the target range cleared (not left
 // stale), so you can build a loop up one part at a time.
+// Clips are only replaced if these tools made them (see "Ownership" in lib/midi.ts); anything
+// else on the track is refused with an error unless you pass --force.
+// Tempo: Session mode sets the set's tempo and the scene's tempo from the style. --arrangement
+// leaves the set's tempo alone (it is probably in use) and reports the mismatch; pass --set-tempo
+// to change it.
 import { withLive, print } from "../lib/live.js";
 import { loadOnTrack } from "../lib/browser.js";
 import { pushClip, replaceArrangementClip, clearArrangementRange, writeMidi, seed } from "../lib/midi.js";
@@ -25,6 +30,7 @@ const KIT = flag("kit", style.kit);
 const SCENE = Number(flag("scene", "1")) - 1;
 const START_BAR = Number(flag("start", "1"));
 const BARS = Number(flag("bars", "4"));
+const SET_TEMPO = args.includes("--set-tempo");
 const ONLY = new Set(flag("only", "drums,bass,keys").split(","));
 seed(SEED);
 
@@ -40,23 +46,24 @@ writeMidi(`${tag}-keys.mid`, keys, style.bpm);
 print(
   await withLive(async (live) => {
     const p = style.prefix;
-    const tDrums = await getOrCreateTrack(live, `${p}Drums`, (t) => loadOnTrack(live, t, "drums", [KIT]));
+    const all = await live.song.get("tracks"); // one read for all three lookups
+    const tDrums = await getOrCreateTrack(live, `${p}Drums`, (t) => loadOnTrack(live, t, "drums", [KIT]), all);
     const tBass = await getOrCreateTrack(live, `${p}Bass`, async (t) => {
       await loadOnTrack(live, t, "instruments", ["Operator"]);
       await setParams(t, "Operator", style.bassInstrument === "operator-808" ? OP_808 : OP_PULSE);
-    });
-    const tKeys = await getOrCreateTrack(live, `${p}Keys`, (t) => loadOnTrack(live, t, "instruments", style.keysDevice));
-    await live.song.set("tempo", style.bpm);
+    }, all);
+    const tKeys = await getOrCreateTrack(live, `${p}Keys`, (t) => loadOnTrack(live, t, "instruments", style.keysDevice), all);
+    if (!ARRANGEMENT || SET_TEMPO) await live.song.set("tempo", style.bpm);
 
     if (ARRANGEMENT) {
       const startBeat = (START_BAR - 1) * 4;
       const len = BARS * 4;
       if (ONLY.has("drums")) await replaceArrangementClip(tDrums, startBeat, len, drums, `${tag} drums`);
-      else await clearArrangementRange(tDrums, startBeat, len);
+      else await clearArrangementRange(tDrums, startBeat, len, { skipForeign: true });
       if (ONLY.has("bass")) await replaceArrangementClip(tBass, startBeat, len, bass, `${tag} bass ${ROOT}`);
-      else await clearArrangementRange(tBass, startBeat, len);
+      else await clearArrangementRange(tBass, startBeat, len, { skipForeign: true });
       if (ONLY.has("keys")) await replaceArrangementClip(tKeys, startBeat, len, keys, `${tag} keys`);
-      else await clearArrangementRange(tKeys, startBeat, len);
+      else await clearArrangementRange(tKeys, startBeat, len, { skipForeign: true });
       await live.application.view.showView("Arranger");
       await live.song.set("current_song_time", startBeat);
 
@@ -65,14 +72,14 @@ print(
         parts: { seed: SEED, bars: BARS, drums: style.drumsDesc, bass: style.bassDesc, keys: style.keysDesc },
         sounds: { drums: `drum-rack:${KIT}`, bass: style.bassInstrument, keys: `${style.keysDevice.join("/")} (default)` },
       });
-      return { style: args[0], bpm: style.bpm, arrangement: true, startBar: START_BAR, bars: BARS, seed: SEED, root: ROOT, kit: KIT, kitFile: file, padsMissing: missing, pads };
+      const liveBpm = await live.song.get("tempo");
+      return { style: args[0], bpm: style.bpm, liveBpm, tempoMismatch: Math.abs(liveBpm - style.bpm) > 0.01 ? "set's tempo left alone - pass --set-tempo to change it" : undefined, arrangement: true, startBar: START_BAR, bars: BARS, seed: SEED, root: ROOT, kit: KIT, kitFile: file, padsMissing: missing, pads };
     }
 
-    await ensureScenes(live, SCENE + 1);
+    const scenes = await ensureScenes(live, SCENE + 1);
     if (ONLY.has("drums")) await pushClip(live, tDrums, SCENE, drums, BARS * 4, `${tag} drums`);
     if (ONLY.has("bass")) await pushClip(live, tBass, SCENE, bass, BARS * 4, `${tag} bass ${ROOT}`);
     if (ONLY.has("keys")) await pushClip(live, tKeys, SCENE, keys, BARS * 4, `${tag} keys`);
-    const scenes = await live.song.get("scenes");
     await scenes[SCENE].set("tempo", style.bpm);
     await fireScene(live, SCENE, `${args[0]} ${style.bpm}`);
     recordLoop({

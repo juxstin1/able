@@ -7,6 +7,9 @@
 // to right-click the sidechain section in Live and pick "Audio From" -> the kick track once,
 // by hand - after that it's saved with the set and everything else here stays scriptable.
 //
+// If the track already has a Compressor this refuses rather than rewrite it - it is yours (or an
+// earlier run's) and may be doing a different job. Remove it first to let this load a fresh one.
+//
 // Attack/Release are normalized 0..1 (Live gives no ms readout over the API), so these are
 // starting points to dial in by ear, not measured values. Judge with `chain.ts add ... --keep`.
 import { withLive, track as findTrack, print } from "../lib/live.js";
@@ -31,21 +34,22 @@ print(
   await withLive(async (live) => {
     const ref = /^\d+$/.test(trackRef) ? Number(trackRef) : trackRef;
     const t = await findTrack(live, ref);
-    const hasCompressor = async () => {
-      for (const d of await t.get("devices")) if ((await d.get("name")) === "Compressor") return true;
-      return false;
-    };
-    if (!(await hasCompressor())) {
-      await loadOnTrack(live, t, "audio_effects", ["Compressor"]);
-      // Live applies a loaded device a beat after loadItem resolves - poll instead of trusting
-      // one immediate read (same class of lag that broke ensureScenes; here it's a bounded
-      // re-read with no side effect per attempt, so it's safe to retry).
-      for (let i = 0; i < 20 && !(await hasCompressor()); i++) await new Promise((r) => setTimeout(r, 150));
-      if (!(await hasCompressor())) throw new Error("loaded Compressor but it never showed up in track.devices after 3s");
+    // Names ride along with the device list, so counting is one round trip.
+    const countCompressors = async () => (await t.get("devices")).filter((d) => d.raw.name === "Compressor").length;
+    const before = await countCompressors();
+    if (before > 0) {
+      throw new Error(`"${t.raw.name}" already has ${before} Compressor(s); not touching them. Remove it first, or set it up by hand.`);
     }
+    await loadOnTrack(live, t, "audio_effects", ["Compressor"]);
+    // Live applies a loaded device a beat after loadItem resolves - poll instead of trusting
+    // one immediate read (same class of lag that broke ensureScenes; here it's a bounded
+    // re-read with no side effect per attempt, so it's safe to retry).
+    for (let i = 0; i < 20 && (await countCompressors()) === 0; i++) await new Promise((r) => setTimeout(r, 150));
+    if ((await countCompressors()) !== 1) throw new Error("loaded Compressor but it never showed up in track.devices after 3s");
+    // It is the only Compressor on the track, so setParams (first device by name) can only hit it.
     const missing = await setParams(t, "Compressor", DEPTHS[depth]);
     return {
-      track: await t.get("name"),
+      track: t.raw.name,
       depth,
       missing,
       reminder: kick

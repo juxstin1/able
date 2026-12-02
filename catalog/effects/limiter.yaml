@@ -12,5 +12,5 @@ source: core-library
 load:
   root: audio_effects
   path:
-    - Color Limiter
-  uri: query:AudioFx#Color%20Limiter
+    - Limiter
+  uri: query:AudioFx#Limiter

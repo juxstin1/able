@@ -12,5 +12,5 @@ source: core-library
 load:
   root: audio_effects
   path:
-    - CV Envelope Follower
-  uri: query:AudioFx#CV%20Envelope%20Follower
+    - Envelope Follower
+  uri: query:AudioFx#Envelope%20Follower

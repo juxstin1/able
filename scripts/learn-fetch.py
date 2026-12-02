@@ -47,11 +47,23 @@ def run(args, **kw):
 
 def search(q, n):
     r = run(YTDLP + ["--flat-playlist", "--dump-json", f"ytsearch{n}:{q}"])
+    shown = 0
     for line in r.stdout.splitlines():
         try: d = json.loads(line)
         except Exception: continue
         dur = d.get("duration") or 0
         print(f"{d['id']}  {int(dur)//60:>3}m  {(d.get('view_count') or 0):>9,}  {d.get('channel','?')[:22]:<22}  {d.get('title','')[:70]}")
+        shown += 1
+    # A failed search used to print nothing and exit 0, which reads as "no results" to a caller.
+    if r.returncode or not shown:
+        sys.exit(f"search failed (yt-dlp exit {r.returncode}): {r.stderr[-400:] or 'no results'}")
+
+def frame_name(t, crop):
+    """t300 for whole seconds (unchanged), t300_500ms for 300.5 - int(t) alone wrote 300.0 and 300.5 to one file."""
+    whole = int(t)
+    ms = round((t - whole) * 1000)
+    if ms == 1000: whole, ms = whole + 1, 0
+    return f"t{whole:05d}" + (f"_{ms:03d}ms" if ms else "") + ("" if crop == "full" else "_" + crop) + ".jpg"
 
 def clean_vtt(path):
     """Auto-captions are a rolling 2-line window - roughly half of every file is repeats."""
@@ -131,8 +143,21 @@ def fetch(url, frames=None, crop="full", whisper=None):
     print(f"{meta['title']}\n  {meta['channel']}  ·  {(meta['duration'] or 0)//60}m  ·  {meta['view_count'] or 0:,} views  ·  {meta['upload_date']}")
 
     sub = os.path.join(d, "sub")
-    run(YTDLP + ["--write-auto-sub", "--sub-lang", "en", "--sub-format", "vtt", "--skip-download", "-o", sub, url])
-    vtt = next((os.path.join(d, f) for f in os.listdir(d) if f.endswith(".vtt")), None)
+    # Clear old caption files first, so a .vtt left by an earlier run can never be mistaken for this
+    # run's result (it would be cleaned and written out as if it were fresh).
+    for f in os.listdir(d):
+        if f.endswith(".vtt"): os.remove(os.path.join(d, f))
+    # Uploaded captions first - a human wrote them, and auto-subs mangle jargon ("Serum" -> "serum").
+    # Auto-subs only when there are none.
+    vtt = None
+    for kind, langs in (("--write-sub", "en.*"), ("--write-auto-sub", "en")):
+        run(YTDLP + [kind, "--sub-lang", langs, "--sub-format", "vtt", "--skip-download", "-o", sub, url])
+        found = sorted(f for f in os.listdir(d) if f.endswith(".vtt"))
+        found.sort(key=lambda f: not f.endswith(".en.vtt"))  # plain "en" over en-US/en-orig variants
+        if found:
+            vtt = os.path.join(d, found[0])
+            print(f"  captions: {'uploaded' if kind == '--write-sub' else 'auto-generated'} ({found[0]})")
+            break
     if vtt:
         txt = clean_vtt(vtt)
         open(os.path.join(d, "transcript.txt"), "w", encoding="utf8").write(txt)
@@ -149,14 +174,29 @@ def fetch(url, frames=None, crop="full", whisper=None):
         if r.returncode or not os.path.exists(vf): sys.exit(f"video failed: {r.stderr[-400:]}")
         fd = os.path.join(d, "frames"); os.makedirs(fd, exist_ok=True)
         vfilter = CROPS.get(crop)
-        for t in frames:
-            name = os.path.join(fd, f"t{int(t):05d}{'' if crop=='full' else '_'+crop}.jpg")
-            args = ["ffmpeg", "-v", "error", "-ss", str(t), "-i", vf, "-frames:v", "1", "-q:v", "2"]
-            if vfilter: args += ["-vf", f"{vfilter},scale=1600:-1"]
-            args += [name, "-y"]
-            run(args)
-            print(f"  frame {int(t)//60:02d}:{int(t)%60:02d} -> {name}")
-        os.remove(vf)  # 70 MB of nothing once the frames are out
+        failed = 0
+        done = set()
+        try:
+            for t in frames:
+                name = os.path.join(fd, frame_name(t, crop))
+                if name in done: continue  # the same timestamp listed twice
+                done.add(name)
+                args = ["ffmpeg", "-v", "error", "-ss", str(t), "-i", vf, "-frames:v", "1", "-q:v", "2"]
+                if vfilter: args += ["-vf", f"{vfilter},scale=1600:-1"]
+                args += [name, "-y"]
+                try:
+                    r = run(args)
+                except OSError as e:  # ffmpeg not on PATH
+                    sys.exit(f"ffmpeg could not run: {e}")
+                # Only claim a frame that exists: a -ss past the end exits 0 with no file, a bad filter exits non-zero.
+                if r.returncode or not os.path.exists(name) or os.path.getsize(name) == 0:
+                    failed += 1
+                    print(f"  frame {int(t)//60:02d}:{int(t)%60:02d} FAILED (ffmpeg exit {r.returncode}): {r.stderr[-200:].strip()}")
+                    continue
+                print(f"  frame {int(t)//60:02d}:{int(t)%60:02d} -> {name}")
+        finally:
+            os.remove(vf)  # 70 MB of nothing once the frames are out
+        if failed: sys.exit(f"{failed} of {len(done)} frames failed")
     return d
 
 def main():

@@ -1,7 +1,7 @@
 """Cut vocal chops out of a recording, snap them to a key, write them to out/chops/.
 
 usage: python scripts/chop-cut.py "C:/path/Recording (19).wav" [--key Dmin] [--bpm 128] [--octave +1]
-                                 [--formants preserve|follow] [--clean]
+                                 [--formants preserve|follow] [--clean] [--melody dm|darby]
 then:  node_modules/.bin/tsx scripts/chops.ts        # places them in the Arrangement
 
 Step one of two. This does the DSP (onset detection, pitch tracking, key snapping, fades) and
@@ -18,8 +18,12 @@ Two things that are load-bearing:
     release it when the clip is deleted, so deletes fail anyway while the set is open - and
     succeed, destructively, once it is closed. Prefer Collect All and Save in Live to make a
     project self-contained.
+  - --clean removes the OLD chops only after the new run has written its manifest, so a run that
+    dies halfway (no usable chops, no candidate in range) cannot leave you with nothing.
+  - --key takes sharps or flats: Dmin, A#min, Bbmin, Ebmaj, Abmin. Without --key the melody's own
+    key is used (dm -> Dmin, darby -> A#min), so no silent transpose.
 """
-import json, os, sys, glob, time, warnings
+import json, os, re, sys, glob, time, warnings
 warnings.filterwarnings("ignore")
 import numpy as np, librosa, soundfile as sf
 try:
@@ -30,10 +34,19 @@ except Exception:
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "out", "chops")
 NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']
-SCALES = {  # semitone sets, natural minor / major
-    "min": {0,2,3,5,7,8,10},
-    "maj": {0,2,4,5,7,9,11},
-}
+FLATS = {'Db':'C#','Eb':'D#','Gb':'F#','Ab':'G#','Bb':'A#','Cb':'B','Fb':'E'}
+
+def parse_key(key):
+    """'Dmin', 'A#min', 'Bbmin', 'Ebmaj' -> (root pitch class, 'min'|'maj'). The old slice-based parse
+    turned 'Bbmin' into 'A#A#' and crashed. Only the root matters downstream: the melody tables are
+    written in a minor key and --key just transposes them."""
+    m = re.fullmatch(r"([A-Ga-g])([#b]?)(min|minor|m|maj|major)?", key.strip())
+    if not m:
+        sys.exit(f'bad --key "{key}" - expected like Dmin, A#min, Bbmin, Ebmaj')
+    name = m.group(1).upper() + m.group(2)
+    name = FLATS.get(name, name)
+    mode = "maj" if (m.group(3) or "min").startswith("maj") else "min"
+    return NAMES.index(name), mode
 # 8 bars as (offset-in-bar, target MIDI note). The FIRST version of this was rhythm-only and
 # let each chop keep whatever pitch it happened to have - 7 of 12 landed on C4 and the result was
 # a drone for 8 bars. Justin binned it. Pitch is now part of the pattern, not a side effect:
@@ -56,6 +69,22 @@ MELODY = [
 # leaves the formants where they were - preservation is free, not an extra step. That buys a much
 # wider usable shift range, which is what lets the assignment keep source diversity while still
 # putting the melody in the right octave.
+# The DARBY loop (138, Bb minor, Bbm - Dbmaj7 - Fm - Eb): every slot is a tone of THAT bar's chord,
+# and each bar starts on the "and" of 1 so the downbeat stays with the kick + 808. Bars 5-7 repeat
+# 1-3 and bar 8 turns it round. Written in Bb, so --key A#min means no transpose.
+Ab4, Bb4, G4, Db5, Eb5 = 68, 70, 67, 73, 75
+MELODY_DARBY = [
+    [(0.5, F5), (1.25, Db5), (2, Bb4), (3.5, Db5)],
+    [(0.5, F5), (1.25, C5), (2, Ab4), (3, F4)],
+    [(0.5, Ab4), (1.25, C5), (2, F5), (2.75, C5)],
+    [(0.5, G4), (1.25, Bb4), (2, Eb5), (3.5, Bb4)],
+    [(0.5, F5), (1.25, Db5), (2, Bb4), (3.5, Db5)],
+    [(0.5, F5), (1.25, C5), (2, Ab4), (3, F4)],
+    [(0.5, Ab4), (1.25, C5), (2, F5), (2.75, C5)],
+    [(0.5, Eb5), (1.25, Bb4), (2, G4), (2.75, Bb4)],
+]
+# table, the root it is written in, and the --key that means "no transpose"
+MELODIES = {"dm": (MELODY, 2, "Dmin"), "darby": (MELODY_DARBY, 10, "A#min")}
 MAX_SHIFT_PRESERVE = 12
 MAX_SHIFT_FOLLOW = 5   # chipmunk is a genre-correct choice, but it breaks sooner
 MELODY_ROOT = 2  # the MELODY table above is written in D minor; --key transposes it from here
@@ -85,10 +114,16 @@ def main():
     if len(sys.argv) < 2:
         print(__doc__); sys.exit(1)
     src = sys.argv[1]
-    key = sys.argv[sys.argv.index("--key")+1] if "--key" in sys.argv else "Dmin"
+    melody_name = sys.argv[sys.argv.index("--melody")+1] if "--melody" in sys.argv else "dm"
+    if melody_name not in MELODIES:
+        sys.exit(f'bad --melody "{melody_name}" - one of {", ".join(MELODIES)}')
+    global MELODY, MELODY_ROOT
+    MELODY, MELODY_ROOT, own_key = MELODIES[melody_name]
+    # Without --key, use the melody's own key: a darby run with the old "Dmin" default quietly moved a
+    # Bb-minor hook to D minor.
+    key = sys.argv[sys.argv.index("--key")+1] if "--key" in sys.argv else own_key
     bpm = float(sys.argv[sys.argv.index("--bpm")+1] if "--bpm" in sys.argv else 128)
-    root = NAMES.index(key[:-3].upper().replace("B","A#") if len(key)>4 else key[:-3].upper())
-    scale = {(root+i) % 12 for i in SCALES[key[-3:]]}
+    root, _mode = parse_key(key)
     spb = 60.0/bpm
     # --key used to be recorded in the manifest and nothing else, which would hand you a D minor
     # melody labelled E minor. Transpose the written shape to the requested root instead.
@@ -107,15 +142,12 @@ def main():
     # closed ones, which cannot complain. Filenames are timestamped per run, so nothing collides
     # and leaving them costs a few MB. --clean is opt-in for when you know nothing needs them.
     run = time.strftime("%H%M%S")
-    if "--clean" in sys.argv:
-        gone = 0
-        for f in glob.glob(os.path.join(OUT, "*.wav")):
-            try: os.remove(f); gone += 1
-            except PermissionError: pass
-        print(f"--clean: removed {gone} old chop files")
-    else:
-        old = len(glob.glob(os.path.join(OUT, "*.wav")))
-        if old: print(f"({old} existing chops left in place - a saved set may reference them; --clean to purge)")
+    # Snapshot now, delete at the very end: --clean used to purge first, so a run that then failed
+    # (no usable chops, nothing within range) left no chops at all.
+    old_files = glob.glob(os.path.join(OUT, "*.wav"))
+    clean = "--clean" in sys.argv
+    if not clean and old_files:
+        print(f"({len(old_files)} existing chops left in place - a saved set may reference them; --clean to purge)")
 
     sr_a = 22050
     ya, _ = librosa.load(src, sr=sr_a, mono=True)
@@ -200,6 +232,14 @@ def main():
                            src=round(c["start"], 2), note=note, shift=round(float(c["shift"]), 2)))
     mf = os.path.join(ROOT, "out", "chops-place.json")
     json.dump(dict(bpm=bpm, bars=len(MELODY), source=src, key=key, clips=placed), open(mf, "w"), indent=1)
+    if clean:
+        mine = {os.path.abspath(p["file"]) for p in placed}
+        gone = 0
+        for f in old_files:
+            if os.path.abspath(f) in mine: continue  # a same-second rerun reuses names; never delete the new ones
+            try: os.remove(f); gone += 1
+            except PermissionError: pass
+        print(f"--clean: removed {gone} old chop files (after the new run succeeded)")
     print(f"wrote {len(placed)} chops to {OUT}\nmanifest {mf}\nnow: node_modules/.bin/tsx scripts/chops.ts")
 
 main()

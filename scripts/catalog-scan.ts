@@ -1,4 +1,5 @@
-// Refresh catalog stubs + index.yaml. Never overwrites an entry that already exists on disk.
+// Refresh catalog stubs + index.yaml. Never overwrites an entry that already exists on disk, in any kind dir.
+// The index is rebuilt from every entry file on disk, so hand-added entries stay in it.
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
@@ -67,23 +68,45 @@ for (const d of ls(FACTORY_PACKS))
 const seen = new Map<string, Entry>();
 for (const e of found) if (!seen.has(e.id)) seen.set(e.id, e);
 
+// Where every entry already lives, in ANY kind dir and whatever the filename. An entry hand-moved between
+// dirs must be found here, not re-stubbed in the scanned kind's dir where the stub would shadow the edited file.
+type OnDisk = { rel: string; entry: Entry };
+const onDisk = new Map<string, OnDisk>();
+const dupes: string[] = [];
+for (const dir of Object.values(KIND_DIR))
+  for (const f of ls(path.join(CATALOG, dir))) {
+    if (!f.isFile() || !/\.ya?ml$/i.test(f.name)) continue;
+    const rel = `${dir}/${f.name}`;
+    const entry: Entry = YAML.parse(fs.readFileSync(path.join(CATALOG, rel), "utf8"));
+    if (!entry?.id) continue;
+    if (onDisk.has(entry.id)) dupes.push(`${entry.id}: ${onDisk.get(entry.id)!.rel} and ${rel}`);
+    else onDisk.set(entry.id, { rel, entry });
+  }
+
 let created = 0;
 let kept = 0;
-const index: Record<string, unknown> = {};
 for (const e of seen.values()) {
-  const rel = `${KIND_DIR[e.kind]}/${e.id}.yaml`;
-  const file = path.join(CATALOG, rel);
-  let final = e;
-  if (fs.existsSync(file)) {
-    final = YAML.parse(fs.readFileSync(file, "utf8"));
+  if (onDisk.has(e.id)) {
     kept++;
-  } else {
-    fs.writeFileSync(file, YAML.stringify(e));
-    created++;
+    continue;
   }
-  index[e.id] = {
+  const rel = `${KIND_DIR[e.kind]}/${e.id}.yaml`;
+  fs.writeFileSync(path.join(CATALOG, rel), YAML.stringify(e));
+  onDisk.set(e.id, { rel, entry: e });
+  created++;
+}
+
+// The index covers every entry file on disk, not just what this scan saw: a hand-added entry (or one for a
+// device that is uninstalled right now) must not drop out of the index. Scanned ids first, to keep the order stable.
+const index: Record<string, unknown> = {};
+const orphans: string[] = [];
+for (const id of [...seen.keys(), ...onDisk.keys()]) {
+  if (index[id]) continue;
+  const { rel, entry: final } = onDisk.get(id)!;
+  if (!seen.has(id)) orphans.push(id);
+  index[id] = {
     path: rel,
-    id: e.id,
+    id,
     kind: final.kind,
     format: final.format,
     name: final.name,
@@ -92,4 +115,4 @@ for (const e of seen.values()) {
   };
 }
 fs.writeFileSync(path.join(CATALOG, "index.yaml"), YAML.stringify(index));
-print({ created, kept, total: seen.size });
+print({ created, kept, total: Object.keys(index).length, notScanned: orphans, duplicateIds: dupes });
