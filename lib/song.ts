@@ -5,7 +5,8 @@ import { track as findTrack } from "./live.js";
 
 /** Return the track with this name, or create a MIDI track, name it, and run `init` on it once. */
 export async function getOrCreateTrack(live: Ableton, name: string, init?: (t: Track) => Promise<unknown>): Promise<Track> {
-  for (const t of await live.song.get("tracks")) if ((await t.get("name")) === name) return t;
+  const found = (await live.song.get("tracks")).find((t) => t.raw.name === name);
+  if (found) return found;
   const t = await live.song.createMidiTrack(-1);
   await t.set("name", name);
   if (init) await init(t);
@@ -14,13 +15,12 @@ export async function getOrCreateTrack(live: Ableton, name: string, init?: (t: T
 
 /** Set device parameters by display name. Unknown names are reported, not thrown. */
 export async function setParams(track: Track, deviceName: string, values: Record<string, number>) {
-  const devices = await track.get("devices");
-  let dev;
-  for (const d of devices) if ((await d.get("name")) === deviceName) dev = d;
+  // Names come in .raw with each list - fetching them one by one cost 2.4s per call on Operator (195 params).
+  const dev = (await track.get("devices")).find((d) => d.raw.name === deviceName);
   if (!dev) throw new Error(`no device "${deviceName}" on track`);
   const params = await dev.get("parameters");
   const byName = new Map<string, (typeof params)[number]>();
-  for (const p of params) byName.set((await p.get("name")).trim(), p);
+  for (const p of params) byName.set(p.raw.name.trim(), p);
   const missing: string[] = [];
   for (const [k, v] of Object.entries(values)) {
     const p = byName.get(k);
@@ -28,8 +28,7 @@ export async function setParams(track: Track, deviceName: string, values: Record
       missing.push(k);
       continue;
     }
-    const min = await p.get("min");
-    const max = await p.get("max");
+    const [min, max] = await Promise.all([p.get("min"), p.get("max")]);
     // A parameter can be present but disabled - Auto Pan-Tremolo's Tremolo Shape is dead while the
     // device is in Pan mode, for instance. Live throws on the write. One inapplicable knob should
     // not abort a whole chain, so collect it and carry on. Order matters when a mode switch gates
@@ -133,16 +132,11 @@ export async function runAutomation(live: Ableton, o: AutomationOpts) {
   const { points, bpm, curve = "linear", tickMs = 40 } = o;
   if (points.length < 2) throw new Error("runAutomation: need at least 2 points");
   const t = await findTrack(live, o.track);
-  const devices = await t.get("devices");
-  let dev;
-  for (const d of devices) if ((await d.get("name")) === o.device) dev = d;
+  const dev = (await t.get("devices")).find((d) => d.raw.name === o.device);
   if (!dev) throw new Error(`no device "${o.device}" on track "${o.track}"`);
-  const params = await dev.get("parameters");
-  let p;
-  for (const q of params) if ((await q.get("name")).trim() === o.param) p = q;
+  const p = (await dev.get("parameters")).find((q) => q.raw.name.trim() === o.param);
   if (!p) throw new Error(`no param "${o.param}" on ${o.device}`);
-  const min = await p.get("min");
-  const max = await p.get("max");
+  const [min, max] = await Promise.all([p.get("min"), p.get("max")]);
   const msPerBeat = 60000 / bpm;
   const totalMs = points[points.length - 1][0] * msPerBeat;
 

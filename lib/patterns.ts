@@ -33,7 +33,7 @@ export function trapHats(o: HatOpts = {}): Note[] {
         for (let i = 0; i < 8; i++) out.push(hit(D.chat, t0 + i / 8, i === 0 ? accent : ghost + i * 3, 1 / 8));
         continue;
       }
-      for (let i = 0; i < 4 / base * 4; i++) {
+      for (let i = 0; i < base / 4; i++) {
         const t = t0 + i * step;
         const v = i === 0 ? accent : i === 2 ? accent - 20 : ghost;
         out.push(hit(D.chat, t, v, step));
@@ -68,7 +68,9 @@ export function straightHats(o: StraightHatOpts = {}): Note[] {
       if (openOnAnd && isAnd && (beat === 1 || beat === 3) && D.ohat !== D.chat) out.push(hit(D.ohat, t, accent - 10, step));
       else out.push(hit(D.chat, t, onBeat ? accent : ghost + (rand() < 0.3 ? 10 : 0), step));
     }
-  return swing(humanise(out, 6, 0.008), swingAmt);
+  // Swing BEFORE humanise: swing() only recognises an off-16th sitting on the grid, and humanise
+  // jitter pushed ~70% of them off it, so most offbeats never got swung.
+  return humanise(swing(out, swingAmt), 6, 0.008);
 }
 
 export interface FillOpts {
@@ -207,7 +209,7 @@ export function kickSnare(o: KickSnareOpts = {}): Note[] {
       if (bar % 4 === 3) out.push(hit(D.snare, b + 3.75, 80));
     }
   }
-  return style === "boombap" ? swing(humanise(out, 5, 0.01), 0.58) : style === "ukg" ? swing(humanise(out, 4, 0.006), 0.6) : humanise(out, 4, 0.006);
+  return style === "boombap" ? humanise(swing(out, 0.58), 5, 0.01) : style === "ukg" ? humanise(swing(out, 0.6), 4, 0.006) : humanise(out, 4, 0.006);
 }
 
 export interface BassOpts {

@@ -26,9 +26,11 @@ export function pitch(name: string): number {
   return NOTE_NAMES.indexOf(norm) + (Number(m[2]) + 2) * 12;
 }
 
-const rnd = mulberry(1);
+// Was `Object.assign(rnd, mulberry(n))`, which copies nothing onto a function - every seed() was a
+// no-op and the whole repo ran on one stream seeded with 1. Rebinding is the fix.
+let rnd = mulberry(1);
 export function seed(n: number) {
-  Object.assign(rnd, mulberry(n));
+  rnd = mulberry(n);
 }
 function mulberry(a: number) {
   const f = () => {
@@ -221,8 +223,10 @@ export async function pushClip(live: Ableton, track: Track, slot: number, notes:
 export async function clearArrangementRange(track: Track, startBeat: number, lengthBeats: number) {
   const end = startBeat + lengthBeats;
   for (const c of await track.get("arrangement_clips")) {
-    const cStart = await c.get("start_time");
-    const cEnd = cStart + (await c.get("length"));
+    // raw start/end are timeline positions and ride along with the list. `length` was wrong here:
+    // it is the loop length, shorter than the clip on the timeline when a looped clip is extended.
+    const cStart = c.raw.start_time;
+    const cEnd = c.raw.end_time;
     if (cStart < end && cEnd > startBeat) await track.deleteClip(c.raw.id);
   }
 }

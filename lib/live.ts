@@ -45,7 +45,9 @@ export async function track(live: Ableton, ref: string | number) {
   if (ref === "master") return live.song.get("master_track");
   const tracks = await live.song.get("tracks");
   if (typeof ref === "number") return tracks[ref];
-  for (const t of tracks) if ((await t.get("name")) === ref) return t;
+  // raw.name arrives with the track list - no extra round trip per track.
+  const t = tracks.find((x) => x.raw.name === ref);
+  if (t) return t;
   throw new Error(`no track "${ref}"`);
 }
 
