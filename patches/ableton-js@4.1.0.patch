@@ -1,0 +1,31 @@
+diff --git a/index.js b/index.js
+index e185bfaa5787f98b637152c28d4b89a93cfd02ff..0c379e558e3c36599781a6d1a2b8fd7a6a8bec99 100644
+--- a/index.js
++++ b/index.js
+@@ -344,6 +344,9 @@ export class Ableton extends EventEmitter {
+                 : command.ns;
+             this.messageId = (this.messageId + 1) % 256;
+             let timeoutId = null;
++            // Patched (able): a reply that lands before sendRaw resolves must not leave an
++            // orphan timer holding the process open for commandTimeoutMs.
++            let settled = false;
+             const clearCurrentTimeout = () => {
+                 if (timeoutId) {
+                     clearTimeout(timeoutId);
+@@ -351,6 +354,8 @@ export class Ableton extends EventEmitter {
+             };
+             const startTimeout = () => {
+                 clearCurrentTimeout();
++                if (settled)
++                    return;
+                 timeoutId = setTimeout(() => {
+                     rej(new TimeoutError(`The command ${cls}.${command.name}(${arg}) timed out after ${timeout} ms.`, payload));
+                 }, timeout);
+@@ -367,6 +372,7 @@ export class Ableton extends EventEmitter {
+                         });
+                     }
+                     this.setPing(duration);
++                    settled = true;
+                     clearCurrentTimeout();
+                     res(result);
+                 },

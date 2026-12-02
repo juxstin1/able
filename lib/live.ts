@@ -1,11 +1,38 @@
 import { Ableton } from "ableton-js";
+import { existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const SERVER_PORT_FILE = join(tmpdir(), "ableton-js-server.port");
+const CONNECT_MS = 5000;
 
 /** Open a connection, run fn, always close. Live must have the AbletonJS control surface enabled. */
 export async function withLive<T>(fn: (live: Ableton) => Promise<T>): Promise<T> {
+  // ableton-js start() waits FOREVER for the server port file before its own timeout even
+  // arms - so a dead Remote Script hangs every call silently. Fail fast instead.
+  if (!existsSync(SERVER_PORT_FILE)) {
+    throw new Error(
+      `AbletonJS is not running in Live (no ${SERVER_PORT_FILE}). ` +
+        "Preferences > Link, Tempo & MIDI: toggle the AbletonJS control surface off/on.",
+    );
+  }
   // Default 2000ms command timeout is too tight for loading heavy devices (Drum Racks,
   // sampled instruments) back-to-back - each browser.load_item can take several seconds.
   const live = new Ableton({ logger: undefined, commandTimeoutMs: 10000 });
-  await live.start(8000);
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    await Promise.race([
+      live.start(), // no arg: start(ms) leaves its own timer running even on success
+      new Promise((_, rej) => {
+        timer = setTimeout(() => rej(new Error(`No answer from Live in ${CONNECT_MS}ms`)), CONNECT_MS);
+      }),
+    ]);
+  } catch (e) {
+    await live.close();
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
   try {
     return await fn(live);
   } finally {
