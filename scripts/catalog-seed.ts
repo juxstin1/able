@@ -1,4 +1,6 @@
 // Seed knowledge into catalog entries. Only fills fields that are still empty, so hand edits win.
+// Each entry records the fields seeding has already dealt with (`seeded:`), so a field you deliberately
+// blanked stays blank on the next run. To re-seed a field, delete it from that list.
 // Re-runnable. Add to SEED as knowledge grows; run after catalog-scan.
 import fs from "node:fs";
 import path from "node:path";
@@ -7,6 +9,7 @@ import { CATALOG } from "../lib/paths.js";
 import { loadIndex, type Entry } from "../lib/catalog.js";
 import { print } from "../lib/live.js";
 
+type SeedEntry = Entry & { seeded?: string[] };
 type Seed = Partial<Pick<Entry, "tags" | "good_for" | "avoid" | "key_params" | "notes" | "kind">>;
 
 const SEED: Record<string, Seed> = {
@@ -218,6 +221,7 @@ const SEED: Record<string, Seed> = {
   "pack-punch-and-tilt": { tags: ["drums", "racks", "transient", "eq"], good_for: "drum-shaping effect racks" },
 };
 
+const isEmpty = (c: unknown) => c === "" || c === undefined || (Array.isArray(c) && c.length === 0);
 const index = loadIndex();
 let filled = 0;
 const missing: string[] = [];
@@ -228,16 +232,19 @@ for (const [id, seed] of Object.entries(SEED)) {
     continue;
   }
   const file = path.join(CATALOG, row.path);
-  const e: Entry = YAML.parse(fs.readFileSync(file, "utf8"));
+  const e: SeedEntry = YAML.parse(fs.readFileSync(file, "utf8"));
   let touched = false;
+  const done = new Set<string>(e.seeded ?? []);
+  // Seeded before the marker existed: if any seed field (kind never counts, it is never blank) already has
+  // content, this entry has been through seeding, so its blank fields are intentional.
+  const settled = !e.seeded && Object.keys(seed).some((f) => f !== "kind" && !isEmpty(e[f as keyof Seed]));
   for (const [k, v] of Object.entries(seed) as [keyof Seed, unknown][]) {
-    const cur = e[k] as unknown;
-    const empty = cur === "" || cur === undefined || (Array.isArray(cur) && cur.length === 0);
-    if (empty) {
-      (e as unknown as Record<string, unknown>)[k] = v;
-      touched = true;
-    }
+    if (done.has(k)) continue;
+    if (isEmpty(e[k]) && !settled) (e as unknown as Record<string, unknown>)[k] = v;
+    done.add(k);
+    touched = true;
   }
+  if (touched) e.seeded = [...done];
   if (e.unclassified) {
     delete e.unclassified;
     touched = true;

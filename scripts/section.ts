@@ -51,7 +51,7 @@ if (keys) writeMidi(`${tag}-keys.mid`, keys, style.bpm);
 
 print(
   await withLive(async (live) => {
-    await ensureScenes(live, SCENE + 1);
+    const scenes = await ensureScenes(live, SCENE + 1);
     const p = style.prefix;
     const pushed: string[] = [];
 
@@ -73,7 +73,6 @@ print(
       await pushClip(live, t, SCENE, keys as Note[], BARS * 4, `${tag} keys`);
       pushed.push("keys");
     }
-    const scenes = await live.song.get("scenes");
     await scenes[SCENE].set("tempo", style.bpm);
     await scenes[SCENE].set("name", `${args[0]} ${args[1]}`);
 

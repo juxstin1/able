@@ -18,7 +18,7 @@
 import fs from "node:fs";
 import YAML from "yaml";
 import { withLive, print } from "../lib/live.js";
-import { fireScene, runAutomation, type AutomationOpts } from "../lib/song.js";
+import { fireScene, runAutomation, stopTransport, type AutomationOpts } from "../lib/song.js";
 
 interface Section {
   name: string;
@@ -31,17 +31,22 @@ const file = process.argv[2];
 if (!file) throw new Error("usage: arrange.ts <song.yaml>");
 const { sections } = YAML.parse(fs.readFileSync(file, "utf8")) as { sections: Section[] };
 
+// Always leaves Live stopped: after the last section, and on any error part-way through.
 print(
   await withLive(async (live) => {
     const played: { name: string; scene: number; bpm: number }[] = [];
-    for (const s of sections) {
-      await fireScene(live, s.scene - 1, s.name);
-      const bpm = await live.song.get("tempo");
-      const sectionMs = s.bars * 4 * (60000 / bpm);
-      const waits: Promise<unknown>[] = [new Promise((r) => setTimeout(r, sectionMs))];
-      for (const a of s.automation ?? []) waits.push(runAutomation(live, { ...a, bpm }));
-      await Promise.all(waits);
-      played.push({ name: s.name, scene: s.scene, bpm });
+    try {
+      for (const s of sections) {
+        await fireScene(live, s.scene - 1, s.name);
+        const bpm = await live.song.get("tempo");
+        const sectionMs = s.bars * 4 * (60000 / bpm);
+        const waits: Promise<unknown>[] = [new Promise((r) => setTimeout(r, sectionMs))];
+        for (const a of s.automation ?? []) waits.push(runAutomation(live, { ...a, bpm }));
+        await Promise.all(waits);
+        played.push({ name: s.name, scene: s.scene, bpm });
+      }
+    } finally {
+      await stopTransport(live);
     }
     return { played };
   }),

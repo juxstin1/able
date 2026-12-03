@@ -39,7 +39,8 @@ reused.
   where a track lives. Each scene carries its own tempo, set from the style's `bpm`.
 - `drums.ts <style> --arrangement [--start N]` writes straight into the **Arrangement** timeline.
 - `arrange-build.ts <song.yaml>` copies each section's Session clips into Arrangement, back to
-  back. This is the thing that actually fills the timeline.
+  back. This is the thing that actually fills the timeline. It validates the whole yaml before writing,
+  tiles a clip shorter than `bars` to fill it, and fails on a longer one or a clip it didn't make.
 - `arrange.ts` does **not** touch Arrangement despite the name - it fires a scene sequence live and
   runs automation while it plays. Same `song.yaml` shape, different outcome.
 
@@ -70,7 +71,7 @@ Three layers, in this order:
 
 - `scripts/catalog-scan.ts` rescans installed devices; never overwrites an existing entry.
 - `scripts/catalog-seed.ts` fills only still-empty fields from its SEED table; hand edits win.
-- `scripts/browser-dump.ts` walks Live (~6400 items, mostly drum kits) and relinks. `--cached`
+- `scripts/browser-dump.ts` walks Live (~22k rows, ~1000 folder expansions, 12 in flight) and relinks. `--cached`
   relinks from the JSON without walking. Rerun after installing packs.
 - `scripts/browser-find.ts "808" --root sounds --cat Bass` searches the cache, so it needs
   `browser.json` to exist. Live's `sounds` root has 19 categories of `.adv/.adg` presets; devices
@@ -181,7 +182,9 @@ Each of these was checked; don't spend time working around them:
 - `docs/mixing-chain.md` - device-to-slot map, plus (section 0) when the answer is levels or
   arrangement rather than a device at all. `docs/design.md` - the design and build order.
 - Live may be open with other work. Never delete or overwrite tracks or clips you did not create
-  in this session.
+  in this session. The writers enforce it: every clip they make ends in an invisible zero-width
+  space (`OWN_MARK`, lib/midi.ts), and they refuse to replace any clip without it unless `--force`.
+  Arrangement-mode writers no longer change the set tempo unless `--set-tempo`.
 - `project-files/<name>/` is one Live project's working files, audio included: the `.als`, the
   source MIDI, the `score.json` a build wrote before touching Live, its receipts, bounced and
   consolidated `Samples/`, and the generated `FX Options/` renders. A clone is the whole project,

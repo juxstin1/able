@@ -1,5 +1,10 @@
 // Vocal chops from one of Justin's own recordings, placed into the Arrangement in time.
-// usage: node_modules/.bin/tsx scripts/chops.ts [--start 1] [--track "PF Chops"] [--manifest out/chops-place.json]
+// usage: node_modules/.bin/tsx scripts/chops.ts [--start 1] [--track "PF Chops"] [--manifest out/chops-place.json] [--set-tempo] [--force]
+//
+// Clears the track's existing Arrangement clips first, but only ones these tools made (named
+// "chop"); any other clip on that track makes it refuse unless --force. The set's tempo is left
+// alone (the arrangement is probably already in use) and the mismatch with the manifest's bpm is
+// reported; --set-tempo changes it.
 //
 // The chop WAVs and the manifest are cut by the python side first (onset detection, pitch
 // snapping to the key, fades) - this only places them. Same generate-to-disk-then-push order as
@@ -14,6 +19,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { withLive, print } from "../lib/live.js";
 import { ROOT } from "../lib/paths.js";
+import { clearArrangementRange, tagOwned } from "../lib/midi.js";
 
 const args = process.argv.slice(2);
 const flag = (n: string, d: string) => (args.includes(`--${n}`) ? args[args.indexOf(`--${n}`) + 1] : d);
@@ -31,25 +37,19 @@ if (missing.length) throw new Error(`${missing.length} chop files missing, first
 
 print(
   await withLive(async (live) => {
-    const tracks = await live.song.get("tracks");
-    let t = null;
-    for (const x of tracks) if ((await x.get("name")) === TRACK) t = x;
+    let t = (await live.song.get("tracks")).find((x) => x.raw.name === TRACK) ?? null;
     const created = !t;
     if (!t) {
       if (CLEAR_ONLY) return { track: TRACK, clearedFirst: 0, clearOnly: true, note: "no such track" } as never;
       t = await live.song.createAudioTrack(-1);
       await t.set("name", TRACK);
     }
-    await live.song.set("tempo", man.bpm);
+    if (args.includes("--set-tempo")) await live.song.set("tempo", man.bpm);
+    const liveBpm = await live.song.get("tempo");
 
-    // Only ever clear our own track. Never touch clips on a track we did not make.
-    let cleared = 0;
-    if ((await t.get("name")) === TRACK) {
-      for (const c of await t.get("arrangement_clips")) {
-        await t.deleteClip(c);
-        cleared++;
-      }
-    }
+    // The track is found by name, so that proves nothing about the clips on it. Clear only clips
+    // we made ("chop"); a foreign clip aborts before anything is deleted (--force overrides).
+    const cleared = await clearArrangementRange(t, 0, Number.MAX_SAFE_INTEGER);
 
     if (CLEAR_ONLY) return { track: TRACK, clearedFirst: cleared, clearOnly: true };
 
@@ -68,10 +68,10 @@ print(
         await c.set("warping", false);
         unwarped++;
       }
-      await c.set("name", "chop");
+      await c.set("name", tagOwned("chop"));
     }
     await live.application.view.showView("Arranger");
     await live.song.set("current_song_time", offset);
-    return { track: TRACK, createdTrack: created, clearedFirst: cleared, bpm: man.bpm, startBar: START_BAR, bars: man.bars, placed: placed.length, unwarped };
+    return { track: TRACK, createdTrack: created, clearedFirst: cleared, bpm: man.bpm, liveBpm, tempoMismatch: Math.abs(liveBpm - man.bpm) > 0.01 ? "set's tempo left alone - pass --set-tempo to change it" : undefined, startBar: START_BAR, bars: man.bars, placed: placed.length, unwarped };
   }),
 );

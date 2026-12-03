@@ -17,7 +17,9 @@ const nameOf = (p: number) => `${NOTE_NAMES[p % 12]}${Math.floor(p / 12) - 2}`;
 
 print(
   await withLive(async (live) => {
-    const t = await findTrack(live, trackRef);
+    const ref = /^\d+$/.test(trackRef) ? Number(trackRef) : trackRef; // findTrack indexes only on a number
+    const t = await findTrack(live, ref);
+    if (!t) throw new Error(`no track at index ${ref}`);
     const pads = KIT ? padsFor(KIT).pads : ({} as Record<string, number>);
     const out: Record<string, unknown>[] = [];
 

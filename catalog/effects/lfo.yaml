@@ -12,5 +12,5 @@ source: core-library
 load:
   root: audio_effects
   path:
-    - CV LFO
-  uri: query:AudioFx#CV%20LFO
+    - LFO
+  uri: query:AudioFx#LFO

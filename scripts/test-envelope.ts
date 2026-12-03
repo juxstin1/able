@@ -50,7 +50,9 @@ print(
     await clip.stop();
 
     const sawPlaying = samples.some((s) => s.state === 1); // AutomationState.Playing
-    const movedTowardTarget = samples.some((s) => Math.abs(s.value - target) < Math.abs(baseline - target) * 0.5);
+    // Tight tolerance on purpose: the old half-distance check passed even when the 0..1 value went
+    // to Live unscaled, because on a -1..1 range raw 0.9 sits close to the scaled 0.8.
+    const movedTowardTarget = samples.some((s) => Math.abs(s.value - target) < (max - min) * 0.02);
 
     return {
       outcome: sawPlaying && movedTowardTarget ? "CONFIRMED - real envelope, independently verified" : "UNCONFIRMED - call didn't throw, but automation_state/value never showed it playing",

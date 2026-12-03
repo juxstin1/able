@@ -44,7 +44,7 @@ function rollingPhrase(variant: "tight" | "octave"): Note[] {
       );
     }
   }
-  return swing(humanise(notes, 4, 0.004), 0.6);
+  return humanise(swing(notes, 0.6), 4, 0.004); // swing first - humanise jitter hides offbeats from swing()
 }
 
 async function place(track: Track, startBar: number, bars: number, notes: Note[], name: string) {

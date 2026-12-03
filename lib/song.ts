@@ -3,24 +3,43 @@ import type { Ableton } from "ableton-js";
 import type { Track } from "ableton-js/ns/track";
 import { track as findTrack } from "./live.js";
 
-/** Return the track with this name, or create a MIDI track, name it, and run `init` on it once. */
-export async function getOrCreateTrack(live: Ableton, name: string, init?: (t: Track) => Promise<unknown>): Promise<Track> {
-  for (const t of await live.song.get("tracks")) if ((await t.get("name")) === name) return t;
+/**
+ * Return the track with this name, or create a MIDI track, name it, and run `init` on it.
+ * A found track that has no devices at all also gets `init`: a first load that failed halfway
+ * leaves an empty track, and without this it would be reused empty forever.
+ */
+export async function getOrCreateTrack(live: Ableton, name: string, init?: (t: Track) => Promise<unknown>, existing?: Track[]): Promise<Track> {
+  // `existing`: a track list the caller already fetched, to skip the re-read (only valid for names
+  // that differ from each other, since tracks created in between are not in it).
+  const found = (existing ?? (await live.song.get("tracks"))).find((t) => t.raw.name === name);
+  if (found) {
+    if (init && (await found.get("devices")).length === 0) await init(found);
+    return found;
+  }
   const t = await live.song.createMidiTrack(-1);
   await t.set("name", name);
   if (init) await init(t);
   return t;
 }
 
+/** Stop everything and the transport. Never throws - it runs in finally blocks and must not mask the real error. */
+export async function stopTransport(live: Ableton) {
+  try {
+    await live.song.stopAllClips();
+    await live.song.stopPlaying();
+  } catch (e) {
+    console.error(`stopTransport failed: ${(e as Error).message}`);
+  }
+}
+
 /** Set device parameters by display name. Unknown names are reported, not thrown. */
 export async function setParams(track: Track, deviceName: string, values: Record<string, number>) {
-  const devices = await track.get("devices");
-  let dev;
-  for (const d of devices) if ((await d.get("name")) === deviceName) dev = d;
+  // Names come in .raw with each list - fetching them one by one cost 2.4s per call on Operator (195 params).
+  const dev = (await track.get("devices")).find((d) => d.raw.name === deviceName);
   if (!dev) throw new Error(`no device "${deviceName}" on track`);
   const params = await dev.get("parameters");
   const byName = new Map<string, (typeof params)[number]>();
-  for (const p of params) byName.set((await p.get("name")).trim(), p);
+  for (const p of params) byName.set(p.raw.name.trim(), p);
   const missing: string[] = [];
   for (const [k, v] of Object.entries(values)) {
     const p = byName.get(k);
@@ -28,8 +47,7 @@ export async function setParams(track: Track, deviceName: string, values: Record
       missing.push(k);
       continue;
     }
-    const min = await p.get("min");
-    const max = await p.get("max");
+    const [min, max] = await Promise.all([p.get("min"), p.get("max")]);
     // A parameter can be present but disabled - Auto Pan-Tremolo's Tremolo Shape is dead while the
     // device is in Pan mode, for instance. Live throws on the write. One inapplicable knob should
     // not abort a whole chain, so collect it and carry on. Order matters when a mode switch gates
@@ -62,18 +80,21 @@ export async function fireScene(live: Ableton, index: number, name?: string) {
 }
 
 /**
- * Make sure at least n scenes exist. Adds exactly (n - current) scenes, computed once - does NOT
- * loop on a re-read of scene count. Live applies createScene on its own thread tick, a beat after
- * our socket read returns, so re-checking scenes.length per iteration is a race: the reread keeps
- * reporting the pre-create count and the loop runs away, spamming createScene until Live chokes.
- * Hit this for real 2026-09-03 - runaway scene creation took Live down. Never loop-and-reread here.
+ * Make sure at least n scenes exist and return the full scene list. Adds exactly (n - current)
+ * scenes, computed once - does NOT loop on a re-read of scene count. Live applies createScene on
+ * its own thread tick, a beat after our socket read returns, so re-checking scenes.length per
+ * iteration is a race: the reread keeps reporting the pre-create count and the loop runs away,
+ * spamming createScene until Live chokes. Hit this for real 2026-09-03 - runaway scene creation
+ * took Live down. Never loop-and-reread here. For the same reason the list is NOT re-read after
+ * creating: createScene already returns each new Scene, so we append those to the list we had.
  */
 export async function ensureScenes(live: Ableton, n: number) {
   if (n > 64) throw new Error(`ensureScenes(${n}): refusing - that's almost certainly a mistake, not a real scene count`);
   const scenes = await live.song.get("scenes");
   const need = n - scenes.length;
-  for (let i = 0; i < need; i++) await live.song.createScene(-1);
-  return need > 0 ? live.song.get("scenes") : scenes;
+  const created: typeof scenes = [];
+  for (let i = 0; i < need; i++) created.push(await live.song.createScene(-1));
+  return [...scenes, ...created];
 }
 
 export interface PeakReading {
@@ -86,7 +107,7 @@ export interface PeakReading {
 export async function peakLevels(live: Ableton, tracks: Track[], ms = 4000, intervalMs = 50): Promise<PeakReading[]> {
   const master = await live.song.get("master_track");
   const all = [...tracks, master];
-  const names = await Promise.all(tracks.map((t) => t.get("name")));
+  const names = tracks.map((t) => t.raw.name); // free with the track list
   names.push("Master");
   const peaks = new Array(all.length).fill(0);
   const start = Date.now();
@@ -133,16 +154,11 @@ export async function runAutomation(live: Ableton, o: AutomationOpts) {
   const { points, bpm, curve = "linear", tickMs = 40 } = o;
   if (points.length < 2) throw new Error("runAutomation: need at least 2 points");
   const t = await findTrack(live, o.track);
-  const devices = await t.get("devices");
-  let dev;
-  for (const d of devices) if ((await d.get("name")) === o.device) dev = d;
+  const dev = (await t.get("devices")).find((d) => d.raw.name === o.device);
   if (!dev) throw new Error(`no device "${o.device}" on track "${o.track}"`);
-  const params = await dev.get("parameters");
-  let p;
-  for (const q of params) if ((await q.get("name")).trim() === o.param) p = q;
+  const p = (await dev.get("parameters")).find((q) => q.raw.name.trim() === o.param);
   if (!p) throw new Error(`no param "${o.param}" on ${o.device}`);
-  const min = await p.get("min");
-  const max = await p.get("max");
+  const [min, max] = await Promise.all([p.get("min"), p.get("max")]);
   const msPerBeat = 60000 / bpm;
   const totalMs = points[points.length - 1][0] * msPerBeat;
 

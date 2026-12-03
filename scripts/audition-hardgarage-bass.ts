@@ -31,7 +31,7 @@ function phrase(octave: boolean): Note[] {
       hit(bar === 3 ? F : C, b + 3.75, 106, 0.2),
     );
   }
-  return swing(humanise(notes, 4, 0.004), 0.6);
+  return humanise(swing(notes, 0.6), 4, 0.004); // swing first - humanise jitter hides offbeats from swing()
 }
 
 async function place(t: Track, startBar: number, bars: number, notes: Note[], name: string) {

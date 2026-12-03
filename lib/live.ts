@@ -1,5 +1,5 @@
 import { Ableton } from "ableton-js";
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -24,7 +24,12 @@ export async function withLive<T>(fn: (live: Ableton) => Promise<T>): Promise<T>
     await Promise.race([
       live.start(), // no arg: start(ms) leaves its own timer running even on success
       new Promise((_, rej) => {
-        timer = setTimeout(() => rej(new Error(`No answer from Live in ${CONNECT_MS}ms`)), CONNECT_MS);
+        timer = setTimeout(() => {
+          // The port file outlives Live. If Live restarted and AbletonJS has not started, the file is
+          // stale and nothing answers - say so rather than leaving a bare timeout.
+          const since = statSync(SERVER_PORT_FILE).mtime.toLocaleTimeString();
+          rej(new Error(`No answer from Live in ${CONNECT_MS}ms. AbletonJS last started at ${since} - if Live restarted since, toggle the AbletonJS control surface off/on.`));
+        }, CONNECT_MS);
       }),
     ]);
   } catch (e) {
@@ -44,8 +49,13 @@ export async function withLive<T>(fn: (live: Ableton) => Promise<T>): Promise<T>
 export async function track(live: Ableton, ref: string | number) {
   if (ref === "master") return live.song.get("master_track");
   const tracks = await live.song.get("tracks");
-  if (typeof ref === "number") return tracks[ref];
-  for (const t of tracks) if ((await t.get("name")) === ref) return t;
+  if (typeof ref === "number") {
+    if (!tracks[ref]) throw new Error(`no track ${ref} (set has ${tracks.length})`);
+    return tracks[ref];
+  }
+  // raw.name arrives with the track list - no extra round trip per track.
+  const t = tracks.find((x) => x.raw.name === ref);
+  if (t) return t;
   throw new Error(`no track "${ref}"`);
 }
 

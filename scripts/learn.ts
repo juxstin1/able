@@ -1,6 +1,8 @@
 // The knowledge store for things learned from video. Cheap to write to, and it prunes itself.
 //   add:      tsx scripts/learn.ts add "<claim>" --topic chops --video <id> --channel "<name>" [--class firsthand|reputable|generic|seo|vendor] [--t 245] [--note "..."]
-//   corrob:   tsx scripts/learn.ts corroborate <claim-id> --video <id> --channel "<name>" [--t 245]
+//             `add` never merges: it adds the row and prints near matches plus the exact corroborate command.
+//   corrob:   tsx scripts/learn.ts corroborate <claim-id> --video <id> --channel "<name>" [--t 245] [--replacing <dup-id>]
+//             --replacing folds the dup row (sources, tried, proven/contradicted, note) into <claim-id>, then removes it
 //             [--class firsthand|reputable|generic|seo|vendor] - DEFAULTS TO generic, and a generic
 //             second source cannot lift a claim past `unverified` (rule 3b), so pass it deliberately
 //   list:     tsx scripts/learn.ts list [topic] [--status unverified|corroborated|proven|contradicted]
@@ -41,13 +43,14 @@
 // graph/verdicts.yaml stays the single record of what actually worked.
 import fs from "node:fs";
 import path from "node:path";
-import YAML from "yaml";
+import { loadRows, saveRows, localDate } from "../lib/yamlstore.js";
 import { ROOT } from "../lib/paths.js";
 import { print } from "../lib/live.js";
 import { logVerdict, type Verdict } from "../lib/taste.js";
 
 const NEWLINE = String.fromCharCode(10);
-const FILE = path.join(ROOT, "learn", "claims.yaml");
+// LEARN_CLAIMS_FILE only exists so the merge/refusal logic can be tested against a copy.
+const FILE = process.env.LEARN_CLAIMS_FILE ?? path.join(ROOT, "learn", "claims.yaml");
 const TOPICS = ["chops", "drums", "bass", "keys", "pads", "mix", "arrangement", "sound-design", "workflow"];
 
 type SourceClass = "firsthand" | "reputable" | "generic" | "seo" | "vendor";
@@ -58,12 +61,10 @@ interface Claim {
   sources: Source[]; added: string; tried?: string; note?: string;
 }
 
-const load = (): Claim[] => (fs.existsSync(FILE) ? (YAML.parse(fs.readFileSync(FILE, "utf8")) ?? []) : []);
-const save = (c: Claim[]) => {
-  fs.mkdirSync(path.dirname(FILE), { recursive: true });
-  fs.writeFileSync(FILE, YAML.stringify(c));
-};
-const today = () => new Date().toISOString().slice(0, 10);
+// Throws on an empty/damaged file instead of reading it as [] and overwriting it; writes are atomic.
+const load = (): Claim[] => loadRows<Claim>(FILE, null);
+const save = (c: Claim[]) => saveRows(FILE, null, c);
+const today = localDate;
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").split("-").slice(0, 7).join("-");
 const STOP = new Set("the a an of to in on for with and or is are it its you your do not be at as by from that this if when".split(" "));
 const toks = (s: string) => new Set(s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)));
@@ -111,23 +112,20 @@ if (cmd === "add") {
   if (!["firsthand", "reputable", "generic", "seo", "vendor"].includes(cls)) throw new Error("--class must be firsthand|reputable|generic|seo|vendor");
   const src: Source = { video, channel, cls, ...(flag("t") ? { t: Number(flag("t")) } : {}) };
 
-  const dupe = claims.find((c) => c.topic === topic && similar(c.claim, text) >= 0.75);
-  if (dupe) {
-    if (dupe.sources.some((s) => s.video === video)) { print({ unchanged: dupe.id, reason: "this video is already a source for it" }); process.exit(0); }
-    dupe.sources.push(src);
-    if (dupe.status === "unverified" && canCorroborate(dupe)) dupe.status = "corroborated";
-    save(claims);
-    print({ corroborated: dupe.id, claim: dupe.claim, channels: channels(dupe), status: dupe.status });
-  } else {
+  // Rule 3: text similarity only SUGGESTS. It used to auto-merge at 0.75 containment, which let a short
+  // claim fold into an unrelated long one. Always add the row; show candidates; the operator links.
+  {
     let id = slug(text), n = 2;
     while (claims.some((c) => c.id === id)) id = `${slug(text)}-${n++}`;
     const c: Claim = { id, claim: text, topic, status: "unverified", sources: [src], added: today(), ...(flag("note") ? { note: flag("note") } : {}) };
+    const near = claims.filter((x) => x.topic === topic && similar(x.claim, text) >= 0.3)
+      .map((x) => ({ id: x.id, claim: x.claim, similarity: Number(similar(x.claim, text).toFixed(2)) }))
+      .sort((a, b) => b.similarity - a.similarity);
     claims.push(c); save(claims);
-    // Only a hint - the operator decides whether it is really the same claim.
-    const near = claims.filter((x) => x.id !== id && x.topic === topic && similar(x.claim, text) >= 0.3)
-      .map((x) => ({ id: x.id, claim: x.claim, similarity: Number(similar(x.claim, text).toFixed(2)) }));
+    const q = (s: string) => JSON.stringify(s);
     print({ added: id, status: "unverified", note: "needs a second channel, or a `tried` verdict, to count",
-            ...(near.length ? { maybeSameAs: near, hint: "if one of these is the same technique: learn.ts corroborate <that-id> --video ... --channel ...  then delete this row" } : {}) });
+            ...(near.length ? { maybeSameAs: near,
+              ifSame: `learn.ts corroborate ${near[0].id} --video ${video} --channel ${q(channel)} --class ${cls}${src.t !== undefined ? ` --t ${src.t}` : ""} --replacing ${id}` } : {}) });
   }
 } else if (cmd === "corroborate") {
   const id = args[1];
@@ -135,13 +133,26 @@ if (cmd === "add") {
   const c = claims.find((x) => x.id === id);
   if (!c) throw new Error(`no claim "${id}"`);
   if (!video || !channel) throw new Error("corroborate needs --video and --channel");
-  if (c.sources.some((s) => s.video === video)) throw new Error(`${video} is already a source for ${id}`);
-  c.sources.push({ video, channel, cls: (flag("class") ?? "generic") as SourceClass, ...(flag("t") ? { t: Number(flag("t")) } : {}) });
-  if (c.status === "unverified" && canCorroborate(c)) c.status = "corroborated";
-  // fold away the redundant row if one was added for the same thing
   const drop = flag("replacing");
-  const kept = drop ? claims.filter((x) => x.id !== drop) : claims;
-  save(kept);
+  const dup = drop ? claims.find((x) => x.id === drop) : undefined;
+  if (drop && drop === id) throw new Error("--replacing cannot name the claim being corroborated - that would delete it");
+  if (drop && !dup) throw new Error(`--replacing: no claim "${drop}"`);
+  const newSrc: Source = { video, channel, cls: (flag("class") ?? "generic") as SourceClass, ...(flag("t") ? { t: Number(flag("t")) } : {}) };
+  if (c.sources.some((s) => s.video === video)) throw new Error(`${video} is already a source for ${id}`);
+  // Everything checked before anything is changed: a refusal must leave the store untouched.
+  const decided = (x: Claim) => x.status === "proven" || x.status === "contradicted";
+  if (dup && decided(c) && decided(dup) && c.status !== dup.status)
+    throw new Error(`${id} is ${c.status} but ${dup.id} is ${dup.status} - you tried them and got opposite verdicts; resolve that by hand before merging`);
+  c.sources.push(newSrc);
+  // fold the redundant row INTO the survivor: its sources, tried verdict and note must not vanish with it
+  if (dup) {
+    for (const s of dup.sources) if (!c.sources.some((x) => x.video === s.video)) c.sources.push(s);
+    if (dup.tried && (!c.tried || dup.tried > c.tried)) c.tried = dup.tried;
+    if (decided(dup) && !decided(c)) c.status = dup.status; // a tested verdict outranks counting
+    if (dup.note && !c.note) c.note = dup.note;
+  }
+  if (c.status === "unverified" && canCorroborate(c)) c.status = "corroborated";
+  save(dup ? claims.filter((x) => x !== dup) : claims);
   print({ id: c.id, status: c.status, channels: channels(c), sources: c.sources, ...(drop ? { removedDuplicateRow: drop } : {}) });
 } else if (cmd === "list") {
   const topic = args[1] && !args[1].startsWith("--") ? args[1] : undefined;
@@ -191,7 +202,9 @@ if (cmd === "add") {
         const line = raw.trim();
         const lt = toks(line);
         const sc = [...q].filter((w) => lt.has(w)).reduce((a, w) => a + idf(w), 0);
-        if (sc > 0) hits.push({ video: v, at: line.slice(1, 6), line: line.slice(8, 200), score: Number(sc.toFixed(2)) });
+        // "[MM:SS]" - minutes run past two digits on long videos ("[104:07]"), so no fixed slice.
+        const m = /^\[([\d:]+)\]\s*/.exec(line);
+        if (sc > 0) hits.push({ video: v, at: m ? m[1] : "", line: line.slice(m ? m[0].length : 0, (m ? m[0].length : 0) + 192), score: Number(sc.toFixed(2)) });
       }
     }
     out.transcripts = hits.sort((a, b) => b.score - a.score).slice(0, 8);

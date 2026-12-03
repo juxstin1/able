@@ -26,9 +26,11 @@ export function pitch(name: string): number {
   return NOTE_NAMES.indexOf(norm) + (Number(m[2]) + 2) * 12;
 }
 
-const rnd = mulberry(1);
+// Was `Object.assign(rnd, mulberry(n))`, which copies nothing onto a function - every seed() was a
+// no-op and the whole repo ran on one stream seeded with 1. Rebinding is the fix.
+let rnd = mulberry(1);
 export function seed(n: number) {
-  Object.assign(rnd, mulberry(n));
+  rnd = mulberry(n);
 }
 function mulberry(a: number) {
   const f = () => {
@@ -201,37 +203,79 @@ function vlq(n: number): number[] {
 
 // ---- Live
 
-/** Put notes into session clip slot `slot` on `track`, replacing whatever is there. Returns the clip. */
-export async function pushClip(live: Ableton, track: Track, slot: number, notes: Note[], lengthBeats: number, name?: string) {
-  const slots = await track.get("clip_slots");
-  const s = slots[slot];
-  if (!s) throw new Error(`track has no clip slot ${slot}`);
-  if (await s.get("has_clip")) {
-    console.error(`pushClip: overwriting existing clip in slot ${slot} on "${await track.get("name")}"`);
+// ---- Ownership
+// Project rule: never delete or overwrite a clip we did not create. Every clip our writers make
+// ends in a zero-width space (invisible in Live's UI), so a later run can tell "ours, regenerate in
+// place" from "yours, hands off". Clips made before the mark existed are recognised by the names
+// the old writers gave them. Anything else is refused unless --force is on the command line (or
+// `force: true` is passed). Parsing --force here keeps every script's signature unchanged.
+export const OWN_MARK = "​";
+export const FORCE = process.argv.includes("--force");
+const LEGACY_OURS = /^(trap|boombap|house|ukg)-|^four to the floor$|^chop$/;
+export const tagOwned = (name?: string) => (name ?? "") + OWN_MARK;
+export const isOurClip = (name: string) => name.endsWith(OWN_MARK) || LEGACY_OURS.test(name);
+
+interface Span { id: string; name: string; start_time: number; end_time: number }
+/** Split the clips overlapping [start, end) into ours (safe to replace) and foreign (must not be touched). Pure. */
+export function partitionOverlap(clips: Span[], start: number, end: number) {
+  const ours: Span[] = [];
+  const foreign: Span[] = [];
+  for (const c of clips) if (c.start_time < end && c.end_time > start) (isOurClip(c.name) ? ours : foreign).push(c);
+  return { ours, foreign };
+}
+const describe = (c: Span) => `"${c.name.replace(OWN_MARK, "")}" (beats ${c.start_time}-${c.end_time})`;
+
+// ---- Live
+
+/** Put notes into session clip slot `slot` on `track`, replacing a clip of ours there. Refuses to replace one that isn't (see Ownership). Returns the clip. */
+export async function pushClip(live: Ableton, track: Track, slot: number, notes: Note[], lengthBeats: number, name?: string, opts: { force?: boolean } = {}) {
+  let s = (await track.get("clip_slots"))[slot];
+  // After ensureScenes the track's slot list can lag the new scene by a beat. Re-reading has no
+  // side effect (unlike createScene), so a short bounded wait is safe here.
+  for (let i = 0; i < 20 && !s; i++) {
+    await new Promise((r) => setTimeout(r, 150));
+    s = (await track.get("clip_slots"))[slot];
+  }
+  if (!s) throw new Error(`"${track.raw.name}" has no clip slot ${slot} (scene ${slot + 1})`);
+  if (s.raw.has_clip) {
+    const old = (await s.get("clip"))!;
+    if (!isOurClip(old.raw.name) && !(opts.force ?? FORCE)) {
+      throw new Error(`refusing to overwrite "${old.raw.name}" in slot ${slot} (scene ${slot + 1}) on "${track.raw.name}" - not made by these tools. Pass --force to replace it.`);
+    }
+    console.error(`pushClip: replacing "${old.raw.name.replace(OWN_MARK, "")}" in slot ${slot} on "${track.raw.name}"`);
     await s.deleteClip();
   }
   await s.createClip(lengthBeats);
   const clip = (await s.get("clip"))!;
   await clip.setNotes(notes.map((n) => ({ pitch: n.pitch, time: n.time, duration: n.duration, velocity: n.velocity, muted: n.muted ?? false })));
-  if (name) await clip.set("name", name);
+  await clip.set("name", tagOwned(name));
   return clip;
 }
 
-/** Delete any Arrangement clip(s) on `track` that overlap [startBeat, startBeat + lengthBeats). */
-export async function clearArrangementRange(track: Track, startBeat: number, lengthBeats: number) {
-  const end = startBeat + lengthBeats;
-  for (const c of await track.get("arrangement_clips")) {
-    const cStart = await c.get("start_time");
-    const cEnd = cStart + (await c.get("length"));
-    if (cStart < end && cEnd > startBeat) await track.deleteClip(c.raw.id);
+/**
+ * Delete the Arrangement clip(s) on `track` that overlap [startBeat, startBeat + lengthBeats).
+ * Our own clips are deleted. A foreign clip makes this throw before anything is deleted, unless
+ * `force`; with `skipForeign` it is left alone instead (for parts we are not building this run).
+ * Returns how many clips were deleted.
+ */
+export async function clearArrangementRange(track: Track, startBeat: number, lengthBeats: number, opts: { force?: boolean; skipForeign?: boolean } = {}) {
+  // raw start/end are timeline positions and ride along with the list. `length` was wrong here:
+  // it is the loop length, shorter than the clip on the timeline when a looped clip is extended.
+  const { ours, foreign } = partitionOverlap((await track.get("arrangement_clips")).map((c) => c.raw), startBeat, startBeat + lengthBeats);
+  const force = opts.force ?? FORCE;
+  if (foreign.length && !force && !opts.skipForeign) {
+    throw new Error(`refusing to delete ${foreign.map(describe).join(", ")} on "${track.raw.name}" - not made by these tools. Pass --force to replace.`);
   }
+  const doomed = force ? [...ours, ...foreign] : ours;
+  for (const c of doomed) await track.deleteClip(c.id);
+  return doomed.length;
 }
 
-/** Put notes into an Arrangement clip on `track` at `startBeat`, deleting any existing clip(s) that overlap the range first. */
-export async function replaceArrangementClip(track: Track, startBeat: number, lengthBeats: number, notes: Note[], name?: string) {
-  await clearArrangementRange(track, startBeat, lengthBeats);
+/** Put notes into an Arrangement clip on `track` at `startBeat`, replacing any of our clip(s) that overlap the range first (foreign ones refuse, see clearArrangementRange). */
+export async function replaceArrangementClip(track: Track, startBeat: number, lengthBeats: number, notes: Note[], name?: string, opts: { force?: boolean } = {}) {
+  await clearArrangementRange(track, startBeat, lengthBeats, opts);
   const clip = await track.createMidiClip(startBeat, lengthBeats);
   await clip.setNotes(notes.map((n) => ({ pitch: n.pitch, time: n.time, duration: n.duration, velocity: n.velocity, muted: n.muted ?? false })));
-  if (name) await clip.set("name", name);
+  await clip.set("name", tagOwned(name));
   return clip;
 }

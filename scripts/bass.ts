@@ -22,13 +22,12 @@ writeMidi(`${tag}.mid`, bass, style.bpm);
 
 print(
   await withLive(async (live) => {
-    await ensureScenes(live, SCENE + 1);
+    const scenes = await ensureScenes(live, SCENE + 1);
     const t = await getOrCreateTrack(live, `${style.prefix}Bass`, async (tr) => {
       await loadOnTrack(live, tr, "instruments", ["Operator"]);
       await setParams(tr, "Operator", style.bassInstrument === "operator-808" ? OP_808 : OP_PULSE);
     });
     await pushClip(live, t, SCENE, bass, BARS * 4, `${tag} ${ROOT}`);
-    const scenes = await live.song.get("scenes");
     await scenes[SCENE].set("tempo", style.bpm);
     await fireScene(live, SCENE, `${args[0]} bass`);
     return { style: args[0], track: `${style.prefix}Bass`, scene: SCENE + 1, bpm: style.bpm, root: ROOT, bassInstrument: style.bassInstrument };
