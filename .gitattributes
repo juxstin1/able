@@ -1,0 +1,2 @@
+bin/able text eol=lf
+bin/able.cmd text eol=crlf

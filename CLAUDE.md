@@ -9,6 +9,36 @@ Chat-driven track building in Ableton Live 12.4.5 Suite. Claude talks to Live th
 no build step - every script in `scripts/` is a standalone `tsx` entry point with its usage in a
 header comment. Read that header before running one.
 
+## Use `bin/able` first
+
+Use `bin/able` first; write a new script only when no command fits. It is one fast command (~50ms
+warm, vs ~0.5s+ for a tsx script) backed by a daemon (`lib/daemon.ts`) that holds one Live connection
+and starts itself on first use. Output is JSON; errors go to stderr with exit 1. Details: `able help`.
+
+- Find: `find "808 pure" [--root sounds] [--cat Bass]` (browser cache, rows load straight into `load`), `find "warm bass" --devices` (catalog). Use this, not browser-find/catalog-find - same results, no startup cost.
+- Inspect: `status`, `track <ref>`, `params <track> <device> [--filter t]`, `clips <track> [--kit X.adg] [--grid]`, `levels [--scene N] [--ms 4000]`
+- Read/write anything: `get <path>`, `set <path> <value>`, `tune <track> <device> Name=value ...` (`40%` = 40% of min..max)
+- Make: `new-track <name> [--audio] [--load <id|root:Seg/Seg>]` (idempotent), `load <id|root:Seg/Seg> --track <ref>`
+- Notes: `gen <style> <part> [--bars --seed --root --kit]` (offline, prints JSON) piped to `notes <track> (--slot N | --bar B) [--name s] [--force]`. Also takes a .json/.mid file. `able gen ukg drums --seed 3 | able notes "UKG Drums" --slot 1`
+- Transport: `fire <scene>`, `play`, `stop`, `tempo [bpm]`
+- Compose: `batch` (stdin: JSON array of argv arrays, one request), `raw '<ops json>'` (straight to `lib/batch.ts`)
+- `able daemon status|stop|restart`. Own checkout = own daemon (pipe name hashes the repo root). Log: `out/able-daemon.log`.
+
+Path grammar for `get`/`set` (`able help paths`): `step.step...`, a step is `name` or `name[ref]`; a ref is
+an exact name (trimmed) else a 0-based index. Children: `song -> track[] return[] scene[] master`,
+`track -> device[] slot[N] arr[] mixer`, `scene -> slot[N]`, `slot -> clip`, `device -> param[]`,
+`mixer -> volume panning send[N]`. A last step that is not a child is a property:
+`song.tempo`, `track[Bass].mute`, `track[0].device[Operator].param[Filter Freq].value`,
+`scene[2].name`, `track[Bass].slot[3].clip.name`, `master.device[Limiter].param[Gain].value`.
+Paths and `--slot` are 0-based; `fire`, `--scene`, `--bar` are 1-based like `scripts/`. Clip writes
+follow the ownership rules (refuse foreign clips unless `--force`).
+
+**One-time setup:** run `python remote-script/patch-batch.py` once (it backs up the installed script,
+asserts every anchor, is idempotent), then toggle the AbletonJS control surface off/on. That adds the
+"batch" namespace (`lib/batch.ts`: many ops in one Live tick, so a 195-param Operator dump is one round
+trip instead of ~585). Without it every `able` command still works through a parallel fallback, just slower.
+Offline check of the path grammar and batching: `node_modules/.bin/tsx scripts/test-able-path.ts`.
+
 ## Commands
 
 - Run anything: `node_modules/.bin/tsx scripts/<name>.ts`
@@ -99,6 +129,7 @@ generating drums; never assume the GM layout in `DRUM`.
 
 | script | what |
 |---|---|
+| `able` (`bin/able.mjs`) | the generic CLI: status, track, params, get/set by path, tune, new-track, load, notes, gen, clips, fire/play/stop/tempo, levels, batch, raw. Use before writing a script |
 | `live-tracks.ts` | smoke test against the open set |
 | `live-params.ts "<track>"` | every device param name + range - run before `setParams` on a device you haven't touched |
 | `live-load.ts <catalog-id \| root:Seg/Seg> --track <name\|i> [--new-midi]` | load a device or preset |
