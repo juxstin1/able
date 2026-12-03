@@ -1,0 +1,311 @@
+id: melodic-breaks
+name: Melodic breaks (Bicep-style melodic electronica / broken beat)
+also: [melodic electronica, breakbeat house, broken-beat house, trance-tinged breaks]
+artists: [Bicep, Fred again.., Sammy Virji]   # Bicep is on Justin's list (docs/profile.md); Isles era (Glue, Apricots, Atlas, Saku, Lido) is the reference
+bpm: [124, 130]
+swing: { amount: [0.50, 0.55], grid: 16, note: "Attack's Atlas build uses NONE; MusicRadar's Glue-style beat adds 8-12% for a garage-ish shuffle. Straight to barely-swung. Per-voice nudging beats a global swing amount." }
+summary: >
+  Hard, dry, slightly odd breakbeat drums (kick on 1 plus one syncopated off-beat, layered snare, woodblock/ride
+  instead of hats) under warm, slow-built chords and arps from detuned vintage polysynths and pedals, with sampled
+  world-choir vocals on top. Tracks often run several bars with no kick; the melody is the last thing written.
+  The contrast is the point: really hard drums against soft pads and strings.
+
+drums:
+  kick:
+    want: { decay: medium, punch: punchy, sub: some, tone: mixed }
+    tags: ["Character|Punchy"]
+    pattern: "kick on 1 and one syncopated off-beat 8th (the 4th 8th in Attack's Atlas build; beat 3.5 in MusicRadar's Glue-style beat); no four-on-the-floor; leave whole bars kick-less to build tension"
+    claims: [mb-kick-pattern, mb-kickless-bars, mb-909-kick, mb-kick-layer]
+  snare:
+    want: { decay: short, punch: punchy, tone: noisy }
+    tags: ["Character|Snappy", "Drums|Snare|Snare Hit", "Drums|Snare|Rim"]
+    pattern: "backbeat on 2 and 4, built from 2-3 layers (snare + noise + rim + break chop); vary it - drop a hit, add a rimshot 1/16 before beat 3, low-velocity ghosts"
+    claims: [mb-snare-layered, mb-snare-variation, mb-snare-noise]
+  rim:
+    want: { decay: short, tone: pitched }
+    pattern: "extra rimshot one 16th before beat 3 of each bar; delete the snare on the 4th beat of the second bar"
+    claims: [mb-snare-variation]
+  chat:
+    want: { decay: short, brightness: mid }
+    pattern: "not a steady 16th hat - woodblock or shaker plays the hat-like pattern with occasional fills; closed hat sparse and swung only by nudging"
+    claims: [mb-no-hats-wood-ride, mb-swing-light]
+  ride:
+    want: { decay: medium, tone: noisy, brightness: mid }
+    pattern: "textural ride in place of hats; velocity much higher when it lands with the snare"
+    claims: [mb-no-hats-wood-ride]
+  perc:
+    want: { decay: short, tone: pitched }
+    tags: ["Character|Percussive", "Drums|Percussion|Conga", "Drums|Percussion|Wood"]
+    pattern: "two-note conga/tuned-percussion figure repeating every bar, acting like a hook; shaker with a reversed tail at the end of bar 1 to pull the listener along"
+    claims: [mb-pitched-perc, mb-no-hats-wood-ride]
+  kits:
+    tags: ["Drums|Drum Kit|Drum Machine Kit"]
+    find: ["909 core", "606 core", "707 core", "808 core", "sliced break", "big break", "lo-fi tech", "AG techno"]
+    avoid: ["acoustic", "trap", "boom bap"]
+    claims: [mb-909-kick, mb-kick-layer]
+
+sounds:
+  drum_bus:
+    role: "glue the broken kit so hard drums stay hard: transient up, small boom, 2-3 dB of glue, short low-cut reverb on the odd percussion"
+    devices: [drum-buss, glue-compressor, reverb, eq-eight, erosion, redux]
+    key_params: "Drum Buss transients slightly up, Boom ~9.5%, Dry/Wet ~60%; Glue 2-3 dB GR, makeup ~1.9 dB. Reverb on percussion: low-cut 250-300 Hz, ~10-13% wet."
+    claims: [mb-drum-bus, mb-perc-reverb]
+  chords:
+    role: "warm, detuned polysynth chords played in by hand, written slowly, run wet through pedals; E minor / minor-key trance-adjacent changes"
+    tags: ["Character|Chord", "Character|Spacious", "Character|Analog", "Sounds|Pad"]
+    find: ["detuned pad", "warm chords", "juno", "polysynth"]
+    devices: [analog, drift, wavetable, meld, pedal, chorus-ensemble, echo, hybrid-reverb]
+    key_params: "two detuned saws/pulse, slow attack, light chorus; the character comes from the effects chain after the synth (pedals, tape-ish saturation, big reverb), not from a preset."
+    claims: [mb-chords-labour, mb-wet-chains, mb-pedals, mb-no-presets, mb-hard-vs-soft]
+  arp:
+    role: "mono SH-101-style arpeggio carrying the track, can run beatless for minutes before drums arrive"
+    tags: ["Character|Arpeggiated"]
+    find: ["arp", "101", "mono synth"]
+    devices: [drift, analog, arpeggiator]
+    key_params: "see bass/lead below"
+    claims: [mb-arp-intro, mb-sh101]
+  lead:
+    role: "modular / mono-synth earworm; melody written last"
+    devices: [drift, analog, operator]
+    key_params: "one memorable monophonic line; run through a delay and reverb in parallel"
+    claims: [mb-melody-last, mb-sh101]
+  vox:
+    role: "sampled world-choir / folk-vocal fragments as the emotional hook, recorded or sampled and then chopped to a stutter"
+    tags: ["Sounds|Voice|Choir", "Character|Chopped"]
+    find: ["choir", "vocal chop", "ambient vocal"]
+    devices: [simpler, sampler, hybrid-reverb, echo, shifter]
+    key_params: "short stuttering phrase from a sampled female choir/folk voice; spread across a scale on the keyboard if you want it playable"
+    claims: [mb-vocal-sampled, mb-broken-garage]
+  pad:
+    role: "slow strings / soft pad under the hard drums, kept soft on purpose"
+    tags: ["Sounds|Strings|Synth Strings", "Sounds|Pad", "Character|Soft", "Character|Spacious"]
+    find: ["string", "pad", "choral"]
+    devices: [wavetable, meld, analog, hybrid-reverb]
+    key_params: "slow attack, low-passed, wide"
+    claims: [mb-hard-vs-soft]
+
+fx_chains:
+  - for: drum_bus
+    nodes:
+      - { ref: drum-buss,       slot: bus,   note: "transients up very slightly, Boom 9.5%, Dry/Wet ~60%" }
+      - { ref: glue-compressor, slot: bus,   note: "threshold for 2-3 dB gain reduction, makeup ~1.9 dB" }
+    claims: [mb-drum-bus]
+  - for: snare
+    nodes:
+      - { ref: erosion,  slot: shape,    note: "Wide Noise, boost around 5.85 kHz on the noise layer" }
+      - { ref: eq-eight, slot: shape,    note: "layers level-balanced: noise layer ~ -15 dB, rim -13, break chop -23 (relative)" }
+    claims: [mb-snare-noise, mb-snare-layered]
+  - for: perc
+    nodes:
+      - { ref: eq-eight, slot: shape, note: "high-pass 150 Hz on congas / 300 Hz on woodblock" }
+      - { ref: redux,    slot: shape, note: "ride only: Soft mode, downsample ~2.35" }
+      - { ref: reverb,   slot: space, note: "woodblock Small Chamber ~11% wet; conga Long Ambience decay ~1.34 s, ~22% wet; ride decay ~1.6 s ~10% wet" }
+    claims: [mb-perc-reverb, mb-no-hats-wood-ride]
+  - for: chords
+    nodes:
+      - { ref: analog,         slot: source, note: "two detuned oscillators (or drift); play chords by hand" }
+      - { ref: pedal,          slot: shape,  note: "overdrive/fuzz/distortion for grit; the Bicep rule is at least three pedals" }
+      - { ref: chorus-ensemble, slot: shape, note: "light chorus for the Juno-ish width" }
+      - { ref: echo,           slot: space,  note: "recorded wet: long, filtered feedback" }
+      - { ref: hybrid-reverb,  slot: space,  note: "big, dark tail" }
+    claims: [mb-wet-chains, mb-pedals, mb-chords-labour]
+
+arrangement:
+  bars: "8/16-bar phrases; several bars with no kick are normal; intro can be a beatless arpeggio"
+  notes: >
+    Start beatless (an arp, minutes long in the live version) or kick-less, then bring the broken drums in.
+    Write chords first and slowly, melody last. Write multiple versions: a downtempo one and a clubbier one.
+    Keep drums hard and the harmony soft.
+  claims: [mb-kickless-bars, mb-arp-intro, mb-melody-last, mb-versions, mb-tempo]
+avoid:
+  - "four-on-the-floor kick as the main pattern (the genre is broken beats)"
+  - "steady swung 16th closed hats as the default - use woodblock/shaker/ride instead"
+  - "uniform LFO tremolo to fake rhythmic gating of a drone (Justin binned sound:chop-a-gate; the Bicep gate follows a hat groove, not a steady LFO)"
+  - "starting chords from a factory preset - hand-built sound plus effects chain"
+  - "trap / boom-bap swing and sounds (docs/profile.md: boombap bin was genre)"
+
+claims:
+  - id: mb-kick-pattern
+    text: "The broken-beat kick plays on the downbeat plus one syncopated 8th later in the bar, not four on the floor."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/bicep-style-breakbeats/", publication: "Attack Magazine", quote: "program a classic breakbeat-style pattern with a kick on the downbeat and fourth 8th-note in every bar" }
+      - { url: "https://musicradar.com/news/beat-building-how-to-make-broken-UK-techno", publication: "MusicRadar", quote: "The kicks are distributed on beats 1 and 3.5" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: mb-kickless-bars
+    text: "Bicep-style patterns often run whole bars with no kick to build tension."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/bicep-style-breakbeats/", publication: "Attack Magazine", quote: "Leave the third bar kick-less to create some tension" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: mb-909-kick
+    text: "A 909 kick is the base of the kick sound."
+    sources:
+      - { url: "https://mixdownmag.com.au/features/bicep-belfasts-dance-obsessives-chat-synths-live-streams-and-the-making-of-isles/", publication: "Mixdown", quote: "The 909 kick is essential" }
+      - { url: "https://musicradar.com/news/beat-building-how-to-make-broken-UK-techno", publication: "MusicRadar", quote: "a 909 is a good starting point" }
+    status: corroborated
+    verdict_conflict: null   # kick-909-core is a keep in verdicts.yaml - agrees
+
+  - id: mb-kick-layer
+    text: "Layer a second kick under the main one with its lows cut around 110 Hz and about 15 dB down, so it adds attack without fighting the sub."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/bicep-style-breakbeats/", publication: "Attack Magazine", quote: "use an EQ Eight to cut its lows below about 110Hz" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: mb-snare-layered
+    text: "The snare is a layered hit, not one sample: several snare/noise/rim sources, or a vintage machine snare under a main one."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/bicep-style-breakbeats/", publication: "Attack Magazine", quote: "a snare hit with added noise, a rim shot and a snare sampled from a drum break" }
+      - { url: "https://musicradar.com/news/beat-building-how-to-make-broken-UK-techno", publication: "MusicRadar", quote: "For added weight we've layered a vintage drum machine snare underneath." }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: mb-snare-noise
+    text: "Add Live's Erosion in Wide Noise mode with a boost around 5.85 kHz to the noise layer of the snare."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/bicep-style-breakbeats/", publication: "Attack Magazine", quote: "use Live's Erosion audio effect set to Wide Noise with a boost around 5.85k" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: mb-snare-variation
+    text: "Snare/rim patterns are varied by dropping or ghosting hits and adding a syncopated rimshot rather than looping a plain 2-and-4."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/bicep-style-breakbeats/", publication: "Attack Magazine", quote: "We omitted the rim shot and used a lower velocity for the ghost notes" }
+      - { url: "https://musicradar.com/news/beat-building-how-to-make-broken-UK-techno", publication: "MusicRadar", quote: "We've also added a second rimshot one 16th before beat 3 of each bar." }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: mb-no-hats-wood-ride
+    text: "Hi-hats are replaced or de-emphasised by woodblock, textural ride, shaker and found-sound hits playing a hat-like pattern."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/bicep-style-breakbeats/", publication: "Attack Magazine", quote: "the use of a woodblock and textural ride instead of hi-hats" }
+      - { url: "https://musicradar.com/news/beat-building-how-to-make-broken-UK-techno", publication: "MusicRadar", quote: "We've used a shaker, a closed hat and a 'found' recording of a light switch." }
+    status: corroborated
+    verdict_conflict: null   # Justin keeps swung hat patterns (pattern-hat-H03, hat-garage) - those are UKG/house; no direct disagreement, but he has not tried woodblock-for-hats
+
+  - id: mb-pitched-perc
+    text: "Tuned percussion (congas) plays a short two-note figure that repeats every bar and works like a melody."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/bicep-style-breakbeats/", publication: "Attack Magazine", quote: "Program a two-note pattern that repeats every bar" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: mb-swing-light
+    text: "Swing is light: a garage-like 8-12% shuffle at most, with the offbeat percussion nudged off the grid per voice."
+    sources:
+      - { url: "https://musicradar.com/news/beat-building-how-to-make-broken-UK-techno", publication: "MusicRadar", quote: "a swing setting between 8-12% adds a touch of garage-like shuffle." }
+    status: single-source
+    verdict_conflict: null   # Attack's own Bicep Atlas build gives swing as NONE; both agree it is light
+
+  - id: mb-drum-bus
+    text: "Drum Buss then Glue Compressor on the kit bus, kept subtle: transients up, Boom ~9.5%, dry/wet reduced, 2-3 dB of glue."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/bicep-style-breakbeats/", publication: "Attack Magazine", quote: "increase the transients very slightly, increase the Boom to 9.5%" }
+      - { url: "https://musicradar.com/news/beat-building-how-to-make-broken-UK-techno", publication: "MusicRadar", quote: "Add compression, Soft Drive, Crunch and Dampening at around 9.2 kHz with Drum Buss." }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: mb-perc-reverb
+    text: "Percussion gets a short, low-cut reverb (cut below roughly 250-300 Hz, ~10-13% wet) for presence without mud."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/bicep-style-breakbeats/", publication: "Attack Magazine", quote: "cut the lows below around 300Hz and use the Small Chamber preset in Live's Reverb at 11% wet" }
+      - { url: "https://musicradar.com/news/beat-building-how-to-make-broken-UK-techno", publication: "MusicRadar", quote: "Filter out frequencies below 250 Hz with the input filter." }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: mb-chords-labour
+    text: "The chords are the slow part: Bicep spend a long time on them and rewrite them when they are bland."
+    sources:
+      - { url: "https://mixdownmag.com.au/features/bicep-belfasts-dance-obsessives-chat-synths-live-streams-and-the-making-of-isles/", publication: "Mixdown", quote: "spend ages just getting a set of chords" }
+      - { url: "https://mixmag.net/read/bicep-glue-isles-new-album-recording-news", publication: "Mixmag", quote: "We recorded new ones to the old chords (Still E minor)." }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: mb-wet-chains
+    text: "Synths are recorded already wet, with big effects chains, rather than dry and treated later."
+    sources:
+      - { url: "https://mixdownmag.com.au/features/bicep-belfasts-dance-obsessives-chat-synths-live-streams-and-the-making-of-isles/", publication: "Mixdown", quote: "we tried to focus on recording stuff pretty wet, and use big effects chains" }
+    status: single-source
+    verdict_conflict: null   # note: sound:stardust-vamp-treated was binned for HEAVY post-processing; wet-at-source is not the same as hammering a good dry sound
+
+  - id: mb-pedals
+    text: "Synth parts go through at least three guitar-style pedals so they stop sounding like the stock synth."
+    sources:
+      - { url: "https://mixdownmag.com.au/features/bicep-belfasts-dance-obsessives-chat-synths-live-streams-and-the-making-of-isles/", publication: "Mixdown", quote: "we make sure it goes through at least three pedals to make it not sound like a Juno" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: mb-no-presets
+    text: "They never start from presets; sounds are found by hand."
+    sources:
+      - { url: "https://mixdownmag.com.au/features/bicep-belfasts-dance-obsessives-chat-synths-live-streams-and-the-making-of-isles/", publication: "Mixdown", quote: "we never start from presets, we just kind of find the sounds ourselves" }
+    status: single-source
+    verdict_conflict: null   # agrees with Justin's sound:operator-pulse / electric-default 'defaulty' verdicts
+
+  - id: mb-sh101
+    text: "The SH-101 mono synth is core, used as two monos for bass/lead/arp; no SH-101 in the catalog, so Drift or Analog stand in."
+    sources:
+      - { url: "https://mixdownmag.com.au/features/bicep-belfasts-dance-obsessives-chat-synths-live-streams-and-the-making-of-isles/", publication: "Mixdown", quote: "we've got both of ours modded so they take MIDI" }
+      - { url: "https://mixmag.net/read/bicep-glue-isles-new-album-recording-news", publication: "Mixmag", quote: "Using 2 sh101s means we have a lot of flexibility" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: mb-arp-intro
+    text: "A beatless arpeggio can carry the opening for minutes before the drums enter."
+    sources:
+      - { url: "https://mixmag.net/feature/bicep-isles-rave-belfast-dj-cover-interview", publication: "Mixmag", quote: "four minutes of beatless arpeggiator at the start" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: mb-melody-last
+    text: "The melody is written last, unlike their usual order."
+    sources:
+      - { url: "https://mixdownmag.com.au/features/bicep-belfasts-dance-obsessives-chat-synths-live-streams-and-the-making-of-isles/", publication: "Mixdown", quote: "we did the melody last, which is something we'd normally do first" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: mb-vocal-sampled
+    text: "Vocal hooks are sampled world-choir / folk fragments (Malawian, Bulgarian, Bollywood) chopped into stutters."
+    sources:
+      - { url: "https://ra.co/reviews/33467", publication: "Resident Advisor", quote: "sampling Bollywood films, Malawian singers and a Bulgarian female choir" }
+      - { url: "https://daily.bandcamp.com/features/bicep-isles-feature", publication: "Bandcamp Daily", quote: "We tried to get vocalists to sing across a scale and map that to a keyboard" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: mb-broken-garage
+    text: "The rhythmic feel is broken-beat / breakbeat with garage influence, not straight house."
+    sources:
+      - { url: "https://ra.co/reviews/33467", publication: "Resident Advisor", quote: "breakbeats, dazzling earworms, bags of emotion" }
+      - { url: "https://daily.bandcamp.com/features/bicep-isles-feature", publication: "Bandcamp Daily", quote: "broken beats and the garage influences" }
+      - { url: "https://mixdownmag.com.au/features/bicep-belfasts-dance-obsessives-chat-synths-live-streams-and-the-making-of-isles/", publication: "Mixdown", quote: "a bit more like broken beat" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: mb-hard-vs-soft
+    text: "Soft pads and strings are deliberately set against really hard drums."
+    sources:
+      - { url: "https://daily.bandcamp.com/features/bicep-isles-feature", publication: "Bandcamp Daily", quote: "contrasted those really hard drums perfectly" }
+      - { url: "https://mixdownmag.com.au/features/bicep-belfasts-dance-obsessives-chat-synths-live-streams-and-the-making-of-isles/", publication: "Mixdown", quote: "Deckard's Dream, which we used pretty heavily for strings and stuff" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: mb-versions
+    text: "Tracks are written to exist in several versions: a downtempo one and a clubbier one."
+    sources:
+      - { url: "https://mixdownmag.com.au/features/bicep-belfasts-dance-obsessives-chat-synths-live-streams-and-the-making-of-isles/", publication: "Mixdown", quote: "we wrote the album with the idea that there was going to be multiple versions of each track" }
+      - { url: "https://mixmag.net/feature/bicep-isles-rave-belfast-dj-cover-interview", publication: "Mixmag", quote: "redevelop those tracks for a clubbier environment" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: mb-tempo
+    text: "Reference tempos cluster 128-130 (Atlas build 128, Saku slowed to 130)."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/bicep-style-breakbeats/", publication: "Attack Magazine", quote: "128 BPM" }
+      - { url: "https://www.clashmusic.com/?p=26122", publication: "Clash", quote: "slowed it down to 130" }
+    status: corroborated
+    verdict_conflict: null
+
+sources_checked: 2026-12-02

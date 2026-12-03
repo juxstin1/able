@@ -1,0 +1,364 @@
+id: bass-design
+name: Aggressive surgical bass design (Space Laces-style; bass house / dubstep-adjacent)
+also: [bass house sound design, riddim-adjacent, modulation-heavy bass, resampled bass]
+artists: [Space Laces, Fred again.. (Reese side), Sammy Virji]   # Space Laces: Justin's sound-design reference above all (docs/profile.md)
+bpm: [126, 150]   # bass house 126-130 (128 in the MusicRadar build); dubstep half-time 140 (SOS). No source gives a Space Laces tempo.
+swing: { amount: [0.50, 0.54], grid: 16, note: "drums stay near-straight so the modulated bass supplies the movement; only shuffled tambourine/percussion (SOS)" }
+summary: >
+  A sound-design profile more than a genre. The bass is built as several bands (clean sub, distorted mid, narrow
+  top), each with its own modulation, saturated multiband so lows stay clean, then bounced to audio and re-cut,
+  re-processed and re-played. Movement in the low-mid is the thing - a static bass has no impact. Drums are
+  short, punchy and heavy: tight kick with a faded tail, snare layered with clap, hats with no low end.
+  NOTE: no first-party Space Laces interview or tutorial was found; every claim below is from general bass-design
+  and production publications, applied to that reputation ("surgical, modulation-heavy, resampled").
+
+drums:
+  kick:
+    want: { decay: short, punch: punchy, sub: some, brightness: mid }
+    tags: ["Character|Punchy", "Drums|Kick"]
+    pattern: "half-time (kick on 1, snare on 3) at 140, or 4x4 / broken at 126-130 bass-house"
+    claims: [bd-kick-tail, bd-kick-spectrum, bd-kick-drive-env, bd-halftime, bd-house-tempo]
+  snare:
+    want: { decay: short, punch: punchy, brightness: bright, tone: mixed }
+    tags: ["Drums|Snare|Snare Hit", "Character|Snappy"]
+    pattern: "half-time: snare on beat 3 of the bar; in 4x4 on 2 and 4; punchy snare + brighter clap layer, clap high-passed"
+    claims: [bd-snare-layer, bd-clap-hp, bd-halftime]
+  clap:
+    want: { decay: short, brightness: bright }
+    pattern: "layered on the snare, cut below ~500 Hz"
+    claims: [bd-snare-layer, bd-clap-hp]
+  chat:
+    want: { decay: short, brightness: bright, sub: none }
+    pattern: "fairly standard pattern, shortened until snappy; no low end"
+    claims: [bd-hats-no-lf]
+  kits:
+    tags: ["Drums|Drum Kit|Drum Machine Kit"]
+    find: ["909 core", "808 core", "big break", "AG techno", "warehouse stutter", "crisp"]
+    avoid: ["acoustic", "lo-fi", "boom bap"]
+    claims: [bd-kick-spectrum, bd-snare-layer]
+
+sounds:
+  bass_sub:
+    role: "clean low layer under everything: sine/triangle/808, low-passed ~180 Hz, mono, no distortion up top"
+    tags: ["Sounds|Bass|808 Bass", "Character|Sub"]
+    find: ["808 pure", "sub sine", "sub boom", "sub dirt bass"]
+    devices: [operator, wavetable, fabfilter-twin-3]
+    key_params: "single sine or triangle osc, glide at note ends, low-pass ~180 Hz. Justin keeps layered pairs: 808 Pure + Grime Octave, 808 Pure + Dub Wob (pair verdicts)."
+    claims: [bd-sub-layer, bd-sub-triangle, bd-band-split-freq, bd-no-same-band]
+  bass_mid:
+    role: "the character: warped/FM/Reese growl with modulation on cutoff, wavetable position and distortion"
+    tags: ["Sounds|Bass|Synth Bass", "Character|Distorted", "Character|Modulated"]
+    find: ["growl", "reese", "wub", "grind bass", "hacksaw bass", "power wub bass", "datox bass"]
+    devices: [surge-xt, wavetable, serum2, operator, fabfilter-twin-3, meld]
+    key_params: "Bend/warp wavetable mode, LFO on cutoff and on oscillator harmonics, serial filters, detuned saws for a Reese; Operator FM for metallic growls."
+    claims: [bd-wavetable-warp, bd-serial-filters, bd-lfo-harmonics, bd-reese, bd-fm-operator, bd-movement]
+  bass_top:
+    role: "narrow high layer an octave above for definition, low-cut ~200 Hz, heavily saturated, detuned/widened"
+    tags: ["Character|Bright", "Character|Distorted"]
+    devices: [wavetable, surge-xt, chorus-ensemble]
+    key_params: "same notes up an octave, high-pass ~200 Hz, Shaper/dirty tape style saturation, detuned copy panned L/R"
+    claims: [bd-top-layer, bd-band-split-freq]
+  modulation:
+    role: "tempo-synced LFO and envelope on distortion amount, filter and feedback; a macro moves several together"
+    devices: [lfo, envelope-follower, shaper, roar, auto-filter, instrument-rack, envelope-midi]
+    key_params: "LFO sync 1/4 or 1/16 with a side-chain-style curve; map to distortion trim, filter cutoff and morph at once; a macro for the group"
+    claims: [bd-lfo-targets, bd-macros, bd-lfo-harmonics, bd-movement]
+  resample:
+    role: "bounce the processed bass to audio, re-cut it to note lengths, mangle and re-play (Simpler/Sampler), repeat"
+    devices: [simpler, sampler, redux, roar, fabfilter-pro-q-4, paulxstretch, neutone-morpho]
+    key_params: "new audio track, Audio From = Resampling (takes the master bus, so effects on master get recorded and then applied again on playback); trim to note length, loop, reverse/rearrange, downsample for grit"
+    claims: [bd-resample-practice, bd-resample-routing, bd-resample-double, bd-resample-reslice, bd-edit-rearrange, bd-downsample]
+  drum_bus:
+    role: "punchy kit that stays out of the bass's band"
+    devices: [drum-buss, glue-compressor, fabfilter-saturn-2, eq-eight]
+    key_params: "kick tail faded, drive envelope on the kick, no LF on hats"
+    claims: [bd-kick-tail, bd-kick-drive-env]
+
+fx_chains:
+  - for: bass_mid
+    nodes:
+      - { ref: wavetable,          slot: source,   note: "warp/bend oscillator mode; filters in serial; LFO on cutoff (warping motion); a Reese variant uses two saws at about +-0.07 st" }
+      - { ref: roar,               slot: shape,    note: "distortion with LFO/macro on drive; this is the 'Rift' move - LFO to drive trim, filter and feedback, 1/4 cycle" }
+      - { ref: fabfilter-saturn-2, slot: shape,    note: "multiband: drive mids/highs, keep lows clean; band split around 200-400 Hz" }
+      - { ref: fabfilter-pro-q-4,  slot: shape,    note: "cut under ~100-150 Hz on this layer so the sub layer owns the low end" }
+      - { ref: multiband-dynamics, slot: dynamics, note: "tame the loudest band after distortion" }
+      - { ref: utility,            slot: bus,      note: "keep mono under ~120 Hz, widen above" }
+    claims: [bd-wavetable-warp, bd-serial-filters, bd-lfo-targets, bd-distort-highs, bd-saturn-split]
+  - for: bass_sub
+    nodes:
+      - { ref: operator,  slot: source, note: "sine or triangle, glide on note ends" }
+      - { ref: eq-eight,  slot: shape,  note: "low-pass ~180 Hz" }
+      - { ref: saturator, slot: shape,  note: "light drive for audibility on small speakers (Justin: bass-sub-sine 'very low, hard to hear' on current headphones)" }
+      - { ref: utility,   slot: bus,    note: "mono" }
+    claims: [bd-band-split-freq, bd-sub-triangle, bd-sub-layer]
+  - for: bass_top
+    nodes:
+      - { ref: surge-xt,           slot: source, note: "same notes an octave up" }
+      - { ref: eq-eight,           slot: shape,  note: "high-pass ~200 Hz" }
+      - { ref: fabfilter-saturn-2, slot: shape,  note: "heavy saturation (lo-fi crunch + dirty tape type) - this is the aggressive layer" }
+      - { ref: chorus-ensemble,    slot: shape,  note: "widen; or two detuned copies panned L/R" }
+    claims: [bd-top-layer, bd-band-split-freq]
+  - for: resample
+    nodes:
+      - { ref: simpler,   slot: source, note: "bounced audio, trimmed to note length and looped; reverse/rearrange slices" }
+      - { ref: redux,     slot: shape,  note: "downsample for bite and harmonic grit" }
+      - { ref: roar,      slot: shape,  note: "second distortion pass on the resample (do not also leave the first on the master)" }
+      - { ref: fabfilter-pro-q-4, slot: shape, note: "surgical cuts after the re-distortion" }
+      - { ref: glue-compressor, slot: bus, note: "group/bus compression to glue the layered bass" }
+    claims: [bd-resample-practice, bd-resample-routing, bd-resample-double, bd-resample-reslice, bd-downsample, bd-group-comp]
+  - for: bass_mid
+    nodes:
+      - { ref: paulxstretch,  slot: source, note: "UNSOURCED, machine-specific idea (no web claim): stretch a short resampled growl into a long evolving drone/transition layer" }
+      - { ref: neutone-morpho, slot: shape, note: "UNSOURCED idea: neural timbre transfer on a resample to get a vowel/formant movement the synth cannot make" }
+      - { ref: fabfilter-pro-q-4, slot: shape, note: "carve" }
+    # no claims on purpose: it is an experiment for Justin's machine, to be logged keep/bin via chain.ts like any other chain
+  - for: kick
+    nodes:
+      - { ref: fabfilter-saturn-2, slot: shape, note: "Warm Tape type, envelope on Drive so the drive tails off on each hit" }
+      - { ref: eq-eight,           slot: shape, note: "boost ~100 Hz and ~5 kHz, cut below ~50 Hz" }
+      - { ref: drum-buss,          slot: bus,   note: "light" }
+    claims: [bd-kick-drive-env, bd-kick-spectrum]
+
+arrangement:
+  bars: "8-bar phrases; drop = bass layers in full, build = filter/LFO rate and distortion amount rising"
+  notes: >
+    Put the movement in the low-mid, not in the notes: a simple bass melody with the synth modulation doing the
+    work. Several resampled variations of the same patch let you rearrange, reverse and edit the bass like drums
+    (cut, copy, paste, reverse). Keep the layers separated by band so the drop stays loud without mud.
+  claims: [bd-movement, bd-edit-rearrange, bd-multipatch, bd-group-comp]
+avoid:
+  - "layering several full-range basses on top of each other (phase cancellation; split by band instead)"
+  - "static bass with no modulation or edit (no impact)"
+  - "distorting the sub (distort mids/highs; keep the low band clean)"
+  - "leaving effects on the master while resampling, then re-applying them (double processing)"
+  - "defaulty preset basses (Justin binned sound:operator-pulse as defaulty)"
+  - "long boomy kicks with tails that fight the bass; trap 808 slides unless it is a deliberate layer"
+
+claims:
+  - id: bd-sub-layer
+    text: "Add a sine/triangle sub layer an octave below (or alongside) the main bass sound."
+    sources:
+      - { url: "https://attackmagazine.com/technique/tutorials/ten-production-tips-for-better-basslines/7", publication: "Attack Magazine", quote: "adding a second sound source an octave lower" }
+      - { url: "https://www.musicradar.com/tuition/tech/how-to-create-a-neurofunk-bass-sound-in-xfer-records-serum-640465", publication: "MusicRadar", quote: "blending in an additional sine or triangle oscillator with the source synth" }
+    status: corroborated
+    verdict_conflict: null   # agrees: Justin keeps pair:bass-808-pure+bass-grime-octave and +bass-dub-wob
+
+  - id: bd-no-same-band
+    text: "Layering basses that occupy the same frequency band rarely works because of phase cancellation; split by band."
+    sources:
+      - { url: "https://attackmagazine.com/technique/tutorials/ten-production-tips-for-better-basslines/7", publication: "Attack Magazine", quote: "layering parts which occupy the same frequency band rarely works" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-top-layer
+    text: "A short, punchy copy an octave higher is low-cut so it stands apart from the bass, and can be detuned and panned wide."
+    sources:
+      - { url: "https://attackmagazine.com/technique/tutorials/ten-production-tips-for-better-basslines/7", publication: "Attack Magazine", quote: "roll off some of the low frequencies from this, letting it stand apart from the bass itself" }
+      - { url: "https://www.attackmagazine.com/technique/tutorials/creating-808-style-basslines-for-jungle-trap-and-footwork/", publication: "Attack Magazine", quote: "cut the bass below 200Hz" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-band-split-freq
+    text: "Sub layer low-passed around 180 Hz; top layer high-passed at about 200 Hz."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/tutorials/creating-808-style-basslines-for-jungle-trap-and-footwork/", publication: "Attack Magazine", quote: "Rolling the Cutoff knob down to around 180Hz" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-sub-triangle
+    text: "A triangle wave on the sub oscillator gives extra low-end weight."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/synth-secrets/subby-garage-bass/", publication: "Attack Magazine", quote: "we will be using the triangle waveform for extra sub weight" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-distort-highs
+    text: "Distort the upper harmonics / mids and leave the lows clean (multiband or filtered distortion with the crossover near 200 Hz)."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/synth-secrets/warping-bass-in-ni-massive/", publication: "Attack Magazine", quote: "Saturn is a multi-band distortion effect." }
+      - { url: "https://www.soundonsound.com/techniques/low-down-0", publication: "Sound On Sound", quote: "An alternative is to synthesize new upper-mid harmonics, either using an enhancer plug-in or filtered distortion." }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: bd-saturn-split
+    text: "A Saturn band split near 400 Hz with different saturation algorithms per band controls a Reese-style bass."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/synth-secrets/fred-again-inspired-reese-basslines-with-twin-3/", publication: "Attack Magazine", quote: "Add a band split at 400hz." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-movement
+    text: "Movement in the bass, particularly the low end, is what gives impact; the sonic change matters more than the notes."
+    sources:
+      - { url: "https://www.musicradar.com/news/infekt-interview", publication: "MusicRadar", quote: "It's all about creating a lot of movement in the sounds, particularly the low end" }
+      - { url: "https://attackmagazine.com/technique/tutorials/low-end-theory-exploring-eight-common-bassline-styles/7", publication: "Attack Magazine", quote: "it's not so much the notes as the sonic change which is doing much of the work" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: bd-lfo-targets
+    text: "Tempo-synced LFO shapes (a side-chain-style curve on 1/4) drive distortion, filter and feedback together."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/tutorials/using-bi-polar-distortion-on-a-bassline-with-rift-by-minimal-audio/", publication: "Attack Magazine", quote: "We want to create a side-chain style shape that cycles every beat on the 1/4 Rate." }
+      - { url: "https://splice.com/blog/creating-talking-wobble-bass-sounds-ableton-live", publication: "Splice", quote: "sync effects to project tempo for achieving wobble effects" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: bd-lfo-harmonics
+    text: "An LFO or step sequencer modulating oscillator harmonics, plus subtle cutoff/resonance modulation, is the basic movement recipe."
+    sources:
+      - { url: "https://www.musicradar.com/tuition/tech/how-to-create-a-neurofunk-bass-sound-in-xfer-records-serum-640465", publication: "MusicRadar", quote: "Using an LFO or step sequencer to modulate oscillator harmonics" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-macros
+    text: "Map one macro to several parameters (cutoff, resonance, distortion shape) to move the whole bass at once."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/tutorials/using-bi-polar-distortion-on-a-bassline-with-rift-by-minimal-audio/", publication: "Attack Magazine", quote: "Macros help you control multiple sounds at once giving you an enhanced level of control." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-wavetable-warp
+    text: "Use a warp/bend wavetable mode and an LFO on filter cutoff to get the warping bass movement."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/synth-secrets/warping-bass-in-ni-massive/", publication: "Attack Magazine", quote: "Now let's use an LFO to modulate the cutoff frequency and add that warping movement to the sound." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-serial-filters
+    text: "Route the two filters in serial so the second filter processes the modulated output of the first."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/synth-secrets/warping-bass-in-ni-massive/", publication: "Attack Magazine", quote: "change the routing of the filters from parallel to serial." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-reese
+    text: "A Reese is two detuned, filtered sawtooth waves (about +-0.07 st, low-passed ~600 Hz, chorus)."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/synth-secrets/fred-again-inspired-reese-basslines-with-twin-3/", publication: "Attack Magazine", quote: "The Reese bassline is two sawtooth waveforms, detuned and filtered." }
+    status: single-source
+    verdict_conflict: null   # Justin keeps bass-reese
+
+  - id: bd-fm-operator
+    text: "Operator combines FM, subtractive and additive synthesis, so FM algorithms and added harmonics can shape bass waveforms."
+    sources:
+      - { url: "https://www.ableton.com/en/blog/bass-design-operator-new-tutorial-music-tech-magazine", publication: "Ableton", quote: "tools for FM, subtractive, and additive synthesis" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-downsample
+    text: "Downsampling adds bite and harmonic grit to patches."
+    sources:
+      - { url: "https://splice.com/blog/creating-talking-wobble-bass-sounds-ableton-live", publication: "Splice", quote: "downsample audio to add bite and harmonic grit to patches" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-resample-practice
+    text: "Bass design workflows rely on resampling / bounce-in-place of processed sounds."
+    sources:
+      - { url: "https://www.musicradar.com/news/infekt-interview", publication: "MusicRadar", quote: "stuff like bounce-in-place and the hybrid tracks, that's really huge for me right now" }
+      - { url: "https://bassgorilla.com/resampling-in-ableton-live-tutorial/", publication: "Bass Gorilla", quote: "Go into the 'Audio From' drop-down and select 'Resampling'" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: bd-resample-routing
+    text: "Ableton's Resampling input takes the master bus output, so master effects are recorded too."
+    sources:
+      - { url: "https://bassgorilla.com/resampling-in-ableton-live-tutorial/", publication: "Bass Gorilla", quote: "The 'Resampling' input method actually takes its input from the master bus output." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-resample-double
+    text: "Resampled audio can be processed twice if the source effects are still on, so choose a Pre/Post FX capture point."
+    sources:
+      - { url: "https://bassgorilla.com/resampling-in-ableton-live-tutorial/", publication: "Bass Gorilla", quote: "the resampled audio will then be passed through these FX a second time when played back" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-resample-reslice
+    text: "Trim the resampled clip to the note length and loop it to play it as a bass note."
+    sources:
+      - { url: "https://bassgorilla.com/resampling-in-ableton-live-tutorial/", publication: "Bass Gorilla", quote: "shortening it to the length of note you want in the arrangement view, then engaging the 'Loop' function on that clip." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-edit-rearrange
+    text: "Layered bass parts are edited, rearranged and reversed as audio, with wobbles and swift edits."
+    sources:
+      - { url: "https://attackmagazine.com/technique/tutorials/low-end-theory-exploring-eight-common-bassline-styles/8", publication: "Attack Magazine", quote: "distorted sawtooth bass parts are merged with sampled slap bass and numerous wobbles, reverses and swift edits" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-multipatch
+    text: "Multi-patch bass means multiple sounds plus parameter tweaks in filtering, distortion and bit-crushing."
+    sources:
+      - { url: "https://attackmagazine.com/technique/tutorials/low-end-theory-exploring-eight-common-bassline-styles/8", publication: "Attack Magazine", quote: "multiple sounds and/or multiple tweaks to a range of sound parameters" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-group-comp
+    text: "Bus-compress the layered bass parts to glue them together."
+    sources:
+      - { url: "https://attackmagazine.com/technique/tutorials/ten-production-tips-for-better-basslines/7", publication: "Attack Magazine", quote: "the group compression helps glue everything together" }
+      - { url: "https://attackmagazine.com/technique/tutorials/low-end-theory-exploring-eight-common-bassline-styles/8", publication: "Attack Magazine", quote: "The addition of some serious side-chained compression across all the parts helps gel them together." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-kick-tail
+    text: "A short fade on the kick tail tightens it and adds punch."
+    sources:
+      - { url: "https://www.soundonsound.com/techniques/dubstep-drums", publication: "Sound On Sound", quote: "I've drawn in a short fade-out envelope on the hit" }
+      - { url: "https://www.musicradar.com/how-to/how-to-build-a-bassline-house-beat", publication: "MusicRadar", quote: "add a fade to reduce the boomy tail, giving more punch" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: bd-kick-spectrum
+    text: "Kick wants low-frequency weight near 100 Hz plus click near 5 kHz, with everything below ~50 Hz rolled off."
+    sources:
+      - { url: "https://www.soundonsound.com/techniques/dubstep-drums", publication: "Sound On Sound", quote: "You want something with a decent amount of low-frequency weight somewhere around 100Hz" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-kick-drive-env
+    text: "Distort the kick with Saturn (Warm Tape) and put an envelope on Drive so the drive tails off on each hit."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/breakbeat-house-beats/", publication: "Attack Magazine", quote: "tails off on each hit" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-snare-layer
+    text: "Layer a clap or high-frequency snare on top of a punchy snare, with a low snare layer for power."
+    sources:
+      - { url: "https://www.soundonsound.com/techniques/dubstep-drums", publication: "Sound On Sound", quote: "Now to layer a clap/HF-snare layer on top of the punchy snare." }
+      - { url: "https://www.musicradar.com/how-to/how-to-build-a-bassline-house-beat", publication: "MusicRadar", quote: "A low snare layer will add extra power" }
+    status: corroborated
+    verdict_conflict: null
+
+  - id: bd-clap-hp
+    text: "Cut the clap layer below about 500 Hz to avoid mud and phase problems."
+    sources:
+      - { url: "https://www.soundonsound.com/techniques/dubstep-drums", publication: "Sound On Sound", quote: "EQ out anything below about 500Hz to stop it sounding ugly and muddy" }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-halftime
+    text: "Dubstep is made at 140 BPM with a half-step rhythm."
+    sources:
+      - { url: "https://www.soundonsound.com/techniques/dubstep-drums", publication: "Sound On Sound", quote: "Dubstep is, rather oddly, usually made at 140bpm with a half-step rhythm." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-house-tempo
+    text: "A bass-house-style drum build runs at 128 BPM with a break pitched up and only the snare hits kept as ghost snares."
+    sources:
+      - { url: "https://www.musicradar.com/how-to/how-to-build-a-bassline-house-beat", publication: "MusicRadar", quote: "Let's build our drums in a 128bpm project." }
+    status: single-source
+    verdict_conflict: null
+
+  - id: bd-hats-no-lf
+    text: "Hats and cymbals carry no low-frequency content in this genre."
+    sources:
+      - { url: "https://www.soundonsound.com/techniques/dubstep-drums", publication: "Sound On Sound", quote: "there's just no need for any LF content with cymbals and hats in this genre" }
+    status: single-source
+    verdict_conflict: null
+
+sources_checked: 2026-12-02

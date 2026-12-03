@@ -1,0 +1,313 @@
+id: ukg
+name: UK Garage / 2-step
+also: [2-step, two-step, speed garage, bassline]
+artists: [Sammy Virji, MJ Cole, Artful Dodger, Todd Edwards, Interplanetary Criminal, Silva Bumpa]
+bpm: [130, 136]
+swing: { amount: [0.56, 0.66], grid: 16, note: "16th swing, 50% = straight (Attack's convention). Hats and ghost snares carry the swing; shakers can stay straighter. His 132 Garage Kit sessions used 0.62." }
+summary: >
+  A broken, skipping 4/4: kick on 1 and the 8th after beat 3, snare/clap on 2 and 4 with a rim layered on top,
+  offbeat and syncopated swung hats with ghost velocities, and triplet rim fills. Rolling sub-heavy bass kept out of the
+  kick's way, extended jazzy chords on electric piano or stabs, and short pitched vocal chops hooked together with a 1/8 delay.
+  Above ~138 it tips into speed garage / bassline.
+
+drums:
+  kick:
+    want: { decay: short, punch: punchy, sub: some }
+    tags: ["Drums|Kick", "Character|Punchy"]
+    pattern: "beat 1 + the 8th after beat 3 (steps 1 and 11 of 16); second hit of a double kick quieter; bar 2 may drop the downbeat"
+    claims: [ukg-kick-2step, ukg-kick-tight, ukg-kick-eq, ukg-kick-layer-909]
+  snare:
+    want: { decay: short, punch: snappy }
+    tags: ["Drums|Snare", "Drums|Snare|Rim"]
+    pattern: "2 and 4, rim layered on the same hits; 16th-triplet rim fills at phrase ends"
+    claims: [ukg-backbeat-24, ukg-rim-core, ukg-rim-fills-triplet, ukg-rim-eq]
+  clap:
+    want: { decay: short, punch: punchy }
+    tags: ["Drums|Clap"]
+    pattern: "2 and 4 (layered with rim); his Garage Kit clap pad (Snare Trap) is the working layered clap"
+    claims: [ukg-backbeat-24]
+  chat:
+    want: { decay: short, brightness: bright }
+    tags: ["Drums|Hihat|Closed Hihat"]
+    pattern: "closed hats on syncopated 16ths between beat and offbeat, ghost velocities; high-pass the closed hat, back off its attack"
+    claims: [ukg-hats-offbeat-syncopated, ukg-velocity-ghosts, ukg-hat-shaping, ukg-selective-swing]
+  ohat:
+    want: { decay: short, brightness: bright }
+    tags: ["Drums|Hihat|Open Hihat"]
+    pattern: "on the offbeat; a cabasa can stand in for open hats, bright but less harsh"
+    claims: [ukg-hats-offbeat-syncopated, ukg-hat-shaping]
+  perc:
+    want: { decay: short, tone: noisy }
+    tags: ["Drums|Percussion|Shaker", "Drums|Percussion|Tambourine"]
+    pattern: "16th shaker/tambourine, velocity variation is the point; sit it low in the mix; a break chop (Amen) can supply fills"
+    claims: [ukg-velocity-ghosts, ukg-808-909-acoustic]
+  kits:
+    tags: ["Drums|Drum Kit|Drum Machine Kit"]
+    find: ["garage kit", "909 kick", "707", "808"]
+    avoid: ["acoustic kit", "big room", "trap"]
+    claims: [ukg-808-909-acoustic, ukg-kick-layer-909]
+
+sounds:
+  bass:
+    role: "sine sub plus a mid layer (organ/saw/Reese-ish), sidechained to the kick or written around it; rolling or one-note-per-bar subs both work"
+    tags: ["Sounds|Bass|Synth Bass", "Sounds|Bass|808 Bass", "Character|Sub"]
+    find: ["sub bass", "reese", "808 pure", "organ bass"]
+    devices: [operator, wavetable, drift, analog]
+    key_params: "sub: sine, HP the mid layer above ~100 Hz; mid layer organ/saw with light drive; choose sub notes that land near 48 Hz (D, E, F); his 808 Pure on every kick was kept at 138"
+    claims: [ukg-sub-split, ukg-sub-sidechain, ukg-sub-key, ukg-reese-roots, ukg-bass-clear-step1]
+  keys:
+    role: "jazzy extended chords on electric piano, or crisp synth stabs / plucks that answer the bassline"
+    tags: ["Sounds|Piano & Keys", "Sounds|Piano & Keys|Synth Keys", "Character|Stab", "Character|Chord"]
+    find: ["electric piano", "rhodes", "stab", "pluck"]
+    devices: [electric, wavetable, operator]
+    key_params: "Em9 / Cmaj9 / Am11 style cluster voicings (his kept loop); humanise velocity; a flat 9 on one chord for colour"
+    claims: [ukg-chords-extended, ukg-stabs-plucks]
+  vox:
+    role: "short pitched syllable chops, two or three notes as a riff, 1/8 delay filling the gaps, Todd Edwards-style micro-collage for the ambitious"
+    tags: ["Sounds|Voice", "Character|Chopped"]
+    find: ["vocal chop", "vocal"]
+    devices: [simpler, sampler, vocalsynth-2, nectar-4-pitch]
+    key_params: "Simpler in Slicing mode, Gate on; pitch assigned onto chord tones (his keep), HP the chops, 1/8 echo; Complex Pro warp if transposing a lot"
+    claims: [ukg-vox-chops, ukg-vox-delay, ukg-todd-collage, ukg-vox-simpler]
+
+fx_chains:
+  - for: bass
+    nodes:
+      - { ref: operator,   slot: source,   note: "sine sub (octave under the mid layer); optional second Operator/Wavetable organ-style mid layer" }
+      - { ref: saturator,  slot: shape,    note: "light drive on the mid layer only, keep the sub clean" }
+      - { ref: eq-eight,   slot: shape,    note: "HP ~30 Hz on the sub, mid layer HP ~100 Hz" }
+      - { ref: compressor, slot: dynamics, note: "sidechain from kick, attack at minimum, threshold for 4-5 dB gain reduction" }
+      - { ref: utility,    slot: bus,      note: "mono below ~120 Hz / mono sub" }
+    claims: [ukg-sub-split, ukg-sub-sidechain, ukg-kick-eq]
+  - for: drums
+    nodes:
+      - { ref: drum-rack,       slot: source }
+      - { ref: eq-eight,        slot: shape,    note: "HP ~80 Hz on the top-drum group (Attack automates it off after 2 bars)" }
+      - { ref: saturator,       slot: shape,    note: "A Bit Warmer preset" }
+      - { ref: drum-buss,       slot: shape,    note: "Drive ~25%, Crunch ~27%, Boom up for low end, Dry/Wet ~80%, trim Out ~-4 dB" }
+      - { ref: glue-compressor, slot: dynamics, note: "slowest attack so transients punch, no more than 2-3 dB gain reduction" }
+      - { ref: limiter,         slot: master,   note: "only to catch clipping" }
+    claims: [ukg-drum-bus-attack]
+  - for: vox
+    nodes:
+      - { ref: simpler,   slot: source, note: "Slicing mode, Gate on, 2-3 chops as a riff; slices into Drum Rack if each needs its own processing" }
+      - { ref: eq-eight,  slot: shape,  note: "high-pass to remove rumble (~200 Hz is typical in chop tutorials)" }
+      - { ref: redux,     slot: shape,  note: "optional, light bitcrush for the S950 grit; a binned 'cheese' chain on chops is NOT this - keep it subtle" }
+      - { ref: echo,      slot: space,  note: "1/8 L and R, feedback ~40%, fills gaps between staccato chops" }
+      - { ref: reverb,    slot: space,  note: "short decay (~1 s) so staccato chops stay punchy" }
+    claims: [ukg-vox-chops, ukg-vox-delay, ukg-lofi-grit]
+  - for: keys
+    nodes:
+      - { ref: electric,        slot: source, note: "Rhodes/Wurli character; extended chords (9ths, 11ths)" }
+      - { ref: eq-eight,        slot: shape,  note: "cut lows, favour mids and highs so it sits above the sub" }
+      - { ref: chorus-ensemble, slot: space }
+      - { ref: echo,            slot: space,  note: "chord-dub send around -15 dB, 1/8, feedback ~40%" }
+      - { ref: reverb,          slot: space }
+    claims: [ukg-chords-extended, ukg-chord-echo-send]
+
+arrangement:
+  bars: "16-bar blocks; drop out the kick/bass for breakdowns; double the chops in bars 3-4 of a phrase before the turnaround"
+  notes: "Crash on bar 1 of a section; hi-hat and break fills before changes; automate the drum high-pass off after the first two bars of a drop. Intro/outro on beats only is the DJ norm elsewhere in house, not sourced here for UKG."
+  claims: [ukg-vox-chops, ukg-drum-bus-attack]
+
+avoid:
+  - "Four-on-the-floor kick (that is house/speed garage; 2-step skips the kick on 3)"
+  - "Straight, unswung 16th hats; every element swung identically with no ghost velocity variation"
+  - "A subby, long-tailed kick on top of a sub bass line - add sub from a separate 909 layer instead"
+  - "Boom-bap or trap drum kits (his bin: boombap, kick-big-room)"
+  - "Swapping the Garage Kit for 909 Core Kit wholesale (his bin: 'that aint it')"
+  - "Heavy 'cheese' chains stacked on dry chops (his bin: pierstan/chops-treated)"
+
+claims:
+  - id: ukg-kick-2step
+    text: "The 2-step kick hits beat 1 and the 8th after beat 3 (the kick skips beat 3 itself and the beat 2/4 backbeat carries the groove)."
+    sources:
+      - { url: "https://musicradar.com/how-to/uk-garage-tutorial", publication: "MusicRadar", quote: "a punchy kick on the first beat of the bar and an 8th note after the third beat of the bar" }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/", publication: "Attack Magazine", quote: "placing a hit on the first downbeat of each bar and the offbeat of beat 3 in each bar" }
+      - { url: "https://www.native-instruments.com/blogs/blog/uk-garage-music", publication: "Native Instruments", quote: "Add D1 snares on the second and fourth beat of the bar, with C1 kicks on the first beat" }
+    status: corroborated
+    verdict_conflict: null
+  - id: ukg-backbeat-24
+    text: "Snare/clap sits on beats 2 and 4, with a rim shot layered on the same hits."
+    sources:
+      - { url: "https://musicradar.com/how-to/uk-garage-tutorial", publication: "MusicRadar", quote: "I’ve added claps on the second and fourth beats of the bar." }
+      - { url: "https://theproducerschool.com/blogs/featured-blogs/how-to-program-uk-garage-drums-complete-guide-for-producers", publication: "The Producer School", quote: "Then layer a rim shot on the same hits." }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/rolling-2-step-garage/", publication: "Attack Magazine", quote: "hitting on the second and fourth beats of each bar" }
+    status: corroborated
+    verdict_conflict: clap-garage
+  - id: ukg-kick-tight
+    text: "The 2-step kick should be tight and punchy with no subby tail, so the sub bass owns the low end."
+    sources:
+      - { url: "https://theproducerschool.com/blogs/featured-blogs/how-to-program-uk-garage-drums-complete-guide-for-producers", publication: "The Producer School", quote: "The kick should be tight, punchy, and have minimal click on the top end." }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/", publication: "Attack Magazine", quote: "drag in a punchy kick sample that does not have subby tail" }
+    status: corroborated
+    verdict_conflict: sound:909-kick-under-garage-kick
+  - id: ukg-kick-eq
+    text: "Roll off mud below ~30 Hz on the kick and dip ~2.5k and ~5k to soften the transient."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/", publication: "Attack Magazine", quote: "rolling off any mud below 30Hz" }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-kick-layer-909
+    text: "A garage kick is often a layered 909-based hit (with a 707 for snap), optionally with a deeper 808-style kick; he keeps a 909 Bass Drum under the Garage Kit kick for sub weight."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/rolling-2-step-garage/", publication: "Attack Magazine", quote: "there’s a 909-based kick (layered with a 707 sample for snappiness, a shaker and some vinyl dust for character)" }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-808-909-acoustic
+    text: "Classic 2-step drum sounds are mainly 808, 909 and acoustic percussion."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/rolling-2-step-garage/", publication: "Attack Magazine", quote: "Mainly 808, 909 and acoustic percussion" }
+    status: single-source
+    verdict_conflict: sound:909-core-kit-for-ukg
+  - id: ukg-swing-range
+    text: "UKG drum swing sits roughly 58-69% on the Attack/MPC scale (50% straight); tempo 122-136."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/rolling-2-step-garage/", publication: "Attack Magazine", quote: "We’re going for a fairly high swing setting here: somewhere in the region of 60-65%" }
+      - { url: "https://musicradar.com/how-to/uk-garage-tutorial", publication: "MusicRadar", quote: "dial up the Swing value to between 50% and 60%, making sure it’s set to 16th note swing" }
+    status: corroborated
+    verdict_conflict: null
+  - id: ukg-selective-swing
+    text: "Swing the ghost snares and a hat more than the shakers; swinging every drum element equally does not always groove better."
+    sources:
+      - { url: "https://www.musicradar.com/music-tech/sometimes-swinging-all-the-elements-of-the-drums-doesnt-make-it-groove-better-breakout-producer-silva-bumpa-on-the-secret-to-creating-sub-bass-and-ukg-rhythms", publication: "MusicRadar", quote: "I've found sometimes that swinging all the elements of the drums doesn't make it groove better." }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-hats-offbeat-syncopated
+    text: "Hats go on every offbeat (open or short-decay), with closed hats on the syncopated 16th positions between beat and offbeat."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/rolling-2-step-garage/", publication: "Attack Magazine", quote: "a hi-hat on every offbeat" }
+      - { url: "https://theproducerschool.com/blogs/featured-blogs/how-to-program-uk-garage-drums-complete-guide-for-producers", publication: "The Producer School", quote: "You want closed hats on syncopated 16th note positions, the ones in between the beat and the offbeat." }
+    status: corroborated
+    verdict_conflict: null
+  - id: ukg-velocity-ghosts
+    text: "Velocity variation and ghost notes are what make garage percussion groove."
+    sources:
+      - { url: "https://theproducerschool.com/blogs/featured-blogs/how-to-program-uk-garage-drums-complete-guide-for-producers", publication: "The Producer School", quote: "Lowering the velocity of certain hits creates ghost notes, which add a sense of breath and humanity to the pattern." }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/", publication: "Attack Magazine", quote: "Remember to vary the velocity of each hit to add a more organic feel." }
+    status: corroborated
+    verdict_conflict: null
+  - id: ukg-hat-shaping
+    text: "Closed hats: high-pass below ~750 Hz and back off the attack to avoid a sharp offbeat; a cabasa can replace open hats for brightness without harshness."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/", publication: "Attack Magazine", quote: "We also add an EQ and sweep away everything below 750Hz." }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-rim-core
+    text: "Rim shots supply the classic garage snap without fighting the clap's body."
+    sources:
+      - { url: "https://theproducerschool.com/blogs/featured-blogs/how-to-program-uk-garage-drums-complete-guide-for-producers", publication: "The Producer School", quote: "The rim adds the classic garage feel because it brings high-end snap without competing with the clap's body." }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/", publication: "Attack Magazine", quote: "rather than use a snare or clap sample we opt for a combination of rim shot samples" }
+    status: corroborated
+    verdict_conflict: null
+  - id: ukg-rim-fills-triplet
+    text: "16th-note triplet rim shot fills create much of the body-moving swing."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/", publication: "Attack Magazine", quote: "One of the catchiest elements of UKG beats are 16th-note triplet rim shot fills." }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-rim-eq
+    text: "Rims are EQ'd to remove everything up to ~170 Hz and rolled off above ~6k."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/", publication: "Attack Magazine", quote: "sweeping away the low frequency up to 170Hz and rolling off the high's down to 6k" }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-lofi-grit
+    text: "Light bitcrushing, saturation and vinyl crackle give garage drums and chops their sampler-era grit."
+    sources:
+      - { url: "https://musicradar.com/how-to/uk-garage-tutorial", publication: "MusicRadar", quote: "You can imitate their gritty 12-bit sound with some carefully applied bitcrushing and a touch of saturation." }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/", publication: "Attack Magazine", quote: "a vinyl crackle sample we recorded and added to create a warmer lo-fi-style ambience" }
+    status: corroborated
+    verdict_conflict: null
+  - id: ukg-drum-bus-attack
+    text: "Drum bus: Drum Buss around Drive 25 / Crunch 27 / Dry-Wet 80, Saturator 'A Bit Warmer', Glue Compressor slowest attack with 2-3 dB gain reduction, limiter only to catch clipping."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/uk-garage/", publication: "Attack Magazine", quote: "We turn the Drive up to 25%." }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/", publication: "Attack Magazine", quote: "try to set the threshold so that you do not exceed 2-3dB of gain reduction" }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-sub-split
+    text: "Garage bass is a sine sub on its own layer plus a separate mid/organ layer."
+    sources:
+      - { url: "https://musicradar.com/how-to/uk-garage-tutorial", publication: "MusicRadar", quote: "layered it with a simple sine wave sub bass two octaves down on a separate track" }
+      - { url: "https://www.musicradar.com/music-tech/sometimes-swinging-all-the-elements-of-the-drums-doesnt-make-it-groove-better-breakout-producer-silva-bumpa-on-the-secret-to-creating-sub-bass-and-ukg-rhythms", publication: "MusicRadar", quote: "I always like using good subs and separating them out," }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/", publication: "Attack Magazine", quote: "use their Simplers’ internal filters in high pass mode to cut the sub frequencies below 100Hz" }
+    status: corroborated
+    verdict_conflict: null
+  - id: ukg-sub-sidechain
+    text: "Sidechain the sub to the kick: compressor after the sub, attack at minimum, about 4-5 dB gain reduction."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/", publication: "Attack Magazine", quote: "Make sure to add a compressor after each sub sample so that you can sidechain the sub to the kick." }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-bass-clear-step1
+    text: "The bassline leaves the kick's step 1 clear (starts on step 3) so kick and bass don't stack."
+    sources:
+      - { url: "https://www.reasonstudios.com/news/post/how-to-make-uk-garage", publication: "Reason Studios", quote: "Start with a D3 note on step 3, leaving step 1 clear." }
+    status: single-source
+    verdict_conflict: part:bass-138/ukg-offbeat
+  - id: ukg-sub-key
+    text: "Pick sub notes that land near 48 Hz (D, E, F) and bend the key to the sub if needed."
+    sources:
+      - { url: "https://www.musicradar.com/music-tech/sometimes-swinging-all-the-elements-of-the-drums-doesnt-make-it-groove-better-breakout-producer-silva-bumpa-on-the-secret-to-creating-sub-bass-and-ukg-rhythms", publication: "MusicRadar", quote: "I might then sort of compromise the key of the song to make sure that the sub is hitting in that 48hz region" }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-reese-roots
+    text: "Speed garage / bassline took jungle-style Reese and Dred basses; garage got faster and heavier as it did."
+    sources:
+      - { url: "https://www.native-instruments.com/blogs/blog/uk-garage-music", publication: "Native Instruments", quote: "incorporating jungle-style “Reese” and “Dred” bass lines." }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-chords-extended
+    text: "UKG chords are jazzy and extended, on Rhodes/Wurlitzer-style electric piano, humanised in velocity."
+    sources:
+      - { url: "https://www.reasonstudios.com/news/post/how-to-make-uk-garage", publication: "Reason Studios", quote: "UK Garage relies heavily on jazzy, extended chords to achieve its signature sophisticated and soulful sound." }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-stabs-plucks
+    text: "Crisp synth stabs or plucks give a melody that locks to the bassline."
+    sources:
+      - { url: "https://musicradar.com/how-to/uk-garage-tutorial", publication: "MusicRadar", quote: "adding some crisp synth stabs or plucks to provide a melody that fits with our bassline" }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-chord-echo-send
+    text: "Chord chops and bells go through a 1/8 Echo return (feedback ~40%), sends around -10 to -15 dB."
+    sources:
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/", publication: "Attack Magazine", quote: "Use the Send-A faders of the samples to route around -15dB to the Echo effect." }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-vox-chops
+    text: "Vocal hooks are short staccato chops: slice into syllables, pitch up, trim short, riff on two or three notes, double the chops before the turnaround."
+    sources:
+      - { url: "https://www.reasonstudios.com/news/post/how-to-make-uk-garage", publication: "Reason Studios", quote: "Slice the vocal into syllables and pitch it +3 to +12 semitones." }
+      - { url: "https://musicradar.com/how-to/uk-garage-tutorial", publication: "MusicRadar", quote: "I settled on a short riff that only uses two vocal chops." }
+    status: corroborated
+    verdict_conflict: null
+  - id: ukg-vox-delay
+    text: "A 1/8-note delay is the standard space effect for garage chops and offbeat percussion."
+    sources:
+      - { url: "https://www.reasonstudios.com/news/post/how-to-make-uk-garage", publication: "Reason Studios", quote: "A 1/8th note delay works perfectly to fill the empty gaps between your staccato chops." }
+      - { url: "https://www.attackmagazine.com/technique/beat-dissected/interplanetary-criminal-style-garage/", publication: "Attack Magazine", quote: "set the timing to 1/8 for both Left and Right, set the feedback to around 40%" }
+    status: corroborated
+    verdict_conflict: null
+  - id: ukg-vox-simpler
+    text: "In Live, slice vocals in Simpler (one chop per key, from C1) and convert to a Drum Rack so each slice can be pitched, filtered and sent to effects separately."
+    sources:
+      - { url: "https://musicradar.com/how-to/quick-tips-vocal-chops", publication: "MusicRadar", quote: "convert the slices into a Drum Rack, so all the slices can be placed into their own Simpler devices." }
+      - { url: "https://www.edmprod.com/vocal-chops/", publication: "EDMProd", quote: "Now each keyboard note corresponds to a chop, starting from C1." }
+    status: corroborated
+    verdict_conflict: null
+  - id: ukg-todd-collage
+    text: "Todd Edwards' signature is a micro-cut vocal collage built from his own sample banks."
+    sources:
+      - { url: "https://www.musicradar.com/artists/todd-edwards-interview", publication: "MusicRadar", quote: "Most of them are from my sample banks." }
+    status: single-source
+    verdict_conflict: null
+  - id: ukg-sammy-swingy-drums
+    text: "For Sammy Virji the constant across his tunes is the swingy garage drums; the bass can be heavier and modern."
+    sources:
+      - { url: "https://ukf.com/read/in-conversation-with-sammy-virji", publication: "UKF", quote: "The important thing for me is that the garage-y drums are there." }
+    status: single-source
+    verdict_conflict: null
+
+sources_checked: 2026-12-02
