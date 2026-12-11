@@ -42,7 +42,8 @@ export async function resolveDevice(track: Track, ref: string): Promise<{ device
 export function parseNumeric(s: string, min: number, max: number): number {
   const m = /^(-?\d+(?:\.\d+)?)%$/.exec(s.trim());
   if (m) return min + ((max - min) * Number(m[1])) / 100;
-  const x = Number(s);
+  // Number("") and Number(" ") are 0: a blank value (`tune Bass Operator "Filter Freq="`) must not zero the knob.
+  const x = s.trim() ? Number(s) : NaN;
   if (!Number.isFinite(x)) throw new Error(`"${s}" is not a number or a percentage`);
   return x;
 }

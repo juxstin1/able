@@ -55,7 +55,7 @@ const COMMANDS: Record<string, Command> = {
       const topic = args[0];
       if (topic === "paths") return GRAMMAR;
       if (topic) {
-        const c = COMMANDS[topic];
+        const c = lookup(topic); // not COMMANDS[topic]: `able help constructor` would print Object's
         if (!c) throw new Error(`no command "${topic}"`);
         return `${c.summary}\n${c.usage}${c.help ? "\n" + c.help : ""}`;
       }

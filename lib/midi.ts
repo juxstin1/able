@@ -17,13 +17,14 @@ export interface Note {
 export const DRUM = { kick: 36, rim: 37, snare: 38, clap: 39, chat: 42, perc: 41, ohat: 46, tom: 45, crash: 49, ride: 51 } as const;
 
 export const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-const FLAT_TO_SHARP: Record<string, string> = { Db: "C#", Eb: "D#", Fb: "E", Gb: "F#", Ab: "G#", Bb: "A#", Cb: "B" };
-/** "F#1" / "Gb1" -> 42 (C3 = 60, Live convention). Flats normalize to their sharp equivalent. */
+const LETTER: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+/** "F#1" / "Gb1" -> 42 (C3 = 60, Live convention). Letter + accidental, so E#/B# exist and Cb3 is B2.
+ *  (Was a lookup in NOTE_NAMES: E# and B# were not in it and came back as indexOf -1, a wrong note
+ *  with no error, and Cb kept its octave, landing an octave high.) */
 export function pitch(name: string): number {
-  const m = /^([A-G][#b]?)(-?\d)$/.exec(name);
+  const m = /^([A-G])([#b]?)(-?\d)$/.exec(name);
   if (!m) throw new Error(`bad note "${name}"`);
-  const norm = FLAT_TO_SHARP[m[1]] ?? m[1];
-  return NOTE_NAMES.indexOf(norm) + (Number(m[2]) + 2) * 12;
+  return LETTER[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + (Number(m[3]) + 2) * 12;
 }
 
 // Was `Object.assign(rnd, mulberry(n))`, which copies nothing onto a function - every seed() was a
