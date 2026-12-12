@@ -1,0 +1,120 @@
+{
+  "bpm": 134,
+  "key": "E minor",
+  "bars": 4,
+  "preset": [
+    "Operator",
+    "Bass",
+    "House Bass.adv"
+  ],
+  "notes": [
+    {
+      "pitch": 40,
+      "time": 0.5,
+      "duration": 0.42,
+      "velocity": 105
+    },
+    {
+      "pitch": 40,
+      "time": 1.295,
+      "duration": 0.18,
+      "velocity": 80
+    },
+    {
+      "pitch": 47,
+      "time": 2.5,
+      "duration": 0.26,
+      "velocity": 94
+    },
+    {
+      "pitch": 43,
+      "time": 3.295,
+      "duration": 0.24,
+      "velocity": 88
+    },
+    {
+      "pitch": 40,
+      "time": 4.5,
+      "duration": 0.55,
+      "velocity": 105
+    },
+    {
+      "pitch": 40,
+      "time": 5.5,
+      "duration": 0.22,
+      "velocity": 88
+    },
+    {
+      "pitch": 50,
+      "time": 6.295,
+      "duration": 0.18,
+      "velocity": 81
+    },
+    {
+      "pitch": 47,
+      "time": 6.795,
+      "duration": 0.25,
+      "velocity": 95
+    },
+    {
+      "pitch": 40,
+      "time": 7.5,
+      "duration": 0.24,
+      "velocity": 90
+    },
+    {
+      "pitch": 40,
+      "time": 8.5,
+      "duration": 0.42,
+      "velocity": 105
+    },
+    {
+      "pitch": 40,
+      "time": 9.295,
+      "duration": 0.18,
+      "velocity": 80
+    },
+    {
+      "pitch": 47,
+      "time": 10.5,
+      "duration": 0.26,
+      "velocity": 94
+    },
+    {
+      "pitch": 43,
+      "time": 11.295,
+      "duration": 0.24,
+      "velocity": 88
+    },
+    {
+      "pitch": 40,
+      "time": 12.5,
+      "duration": 0.55,
+      "velocity": 105
+    },
+    {
+      "pitch": 40,
+      "time": 13.5,
+      "duration": 0.22,
+      "velocity": 88
+    },
+    {
+      "pitch": 50,
+      "time": 14.295,
+      "duration": 0.18,
+      "velocity": 81
+    },
+    {
+      "pitch": 47,
+      "time": 14.795,
+      "duration": 0.25,
+      "velocity": 95
+    },
+    {
+      "pitch": 40,
+      "time": 15.5,
+      "duration": 0.24,
+      "velocity": 90
+    }
+  ]
+}
