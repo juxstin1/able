@@ -1,0 +1,54 @@
+id: fisher-atmosphere-fm-bass-operator
+name: "Atmosphere FM bass, from Sam Smyers' FISHER recreation"
+device: Operator
+role: bass
+artists: [FISHER]
+genre: [tech-house]
+params:
+  "Algorithm": "Alg. 1"
+  "Transpose": -24
+  "Osc-A Wave": "Sine"
+  "A Coarse": 1
+  "Osc-B Wave": "Sine"
+  "B Coarse": 2
+  "Osc-C Level": "-inf dB"
+  "Osc-D Level": "-inf dB"
+  "Ae Attack": "0.50 ms"
+  "Ae Init": "-inf dB"
+  "Ae Peak": "0.0 dB"
+  "Ae Decay": "457 ms"
+  "Ae Sustain": "-inf dB"
+  "Ae Release": "16.0 ms"
+  "Be Attack": "0.50 ms"
+  "Be Init": "-inf dB"
+  "Be Peak": "0.0 dB"
+  "Be Decay": "457 ms"
+  "Be Sustain": "-inf dB"
+  "Be Release": "16.0 ms"
+  "Filter On": "On"
+  "Filter Type": "Lowpass"
+  "Filter Circuit - LP/HP": "PRD"
+  "Filter Slope": "24 dB"
+  "Filter Freq": "388 Hz"
+  "PB Range": 2
+fx:
+  - device: saturator
+    params: { "Type": "Digital Clip" }
+play:
+  pattern: "126 BPM; drawn pitch bends up about a semitone into some notes"
+  part: bass
+sources: [sam-smyers-recreation-of-the-fisher-and]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  No firsthand FISHER source exists for this; it is Sam Smyers' recreation ("How to Make Atmosphere
+  Bass & Lead by Fisher", hlP2p3g32bw), translated from Serum to Operator. Frame 04:05: Osc A Basic
+  Shapes sine at OCT -2 with FM from B, Osc B sine at OCT -1 (one octave above A, so B Coarse 2 over A
+  Coarse 1), env 1 0.5 ms / 0.0 ms hold / 457 ms / -inf dB / 16 ms, with env 1 also routed to the FM
+  amount (copied here onto B's envelope), MG Low 24 at 388 Hz on osc A only (PRD is Operator's ladder
+  circuit), mono, pitch bend 2/-2. In Operator, B's level IS the FM amount: Sam's FM knob value was
+  not readable, so Osc-B Level is left out - dial it up by ear or this stays a plain sine. Hand steps:
+  one voice; filter drive "up" (no number); his chain after Serum is HardClip distortion (mapped to
+  Saturator Digital Clip, drive not shown), an EQ with a low cut and "mid-range boost around 5 to 600
+  hertz", then Kickstart 2.

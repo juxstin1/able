@@ -1,0 +1,69 @@
+id: tech-house-rolling-saw-bass-operator
+name: "Rolling tech house saw bass, as John Summit builds it in Operator"
+device: Operator
+role: bass
+artists: [John Summit]
+genre: [tech-house]
+params:
+  "Osc-A Wave": "Saw D"
+  "Osc-A Level": "-12 dB"
+  "Osc-A Retrig": "On"
+  "Osc-A Feedb": 0
+  "Osc-B Level": "-inf dB"
+  "Osc-C Level": "-inf dB"
+  "Osc-D Level": "-inf dB"
+  "Ae Attack": "0.00 ms"
+  "Ae Init": "-inf dB"
+  "Ae Peak": "0.0 dB"
+  "Ae Decay": "600 ms"
+  "Ae Sustain": "0.0 dB"
+  "Ae Release": "50.0 ms"
+  "Filter On": "On"
+  "Filter Type": "Lowpass"
+  "Filter Slope": "24 dB"
+  "Filter Circuit - LP/HP": "Clean"
+  "Filter Freq": "100 Hz"
+  "Filter Res": "7.8 %"
+  "Fe Amount": "50 %"
+  "Fe Attack": "0.00 ms"
+  "Fe Init": "0%"
+  "Fe Peak": "100%"
+  "Fe Decay": "579 ms"
+  "Fe Sustain": "0%"
+  "Fe Release": "50.0 ms"
+  "Shaper Type": "Off"
+  "LFO On": "Off"
+  "Pe On": "Off"
+  "Spread": 0
+  "Transpose": 0
+  "Tone": "70 %"
+  "Volume": "0.0 dB"
+fx:
+  - device: drum-buss
+    params: { "Drive": "20 %", "Crunch": "29 %", "Damp": "20.0 kHz", "Transients": "0.00", "Boom": "0.0 %", "Freq": "50.0 Hz", "Decay": "100 %", "Trim": "0.00 dB", "Dry/Wet": "100 %" }
+  - device: compressor
+    params: { "S/C On": "On", "Ratio": "2.00 : 1", "Attack": "0.11 ms", "Release": "50.0 ms", "Threshold": "-32.0 dB", "Knee": "6.0 dB", "Dry/Wet": "100 %" }
+  - device: eq-eight
+    params: { "1 Filter On A": "On", "1 Filter Type A": "High Pass 48dB", "1 Frequency A": "30.0 Hz", "1 Q A": "0.71" }
+  - device: auto-filter
+    params: { "Freq": "1.00 kHz", "Res": "14 %" }
+play:
+  register: "E0-F#0 as Live names them (MIDI 28-30)"
+  pattern: "two notes, E and F#, on a 16th grid; a 1-4 bar phrase; pitch bend ramps up into the higher note on a few hits"
+  part: bass
+sources: [john-summit-s-tech-house-bass-in, john-summit-processes-that-operator-bass-with, john-summit-s-tech-house-bassline-uses]
+confidence: frame-read
+names_checked: false
+untested: true
+remarks: >-
+  Firsthand: John Summit, "How To Make Tech House Like The Pros" (6eCK7wwSGxY), Operator panel and fx
+  chain read off frames 00:36-01:22. His words: "I used a saw wave for the added harmonics. I raised
+  the envelope to 50% so we could hear each note hit, but I lowered the frequency on the filter to 100
+  hertz"; processing is "a drum bus for additional distortion and compression, a compressor to
+  sidechain the bass to the kick, an EQ to take out some resonance, and one more filter to take away
+  any unwanted highs and mids". Hand steps: Drum Buss drive mode Soft (button, not named here);
+  Compressor Peak mode, Audio From = the kick track, Post FX (the API cannot pick the source, see
+  sidechain.ts); the EQ also has a bell dip around 250 Hz whose gain and Q were not readable; Auto
+  Filter is lowpass 24 dB Clean with LFO and envelope at 0. Groove on the clip: 1/16, Timing 100 %,
+  Velocity 30 %, Global Amount 25 %. Drum Buss, Compressor and Auto Filter params use on-screen labels
+  (no cached API names); Threshold/Ratio/Attack/Release/S/C On are the names sidechain.ts uses.

@@ -1,0 +1,49 @@
+id: chris-lake-cl522-bass-wavetable
+name: "CL 522 bass, the Sam Smyers preset Chris Lake played on the Odd Mob stream"
+device: Wavetable
+role: bass
+artists: [Chris Lake]
+genre: [tech-house]
+params:
+  "Osc 1 On": "On"
+  "Osc 1 Transp": -24
+  "Osc 2 On": "Off"
+  "Flt 1 On": "On"
+  "Flt 1 Type": "Lowpass"
+  "Flt 1 LP/HP": "PRD"
+  "Flt 1 Slope": "24"
+  "Flt 1 Res": "28%"
+  "Amp Attack": "2.1 ms"
+  "Amp Decay": "967 ms"
+  "Amp Sustain": "100%"
+  "Amp Release": "381 ms"
+  "Env 2 Attack": "0.5 ms"
+  "Env 2 Decay": "996 ms"
+  "Env 2 Sustain": "6%"
+  "Env 2 Release": "689 ms"
+fx:
+  - device: eq-eight
+    params: { "2 Filter On A": "On", "2 Filter Type A": "Bell", "2 Frequency A": "91.6 Hz", "2 Gain A": "-5.63 dB", "2 Q A": "4.05", "3 Filter On A": "On", "3 Filter Type A": "Bell", "3 Frequency A": "250 Hz", "3 Gain A": "7.0 dB" }
+  - device: saturator
+    params: { "Type": "Analog Clip", "Post Clip Mode": "No Clip", "Drive": "0.0 dB", "Output": "0.0 dB" }
+play:
+  pattern: "Gb - Db - Gb - G, as Sam plays it"
+  part: bass
+sources: [sam-smyers-cl-522-bass-played-by, chris-lake-s-basses-on-the-odd, chris-lake-s-bass-eq-on-the, chris-lake-ducks-every-bass-with-kickstart]
+confidence: frame-read
+names_checked: false
+untested: true
+remarks: >-
+  A translation from Serum to Wavetable of the real preset, not a recreation: Sam Smyers made it on
+  request and Chris Lake played it ("I asked Sam and he's delivered", xhsrozgoO2A 06:28). Synth
+  values read off Sam's Serum (r72Qv0PH5kI 06:20-07:50); EQ and Saturator off the stream frame Sam
+  shows at 10:12 (PDNP225CbTo 6:10:54). Serum MG Low 24 is mapped to Wavetable's PRD circuit (the
+  ladder design); 28% and 6% carry Serum knob positions over as a share of Wavetable's range. Hand
+  steps the API cannot do: the source table is Serum's "AT Easel Mod Osc", which Wavetable lacks, so
+  pick a table by ear; Serum adds BrightWhite noise into the filter (no noise osc in Wavetable); drive
+  "turned up" and key tracking on (no numbers); route Env 2 to filter cutoff at "about 49%"; an LFO in
+  envelope mode at 39.2 Hz to pitch "about 14%"; mono with portamento always on. Sam on Chris Lake's
+  EQ: "a boost around 250, like seven or 8 dB, and then he cut around 90 hertz" - 7.0 dB is the low
+  end of that, the 91.6 Hz bell is the frame value. He also had Kickstart 2 on all basses and
+  Trackspacer keyed from the sub (high cut ~170 Hz, ~15 %); the sub was this preset with the filter
+  off and a long release, on its own track.

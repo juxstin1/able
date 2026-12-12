@@ -1,0 +1,44 @@
+id: fisher-losing-it-horn-wavetable
+name: "Losing It horn, from Sam Smyers' FISHER recreation"
+device: Wavetable
+role: lead
+artists: [FISHER]
+genre: [tech-house]
+params:
+  "Osc 1 On": "On"
+  "Osc 1 Transp": 0
+  "Osc 2 On": "On"
+  "Osc 2 Transp": 0
+  "Amp Attack": "190 ms"
+  "Amp Decay": "1.82 s"
+  "Amp Release": "351 ms"
+  "Flt 1 On": "On"
+  "Flt 1 Type": "Lowpass"
+  "Flt 1 LP/HP": "PRD"
+  "Flt 1 Slope": "12"
+fx:
+  - device: utility
+    params: { "Bass Mono": "On", "Bass Freq": "203 Hz" }
+  - device: pedal
+    params: { "Type": "OD", "Gain": "38 %", "Output": "4.44 dB", "Bass": "1.6 %", "Mid": "0.0 %", "Treble": "13 %", "Dry/Wet": "100 %" }
+play:
+  part: hook
+sources: [sam-smyers-fisher-losing-it-horn-recreation]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  No firsthand FISHER source; Sam Smyers' recreation ("The Best FISHER 'Losing It' Horn Tutorial",
+  QMoQo-Irulw), translated from Serum to Wavetable. Frame 01:50: Osc A "BS2 - Subby Saw" with 8
+  unison voices, Osc B "BS2 - Filthy" with 6, both OCT 0, FM from B and sync turned up "a little bit",
+  env 1 190 ms / 0 hold / 1.82 s / -1.5 dB / 351 ms. His words: "make some adjustments on this
+  envelope one so that we get that attack to make it a bit like a horn... and we of course need some
+  release", later "turn up that release a bit"; filter "MG low 6 and let's turn up the drive, turn down
+  that resonance, turn up the fat a tiny bit, take down the cutoff". Wavetable has no 6 dB slope, so 12.
+  Hand steps: his tables are his own pack (pick saw-family tables by ear); unison voices; Osc 1 FM
+  from Osc 2 via the oscillator effect mode; sustain -1.5 dB (left out: Wavetable's sustain units are
+  not cached); LFO 1 in envelope mode at 1/4 to wavetable position and FM; LFO 2 a bar-long envelope
+  to cutoff; Serum distortion, chorus and reverb with a low cut (no values shown). Ableton fx off
+  frame 04:25: Utility Bass Mono 203 Hz ("I want that bass to be mono"), Pedal on overdrive "because
+  the sound in the original is very distorted", then an EQ Eight band-limit with a top cut near 7.11
+  kHz (Q 1.15; slopes not readable). Pedal names and the "OD" item are on-screen labels.

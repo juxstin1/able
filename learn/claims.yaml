@@ -483,6 +483,14 @@
       channel: Sam Smyers
       cls: reputable
       t: 1180
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 567
+    - video: 1W34KN5rCf0
+      channel: Zen World - EvoSounds
+      cls: reputable
+      t: 767
   added: 2026-09-06
 - id: morph-oscillator-one-temporarily-into-a-square
   claim: Morph oscillator one temporarily into a square wave for extra attack
@@ -1873,12 +1881,16 @@
   claim: Two hi-hat parts, not one - a straight upbeat hat plus a tiny shuffly one
     off the grid at low velocity
   topic: drums
-  status: unverified
+  status: corroborated
   sources:
     - video: NYx9HGDcdEs
       channel: Underdog Electronic Music School
       cls: reputable
       t: 304
+    - video: XjIC9IpRyHI
+      channel: Antidote Audio
+      cls: generic
+      t: 168
   added: 2026-09-06
 - id: decide-the-four-chords-before-drawing-any
   claim: Decide the four chords before drawing any notes - Bicep lean on
@@ -1980,6 +1992,10 @@
       channel: The Producer School
       cls: generic
       t: 601
+    - video: yXfjhGzcAqY
+      channel: Minosaur
+      cls: generic
+      t: 452
   added: 2026-09-06
 - id: in-the-arrangement-mute-the-chords-and
   claim: In the arrangement mute the chords and bass and keep everything else -
@@ -2904,12 +2920,16 @@
 - id: clipping-is-a-bass-music-habit-worth
   claim: Clipping is a bass-music habit worth borrowing into dance music
   topic: mix
-  status: unverified
+  status: corroborated
   sources:
     - video: BLvk4yIbxCw
       channel: Chris Lake
       cls: firsthand
       t: 1029
+    - video: 9Yu9nHhBVkQ
+      channel: Zen World - EvoSounds
+      cls: generic
+      t: 818
   added: 2026-09-07
 - id: inspiration-exists-but-it-has-to-find
   claim: Inspiration exists but it has to find you working - turning up and
@@ -3434,6 +3454,10 @@
       channel: Minosaur
       cls: generic
       t: 270
+    - video: 6eCK7wwSGxY
+      channel: John Summit
+      cls: firsthand
+      t: 18
   added: 2026-12-12
 - id: the-martin-garrix-high-on-life-chord
   claim: The Martin Garrix High on Life chord sound is a single saw through a
@@ -3638,3 +3662,1669 @@
       cls: generic
       t: 200
   added: 2026-12-12
+- id: john-summit-s-tech-house-bass-in
+  claim: "John Summit's tech house bass in Operator: one Saw D oscillator at -12
+    dB (B, C, D off), amp envelope 0 ms attack, 600 ms decay, 0 dB sustain, 50
+    ms release; 24 dB Clean lowpass lowered from 18.5 kHz to 100 Hz with res 7.8
+    percent and a 50 percent filter envelope (0 ms attack, 579 ms decay, 0
+    sustain) so each note is heard to hit"
+  topic: bass
+  status: unverified
+  sources:
+    - video: 6eCK7wwSGxY
+      channel: John Summit
+      cls: firsthand
+      t: 34
+  added: 2026-12-12
+  note: frames 00:36-00:52 show the Operator panel; transcript 00:34
+- id: john-summit-processes-that-operator-bass-with
+  claim: John Summit processes that Operator bass with Drum Buss (Soft, drive 20
+    percent, crunch 29 percent), a Compressor sidechained from the kick post-FX
+    (2:1, 0.11 ms attack, 50 ms release, -32 dB threshold, peak mode), EQ Eight
+    with a 30 Hz low cut and a dip for resonance, then an Auto Filter lowpass at
+    1 kHz to take away unwanted highs and mids
+  topic: bass
+  status: unverified
+  sources:
+    - video: 6eCK7wwSGxY
+      channel: John Summit
+      cls: firsthand
+      t: 66
+  added: 2026-12-12
+  note: frames 00:60-00:82; transcript 01:06
+- id: john-summit-s-tech-house-bassline-uses
+  claim: John Summit's tech house bassline uses two notes, E and F sharp in the
+    bottom octave, written on a 16th grid as a one- to four-bar phrase, with
+    pitch bend on a few notes for movement
+  topic: bass
+  status: unverified
+  sources:
+    - video: 6eCK7wwSGxY
+      channel: John Summit
+      cls: firsthand
+      t: 50
+  added: 2026-12-12
+- id: chris-lake-s-roar-on-an-808
+  claim: "Chris Lake's Roar on an 808: Multi Band routing split at 200 Hz and 2
+    kHz, the mid band's shaper set to Noise with a 16 kHz lowpass, Compress 25
+    percent, Dry/Wet 100 percent; he automates Shaper 2 Amt up from 0 across
+    each 8 bars so the noise grows into the drop"
+  topic: bass
+  status: unverified
+  sources:
+    - video: BLvk4yIbxCw
+      channel: Chris Lake
+      cls: firsthand
+      t: 895
+  added: 2026-12-12
+  note: frames 14:55-15:15; transcript 14:50 'noise injector'
+- id: chris-lake-low-cuts-percussion-at-about
+  claim: Chris Lake low-cuts percussion at about 100 Hz (Pro-Q 4, 12 dB/oct at
+    101.78 Hz) so it sits around a bass whose main energy is at 50 Hz, then
+    clips it with Gold Clip
+  topic: drums
+  status: unverified
+  sources:
+    - video: BLvk4yIbxCw
+      channel: Chris Lake
+      cls: firsthand
+      t: 974
+  added: 2026-12-12
+  note: frames 16:40-17:20
+- id: chris-lake-swings-his-tech-house-with
+  claim: Chris Lake swings his tech house with Logic's 16 Swing grooves from the
+    groove pool - Logic 16 Swing E at timing 100 percent in the DJ Mag session,
+    Logic 16 Swing C to F loaded on the Odd Mob stream
+  topic: drums
+  status: unverified
+  sources:
+    - video: BLvk4yIbxCw
+      channel: Chris Lake
+      cls: firsthand
+      t: 905
+  added: 2026-12-12
+  note: also visible on PDNP225CbTo at 6:10:54 (same channel)
+- id: chris-lake-s-bass-eq-on-the
+  claim: Chris Lake's bass EQ on the Odd Mob stream cuts a bell at 91.6 Hz by 5.6
+    dB (Q 4.05) and boosts a peak around 250 Hz, after Kickstart 2 and before an
+    Analog Clip Saturator
+  topic: bass
+  status: corroborated
+  sources:
+    - video: PDNP225CbTo
+      channel: Chris Lake
+      cls: firsthand
+      t: 22254
+    - video: r72Qv0PH5kI
+      channel: Sam Smyers
+      cls: reputable
+      t: 551
+  added: 2026-12-12
+  note: frame shown in Sam Smyers r72Qv0PH5kI at 10:12
+- id: group-the-kick-and-bass-and-put
+  claim: Group the kick and bass and put a multiband clipper (KClip 3 in four-band
+    mode) on the group to push loudness hard - it sounds cracked if overdone and
+    can phase at the crossovers, use with caution
+  topic: mix
+  status: unverified
+  sources:
+    - video: PDNP225CbTo
+      channel: Chris Lake
+      cls: firsthand
+      t: 15477
+  added: 2026-12-12
+  note: speaker on the stream is Chris Lake or Odd Mob, not clear which
+- id: chris-lake-ducks-every-bass-with-kickstart
+  claim: Chris Lake ducks every bass with Kickstart 2 on the bass track rather
+    than a compressor keyed from the kick
+  topic: bass
+  status: corroborated
+  sources:
+    - video: BLvk4yIbxCw
+      channel: Chris Lake
+      cls: firsthand
+      t: 1000
+    - video: r72Qv0PH5kI
+      channel: Sam Smyers
+      cls: reputable
+      t: 319
+  added: 2026-12-12
+  note: frames show Roar then Kickstart 2 on the 808; on the stream LFO Tool or
+    Kickstart are called 'basically the exact same thing' (PDNP225CbTo 34:01)
+- id: chris-lake-s-basses-on-the-odd
+  claim: Chris Lake's basses on the Odd Mob stream were Serum presets Sam Smyers
+    made for it on request
+  topic: bass
+  status: corroborated
+  sources:
+    - video: xhsrozgoO2A
+      channel: Chris Lake
+      cls: firsthand
+      t: 388
+    - video: r72Qv0PH5kI
+      channel: Sam Smyers
+      cls: reputable
+      t: 0
+  added: 2026-12-12
+  note: "'I asked Sam and he's delivered. Sam SM patches downloading'"
+- id: sam-smyers-cl-522-bass-played-by
+  claim: "Sam Smyers' CL 522 bass, played by Chris Lake at the end of the Odd Mob
+    stream: one mono oscillator at OCT -2 (AT Easel Mod Osc table) plus bright
+    white noise into an MG Low 24 filter at 28 percent res with drive up and key
+    tracking; amp env 2.1 ms attack, 967 ms decay, full sustain, 381 ms release;
+    env 2 (0.5 ms, 996 ms decay, 6 percent sustain, 689 ms release) to cutoff at
+    about 49 percent; an LFO in envelope mode at 39.2 Hz to pitch about 14
+    percent; portamento always on"
+  topic: bass
+  status: unverified
+  sources:
+    - video: r72Qv0PH5kI
+      channel: Sam Smyers
+      cls: reputable
+      t: 380
+  added: 2026-12-12
+  note: Sam made the preset; frames 06:20-07:50
+- id: sam-smyers-can-t-decide-sub-bass
+  claim: "Sam Smyers' Can't Decide Sub bass for Chris Lake: a saw at OCT -2 with 8
+    unison voices at zero width and random phase, a pulse at OCT -2 and a saw at
+    OCT 0, mono; env 3 hits main tuning about 32 percent with a 23 ms decay for
+    a knock; FX multiband compressor, a Low 24 filter on env 2 (0.5 ms attack,
+    499 ms decay, 94 ms release), EQ cut of 10.7 dB at 291 Hz"
+  topic: bass
+  status: unverified
+  sources:
+    - video: r72Qv0PH5kI
+      channel: Sam Smyers
+      cls: reputable
+      t: 180
+  added: 2026-12-12
+  note: frames 02:40-04:30
+- id: sam-smyers-recreation-of-the-fisher-and
+  claim: "Sam Smyers' recreation of the FISHER and Kita Alexander Atmosphere bass:
+    a sine at OCT -2 frequency-modulated by a sine an octave up, amp env 0.5 ms
+    attack, 457 ms decay, no sustain, 16 ms release, with env 1 also driving the
+    FM amount; an MG Low filter with drive, then hard clip, a 500-600 Hz boost
+    and Kickstart 2; mono, pitch bend range 2"
+  topic: bass
+  status: unverified
+  sources:
+    - video: hlP2p3g32bw
+      channel: Sam Smyers
+      cls: reputable
+      t: 230
+  added: 2026-12-12
+  note: a recreation, not FISHER's patch; frames 02:20-04:20
+- id: sam-smyers-atmosphere-lead-recreation-a-square
+  claim: "Sam Smyers' Atmosphere lead recreation: a square with 2 unison voices
+    plus a saw with 7 voices at detune 0.13, mono, amp env 0 ms attack, about 99
+    ms decay, no sustain, 66 ms release; then Ableton Overdrive (drive 64
+    percent, tone 48, dynamics 79, dry/wet 69), Erosion noise at 6.23 kHz amount
+    36.4, and a short ambience reverb (decay 0.36 s, mix 34.5 percent, high cut
+    2.8 kHz)"
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: hlP2p3g32bw
+      channel: Sam Smyers
+      cls: reputable
+      t: 330
+  added: 2026-12-12
+  note: a recreation; frames 04:50-06:50
+- id: zen-world-s-fisher-losing-it-bass
+  claim: "Zen World's FISHER Losing It bass recreation in Sylenth: two saws with 8
+    voices each, one up an octave with retrig off, white noise in part B,
+    through a bandpass with a fast cutoff envelope, then distortion, mono, an EQ
+    removing everything below about 190 Hz, a bit crusher and reverb - he says
+    it got close but is not identical"
+  topic: bass
+  status: unverified
+  sources:
+    - video: 5hV3UkgfmHw
+      channel: Zen World - EvoSounds
+      cls: generic
+      t: 121
+  added: 2026-12-12
+- id: sam-smyers-fisher-losing-it-horn-recreation
+  claim: "Sam Smyers' FISHER Losing It horn recreation: two wavetables (Subby Saw
+    8 voices, Filthy 6 voices) with FM from B and sync, env 1 shaped with a
+    horn-like attack and a release (190 ms attack, 1.82 s decay, -1.5 dB
+    sustain, 351 ms release on screen), MG Low filter with drive up, resonance
+    down; LFO 1 in envelope mode at 1/4 to wavetable position and FM; then
+    distortion, chorus, reverb, Utility Bass Mono at 203 Hz and a Pedal on
+    overdrive because the original is very distorted"
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: QMoQo-Irulw
+      channel: Sam Smyers
+      cls: reputable
+      t: 67
+  added: 2026-12-12
+  note: frames 01:50 and 04:25; he says MG Low 6 in the transcript, the frame
+    shows the filter menu mid-pick
+- id: big-z-s-turn-off-the-lights
+  claim: "Big Z's Turn Off The Lights deep bass recreation: one Basic Shapes saw
+    at OCT -2 in the middle of the mix, mono, amp env 1.2 ms attack, 785 ms
+    decay, full sustain, 50 ms release, no filter in the oscillator page; FX
+    compressor, a lot of Tube distortion, then a Low 24 filter cutting the
+    highs; it plays call and response with a short-decay 808"
+  topic: bass
+  status: unverified
+  sources:
+    - video: 8rbtLSh8MMY
+      channel: Big Z
+      cls: generic
+      t: 224
+  added: 2026-12-12
+  note: frames 03:50-04:00
+- id: big-z-s-turn-off-the-lights-2
+  claim: "Big Z's Turn Off The Lights chord recreation: a saw two octaves down
+    with Serum's sync window moved to two cycles to bring it back up an octave
+    with more character, then a bit crusher, compressor and filter drive 20
+    percent, and OTT at about 10 percent"
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: 8rbtLSh8MMY
+      channel: Big Z
+      cls: generic
+      t: 64
+  added: 2026-12-12
+- id: olean-s-fisher-style-fm-house-bass
+  claim: "Olean's FISHER-style FM house bass in Operator at 125 BPM: all sines, C
+    modulating B modulating A (D off), coarse ratios A 1, B 1, C 3, levels A -12
+    dB, B -12 dB, C -29 dB; A and B envelopes decay then hold a sustain (A 1.03
+    s to -9.7 dB, B 3.02 s to -14 dB) so the modulation keeps the mids; C is a
+    10.9 ms plop for punch at the start"
+  topic: bass
+  status: unverified
+  sources:
+    - video: f2PZlHN1Hu0
+      channel: Olean's House
+      cls: generic
+      t: 302
+  added: 2026-12-12
+  note: frames 05:00-06:20
+- id: ned-rush-s-classic-talking-bass-an
+  claim: "Ned Rush's classic talking bass: an Operator square with its filter off
+    into an Audio Effect Rack of Auto Filter and Redux, three macros mapped to
+    Frequency 200 Hz to 2 kHz, Resonance 0 to 75 percent and Redux sample rate 2
+    to 4 kHz, then moved by LFOs or Expression Control"
+  topic: bass
+  status: unverified
+  sources:
+    - video: Paovpu-HSWQ
+      channel: Ned Rush
+      cls: reputable
+      t: 100
+  added: 2026-12-12
+  note: frames 01:25, 01:40, 23:20
+- id: best-friends-club-s-chris-lake-and
+  claim: Best Friends Club's Chris Lake and FISHER style claps are two claps
+    offset slightly in time for a flam, with low cuts, saturation and the
+    sustain pulled back
+  topic: drums
+  status: unverified
+  sources:
+    - video: GYmSruglChQ
+      channel: Best Friends Club
+      cls: generic
+      t: 589
+  added: 2026-12-12
+- id: overmono-run-a-vocal-through-about-four
+  claim: Overmono run a vocal through about four stacked compressors, roughly 20
+    dB of gain reduction in total with the last one still doing 5 to 6 dB,
+    because it pulls up the noise and mouth sounds and makes the vocal feel
+    sampled off an old Chicago house record
+  topic: chops
+  status: unverified
+  sources:
+    - video: A-_N2PcZAtQ
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 663
+  added: 2026-12-12
+  note: frame 11:08 shows the last compressor (RVox) at Comp -6.0; 07:22 for the
+    Chicago house line
+- id: overmono-take-out-loads-of-the-bottom
+  claim: Overmono take out loads of the bottom end on a vocal to give it a slight
+    phone quality, which makes it feel sampled from somewhere
+  topic: chops
+  status: unverified
+  sources:
+    - video: A-_N2PcZAtQ
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 554
+  added: 2026-12-12
+  note: "frame 09:10: a steep Pro-Q 4 low cut plus two narrow notches on the vocal
+    bus; no frequency labels legible"
+- id: overmono-often-add-about-a-1-db
+  claim: Overmono often add about a 1 dB boost at 2.5 kHz to give a vocal bite
+  topic: chops
+  status: unverified
+  sources:
+    - video: A-_N2PcZAtQ
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 641
+  added: 2026-12-12
+  note: "frame 10:45: the 2.5 kHz band of a Maag EQ4 being turned"
+- id: overmono-raise-a-vocal-s-formants-at
+  claim: Overmono raise a vocal's formants at the same pitch to push one section
+    up in character - frame 03:25 shows Little AlterBoy Pitch 0.50 (centre) and
+    Formant 0.60, then Ableton Auto Shift in D# minor at 100% strength
+  topic: chops
+  status: unverified
+  sources:
+    - video: A-_N2PcZAtQ
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 205
+  added: 2026-12-12
+- id: overmono-put-a-tal-chorus-on-basically
+  claim: Overmono put a TAL chorus on basically everything, vocals included
+  topic: chops
+  status: corroborated
+  sources:
+    - video: A-_N2PcZAtQ
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 236
+    - video: JaudD9OZE2I
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 46
+    - video: 5HbiuV6Xmgo
+      channel: Locky Park
+      cls: generic
+      t: 256
+  added: 2026-12-12
+- id: overmono-widen-a-vocal-with-a-pitch
+  claim: "Overmono widen a vocal with a pitch-shift-plus-delay doubler (Discord4)
+    - frame 06:25: left shifter 13, right -13, delays 16 ms and 24 ms, mix 10%"
+  topic: chops
+  status: unverified
+  sources:
+    - video: A-_N2PcZAtQ
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 385
+  added: 2026-12-12
+  note: the dial is labelled SEMI; at a 10% mix this reads as a widener, so the
+    units may be cents - unconfirmed
+- id: once-a-vocal-feels-like-a-sample
+  claim: Once a vocal feels like a sample Overmono bounce it and keep building on
+    the bounce, because a sample gives them licence to pitch and process it
+    freely where a recorded vocal makes them precious
+  topic: chops
+  status: corroborated
+  sources:
+    - video: A-_N2PcZAtQ
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 523
+    - video: https://www.thefader.com/2023/05/10/the-fader-interview-overmono-news-post
+      channel: The FADER
+      cls: firsthand
+  added: 2026-12-12
+- id: heavy-compression-on-a-vocal-ripped-from
+  claim: Heavy compression on a vocal ripped from another song pulls its backing
+    vocals and artifacts up level with the lead, so they become part of the
+    rhythm and groove
+  topic: chops
+  status: unverified
+  sources:
+    - video: A-_N2PcZAtQ
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 808
+  added: 2026-12-12
+- id: overmono-s-130-bpm-vocal-session-carries
+  claim: Overmono's 130 BPM vocal session carries 16th swing grooves in the Groove
+    Pool - Swing Logic 16ths 57 at Timing 100% Velocity 20%, 2 Step Shuffled
+    16ths at Timing 38%, Swing MPC 3000 16ths at Timing 100%
+  topic: drums
+  status: unverified
+  sources:
+    - video: A-_N2PcZAtQ
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 205
+  added: 2026-12-12
+  note: read off the Groove Pool panel; which clips use which groove is not shown
+- id: overmono-multi-sample-every-new-synth-into
+  claim: Overmono multi-sample every new synth into an Ableton Drum Rack (Mono
+    Machine, Deckard's Dream, Juno, MS-20) and avoid leaning on traditional drum
+    machine sounds
+  topic: drums
+  status: unverified
+  sources:
+    - video: Zbw2DD2gvHI
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 50
+  added: 2026-12-12
+- id: overmono-make-a-kick-from-whatever-is
+  claim: Overmono make a kick from whatever is to hand - often a simple
+    single-oscillator synth shaped to decay like a kick, recorded, then
+    processed more and more
+  topic: drums
+  status: unverified
+  sources:
+    - video: Zbw2DD2gvHI
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 115
+  added: 2026-12-12
+- id: an-overmono-clap-is-three-layers-a
+  claim: An Overmono clap is three layers - a record-start click with hiss on top,
+    white noise through a filter for body, and an 808 clap for the crack
+  topic: drums
+  status: unverified
+  sources:
+    - video: Zbw2DD2gvHI
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 150
+  added: 2026-12-12
+- id: overmono-re-amped-a-whole-tr-1000
+  claim: Overmono re-amped a whole TR-1000 drum take through a Marshall 4x12 on
+    the left and a 1920s train-station speaker on the right, sending each
+    speaker only its side of the pre-panned kit, with some dry kick underneath
+  topic: drums
+  status: unverified
+  sources:
+    - video: Zbw2DD2gvHI
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 385
+  added: 2026-12-12
+- id: overmono-s-drum-bus-a-2500-style
+  claim: "Overmono's drum bus: a 2500-style compressor for snap, an EQ notch and
+    high shelf, a Fairchild-style compressor so it feels like one kit, then a
+    Maag EQ with the low-pass pulled down a little and a touch of its
+    distortion"
+  topic: drums
+  status: unverified
+  sources:
+    - video: Zbw2DD2gvHI
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 228
+  added: 2026-12-12
+- id: overmono-print-drum-space-by-recording-the
+  claim: Overmono print drum space by recording the dry signal hard left and a
+    Space Echo 201 fully wet hard right, then summing the two to mono
+  topic: drums
+  status: unverified
+  sources:
+    - video: cYlXNkNJGv8
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 0
+  added: 2026-12-12
+  note: "also Zbw2DD2gvHI 05:53: the TR-1000 take was recorded through a Space
+    Echo and a Great British Spring"
+- id: ed-russell-does-overmono-s-drums-and
+  claim: Ed Russell does Overmono's drums and mangles the vocals, treating a vocal
+    as 'just another instrument' rather than as the performance
+  topic: chops
+  status: unverified
+  sources:
+    - video: https://www.loudandquiet.com/members-lounge/overmono-interview/
+      channel: Loud And Quiet
+      cls: firsthand
+  added: 2026-12-12
+- id: overmono-keep-their-chord-synth-woozy-on
+  claim: "Overmono keep their chord synth woozy on purpose - Ed on the Deckard's
+    Dream (a CS-80 clone): 'We left in a lot of the woozyness but tried to round
+    the sound off a bit'"
+  topic: sound-design
+  status: corroborated
+  sources:
+    - video: https://mixmag.net/feature/overmono-tech-studio-daisy-chain-poly-kicks
+      channel: Mixmag
+      cls: firsthand
+    - video: https://www.loudandquiet.com/members-lounge/overmono-interview/
+      channel: Loud And Quiet
+      cls: firsthand
+  added: 2026-12-12
+- id: recent-uk-house-and-breakbeat-overmono-bicep
+  claim: Recent UK house and breakbeat (Overmono, Bicep, Fred again..) use
+    sustained single-note basslines whose interest comes from sound design and
+    modulation rather than from the notes
+  topic: bass
+  status: unverified
+  sources:
+    - video: ZGclAwFu78Q
+      channel: Attack Magazine
+      cls: reputable
+      t: 65
+  added: 2026-12-12
+- id: drift-modulating-single-note-bass-frame-read
+  claim: "Drift modulating single-note bass, frame-read: Osc 1 saw Oct -1 at -6.0
+    dB, Osc 2 sine Oct -1 at 1.9 dB, noise -18 dB routed around the filter, Env
+    2 (A 2.55 s, D 2.75 s, S 32%, R 73.4 ms) on Osc 1 Shape, filter Type II, LFO
+    to LP Frequency 41%, Env 2 to LFO Rate, Unison 29%, Drift 37%, then Utility
+    Bass Mono and Glue"
+  topic: bass
+  status: unverified
+  sources:
+    - video: ZGclAwFu78Q
+      channel: Attack Magazine
+      cls: reputable
+      t: 410
+  added: 2026-12-12
+  note: frames 01:55, 03:10, 04:35, 05:10, 06:20, 06:50; shape-mod amount and
+    cutoff are macro-automated, so their values move
+- id: overmono-style-gliding-sub-in-operator-sine
+  claim: "Overmono-style gliding sub in Operator: sine, one voice, glide 85 ms; A
+    coarse 0.5 at 0 dB, B coarse 1 and C coarse 2 at -30 dB as FM, D off; A
+    envelope 0 ms attack, 1.00 s decay, 400 ms release; then play the filter by
+    hand for the wub"
+  topic: bass
+  status: unverified
+  sources:
+    - video: JaudD9OZE2I
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 555
+  added: 2026-12-12
+  note: frames 09:15 and 09:35; the global Voices/Glide panel is not on screen,
+    those two come from the narration
+- id: overmono-style-vocal-chain-frame-04-04
+  claim: "Overmono-style vocal chain, frame 04:04: Reverb (Decay 3.79 s, 19% wet),
+    then Chorus-Ensemble Classic (Rate 0.23 Hz, Amount 86%, Feedback 15%, Width
+    156%, Warmth 58%, 56% wet), then a Compressor sidechained to the kick (4:1,
+    1.00 ms, 30.0 ms, -25.5 dB, knee 6 dB), then EQ Eight low cut at 206 Hz"
+  topic: chops
+  status: unverified
+  sources:
+    - video: JaudD9OZE2I
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 244
+  added: 2026-12-12
+  note: the reverb's other values (predelay 2.50 ms, spin 17.50/0.30 Hz, diffusion
+    60%, scale 40%) match Live's Reverb defaults - only Decay and Dry/Wet carry
+    information
+- id: play-an-overmono-style-lead-in-on
+  claim: "Play an Overmono-style lead in on a keyboard rather than drawing it,
+    because it should sound loose; chain frame-read at 04:46: Echo 1/8 dotted
+    both sides, feedback 35%, ping pong, 6.3% wet; Hybrid Reverb (Empty Walls)
+    23% wet; Saturator Analog Clip, 16.0 dB drive, -10.6 dB out; Compressor
+    sidechained to the kick 4:1, 0.22 ms, 30.0 ms, -25.5 dB"
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: JaudD9OZE2I
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 286
+  added: 2026-12-12
+- id: grit-garage-tops-in-simpler-low-pass
+  claim: "Grit garage tops in Simpler: low-pass 24 dB SMP at 6.91 kHz, Res 45%,
+    Drive 13.7 dB on the hat; the offbeat tops take Drive 16.4 dB into a Glue
+    Compressor (-28.3 dB threshold, 8.25 dB makeup, soft clip) and a Saturator
+    Analog Clip at 18.3 dB drive, -15.7 dB out"
+  topic: drums
+  status: unverified
+  sources:
+    - video: JaudD9OZE2I
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 142
+  added: 2026-12-12
+  note: frames 02:22 and 03:02
+- id: burial-pitches-female-vocals-down-so-they
+  claim: Burial pitches female vocals down so they sound male and male vocals up
+    so they sound like a girl singing
+  topic: chops
+  status: unverified
+  sources:
+    - video: https://www.thewire.co.uk/in-writing/interviews/burial_unedited-transcript
+      channel: The Wire
+      cls: firsthand
+  added: 2026-12-12
+  note: Mark Fisher's unedited 2007 transcript
+- id: burial-cut-acapellas-into-new-sentences-that
+  claim: Burial cut acapellas into new sentences that did not have to make sense,
+    then pitched the low-quality vocals up and down
+  topic: chops
+  status: unverified
+  sources:
+    - video: https://www.thewire.co.uk/in-writing/interviews/burial_unedited-transcript
+      channel: The Wire
+      cls: firsthand
+  added: 2026-12-12
+- id: burial-made-his-tracks-in-sound-forge
+  claim: Burial made his tracks in Sound Forge, a wave editor with no sequencer
+    grid, and judged drums by how the waveform looked - 'I know when I'm happy
+    with my drums because they look like a nice fishbone'
+  topic: drums
+  status: corroborated
+  sources:
+    - video: https://www.musicradar.com/artists/im-not-a-musician-i-was-always-scared-of-people-who-had-studios-how-burial-produced-the-21st-centurys-most-influential-electronic-album-on-a-rubbish-dying-computer-with-outdated-software
+      channel: MusicRadar
+      cls: firsthand
+    - video: https://www.thewire.co.uk/in-writing/interviews/burial_unedited-transcript
+      channel: The Wire
+      cls: firsthand
+  added: 2026-12-12
+  note: MusicRadar 2024 quoting Burial's Blackdown interview
+- id: burial-s-untrue-drums-are-found-sounds
+  claim: Burial's Untrue drums are found sounds - his brother's lighter as the
+    drum sound on every tune, a repeated noise from a budget Vin Diesel film,
+    and characters picking up ammo and weapons in PlayStation games
+  topic: drums
+  status: corroborated
+  sources:
+    - video: https://danhancox.substack.com/p/burials-last-interview
+      channel: Dan Hancox
+      cls: firsthand
+    - video: https://www.thewire.co.uk/in-writing/interviews/burial_unedited-transcript
+      channel: The Wire
+      cls: firsthand
+    - video: Bp89uJASruY
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 384
+  added: 2026-12-12
+  note: interview 10 October 2007 for the Guardian, published in full 2025
+- id: burial-would-rather-have-tape-crackle-than
+  claim: Burial would rather have tape crackle than vinyl crackle and wants tunes
+    as atmospheric as possible, seeing no point in the neutral clean sound
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: https://danhancox.substack.com/p/burials-last-interview
+      channel: Dan Hancox
+      cls: firsthand
+  added: 2026-12-12
+- id: burial-uses-rain-partly-to-cover-up
+  claim: Burial uses rain partly to cover up what he calls the lameness of his
+    tunes, and loves records just for having rain or thunder in them
+  topic: sound-design
+  status: corroborated
+  sources:
+    - video: https://www.thewire.co.uk/in-writing/interviews/burial_unedited-transcript
+      channel: The Wire
+      cls: firsthand
+    - video: https://danhancox.substack.com/p/burials-last-interview
+      channel: Dan Hancox
+      cls: firsthand
+  added: 2026-12-12
+- id: cavernous-burial-style-vocal-chain-in-stock
+  claim: "Cavernous Burial-style vocal chain in stock Live: long-decay Reverb,
+    then Redux, then an Auto Filter low-pass around 1 to 2 kHz, then OTT - the
+    sample-rate reduction after the reverb turns the tail into decaying
+    crispiness; frame 00:55 reads Decay 2.64 s at 53% wet, Redux 8.10 kHz at
+    100% wet, filter 1.27-1.52 kHz 24 dB"
+  topic: chops
+  status: unverified
+  sources:
+    - video: yXfjhGzcAqY
+      channel: Minosaur
+      cls: generic
+      t: 55
+  added: 2026-12-12
+  note: the reverb's predelay/spin/diffusion/scale match Live's defaults
+- id: for-the-ghost-vocal-pitch-the-vocal
+  claim: For the ghost vocal pitch the vocal down by more than an octave, and
+    pitch different sections down by different amounts
+  topic: chops
+  status: unverified
+  sources:
+    - video: yXfjhGzcAqY
+      channel: Minosaur
+      cls: generic
+      t: 32
+  added: 2026-12-12
+  note: 02:27 for the per-section pitching
+- id: put-the-vinyl-crackle-on-its-own
+  claim: Put the vinyl crackle on its own channel inside the drum group so it
+    pumps and breathes with the drums' parallel compression
+  topic: drums
+  status: unverified
+  sources:
+    - video: yXfjhGzcAqY
+      channel: Minosaur
+      cls: generic
+      t: 322
+  added: 2026-12-12
+- id: for-burial-style-drums-turn-snap-to
+  claim: For Burial-style drums turn snap-to-grid off and place hits by ear,
+    keeping the kick on beat one and the offbeat hat on the grid while
+    everything else sits loose
+  topic: drums
+  status: unverified
+  sources:
+    - video: O9j_E17s4Us
+      channel: Antidote Audio
+      cls: generic
+      t: 335
+    - video: Bp89uJASruY
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 157
+    - video: yXfjhGzcAqY
+      channel: Minosaur
+      cls: generic
+      t: 275
+  added: 2026-12-12
+- id: in-burial-style-drums-roll-the-highs
+  claim: In Burial-style drums roll the highs off every sound except one piercing
+    layer - a knife-sharpening hat or the foley - that cuts through
+  topic: drums
+  status: unverified
+  sources:
+    - video: Bp89uJASruY
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 384
+    - video: yXfjhGzcAqY
+      channel: Minosaur
+      cls: generic
+      t: 386
+  added: 2026-12-12
+- id: burial-style-rim-or-snare-through-an
+  claim: Burial-style rim or snare through an Auto Filter band-pass - frame 09:35
+    reads 689 Hz, Res 71%, 39% wet - into a reverb
+  topic: drums
+  status: unverified
+  sources:
+    - video: O9j_E17s4Us
+      channel: Antidote Audio
+      cls: generic
+      t: 567
+  added: 2026-12-12
+- id: fade-a-hi-hat-s-transient-in
+  claim: Fade a hi-hat's transient in so it reads as a shaker rather than a hat
+  topic: drums
+  status: unverified
+  sources:
+    - video: O9j_E17s4Us
+      channel: Antidote Audio
+      cls: generic
+      t: 752
+  added: 2026-12-12
+  note: same channel, XjIC9IpRyHI 04:09
+- id: build-a-burial-style-atmosphere-bed-from
+  claim: Build a Burial-style atmosphere bed from looped phone recordings of
+    kitchen foley (a boiling jug, a gas hob), EQ'd to the mids and drenched in
+    reverb
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: XjIC9IpRyHI
+      channel: Antidote Audio
+      cls: generic
+      t: 58
+    - video: Bp89uJASruY
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 433
+  added: 2026-12-12
+- id: burial-style-foley-bed-a-room-recording
+  claim: "Burial-style foley bed: a room recording plus leaves rustling transposed
+    down 20 semitones, low cut, glued together, a little reverb, OTT, then low
+    cut again"
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: Bp89uJASruY
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 433
+  added: 2026-12-12
+- id: burial-style-bass-in-two-layers-a
+  claim: Burial-style bass in two layers - a mono sub with glide, sidechained to
+    the kick, and a separate harmonics layer (sine, Classic unison 8 voices at
+    90%) through saturator, low cut and reverb that is not sidechained, because
+    unison on the sub makes it unstable
+  topic: bass
+  status: unverified
+  sources:
+    - video: Bp89uJASruY
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 496
+  added: 2026-12-12
+- id: distort-clean-drum-samples-by-dropping-them
+  claim: Distort clean drum samples by dropping them 14 semitones, boost the mids
+    severely, glue them back down and EQ the spike for a resonant Burial-style
+    tone
+  topic: drums
+  status: unverified
+  sources:
+    - video: Bp89uJASruY
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 204
+  added: 2026-12-12
+- id: a-burial-style-drum-group-goes-dark
+  claim: "A Burial-style drum group goes dark and slammed: EQ cut hard above about
+    8 kHz with 2-6 kHz lifted, then OTT, Redux, a Glue Compressor (frame 23:45:
+    threshold -16.8 dB, makeup 6.67 dB) before an Analog Clip Saturator; the OTT
+    reads Amount 31%"
+  topic: drums
+  status: unverified
+  sources:
+    - video: O9j_E17s4Us
+      channel: Antidote Audio
+      cls: generic
+      t: 1425
+  added: 2026-12-12
+  note: 18:12-18:51 for the 8 kHz cut from a spectrogram of the references
+- id: fred-again-s-piano-is-a-logic
+  claim: Fred again..'s piano is 'a Logic default piano, but just made mono' - his
+    saved channel 'AL Piano 25 guy' (frame 02:58) is a Sampler piano, not a
+    synth
+  topic: keys
+  status: unverified
+  sources:
+    - video: JzgClXsAgQw
+      channel: Actual Life Archives..
+      cls: firsthand
+      t: 177
+  added: 2026-12-12
+- id: burial-s-drums-are-there-to-thread
+  claim: Burial's drums are there to thread the sounds and vocals together and
+    flicker across the surface of the tune, rigged up to be skitty and sharp
+  topic: drums
+  status: unverified
+  sources:
+    - video: https://www.thewire.co.uk/in-writing/interviews/burial_unedited-transcript
+      channel: The Wire
+      cls: firsthand
+  added: 2026-12-12
+- id: turn-a-field-recording-into-a-playable
+  claim: "Turn a field recording into a playable tone: an EQ Eight band at maximum
+    Q and gain on 440 Hz, duplicated across two or three EQ Eights rather than
+    raised with gain, then freeze, flatten and play it from Sampler with the
+    root moved so that A sits on C3"
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: wO4XO15I-WA
+      channel: Will Hatton
+      cls: generic
+      t: 107
+  added: 2026-12-12
+  note: "02:50: then amp attack 2-5 s, release 7-10 s, 16 voices for a pad"
+- id: fred-s-piano-channel-al-piano-25
+  claim: Fred's piano channel 'AL Piano 25 guy' (frame 03:15) runs Sampler into
+    Goodhertz Vulf Comp, Channel EQ, Pro-C 2, ValhallaRoom and then Logic
+    Overdrive - the reverb sits before the distortion; Tape Delay and TAL Chorus
+    are loaded but appear bypassed, two inserts are illegible
+  topic: keys
+  status: unverified
+  sources:
+    - video: JzgClXsAgQw
+      channel: Actual Life Archives..
+      cls: firsthand
+      t: 195
+  added: 2026-12-12
+- id: valhallaroom-on-fred-s-piano-reads-large
+  claim: ValhallaRoom on Fred's piano reads Large Room, Mix 10.4%, Predelay 5.8
+    ms, Decay 1.77 s, High Cut 1920 Hz, Depth 94.9% (frame 03:15); he hones it
+    'so it's not too muffled' and makes it 'a bit less distorted'
+  topic: keys
+  status: unverified
+  sources:
+    - video: JzgClXsAgQw
+      channel: Actual Life Archives..
+      cls: firsthand
+      t: 195
+  added: 2026-12-12
+- id: fred-pitches-a-rim-up-a-bit
+  claim: Fred pitches a rim up a bit and tightens its envelope 'so it's smaller'
+  topic: drums
+  status: unverified
+  sources:
+    - video: JzgClXsAgQw
+      channel: Actual Life Archives..
+      cls: firsthand
+      t: 128
+  added: 2026-12-12
+- id: when-every-part-is-a-bit-pokey
+  claim: When every part is 'a bit pokey' Fred adds a bed 'that hugs it all
+    together', taking the lows and highs out of it 'so that it's smaller'
+  topic: pads
+  status: unverified
+  sources:
+    - video: JzgClXsAgQw
+      channel: Actual Life Archives..
+      cls: firsthand
+      t: 338
+  added: 2026-12-12
+- id: fred-preps-a-library-of-named-sounds
+  claim: Fred preps a library of named sounds he already likes (frame 02:58 lists
+    '808 sliding guy', 'carbass 5ths drive', 'dp genetic pad', 'BckwardsPno
+    Drive') so he never spends ages finding sounds while writing
+  topic: workflow
+  status: unverified
+  sources:
+    - video: JzgClXsAgQw
+      channel: Actual Life Archives..
+      cls: firsthand
+      t: 78
+  added: 2026-12-12
+- id: fred-s-scared-dark-pad-frame-02
+  claim: Fred's Scared DARK PAD (frame 02:28) is Logic Retro Synth in Analog mode,
+    LP 24dB Lush filter at Res 0.00, Glide All Osc 46.0 ms (automated), amp env
+    0.40 ms attack, 520 ms decay, 0.76 sustain, 38.0 ms release; filter env 0.40
+    ms, 520 ms, 1.00, 270 ms
+  topic: pads
+  status: unverified
+  sources:
+    - video: jzsa8qUB7Ls
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 148
+  added: 2026-12-12
+- id: fred-s-scared-dark-pad-chain-frame
+  claim: Fred's Scared DARK PAD chain (frame 03:00) is Retro Synth, ValhallaRoom,
+    Overdrive, Flanger, Phase Distortion, Distortion, Channel EQ, LFOTool, with
+    ValhallaRoom decay, flanger rate, intensity and feedback, and the EQ cuts
+    all automated
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: jzsa8qUB7Ls
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 180
+  added: 2026-12-12
+- id: the-flanger-on-fred-s-dark-pad
+  claim: The flanger on Fred's DARK PAD is the Easy Flange preset at Rate 0.100
+    Hz, Intensity 6.0-6.5%, Feedback 87%, Mix 46%; the Phase Distortion after it
+    reads Cutoff 4200 Hz, Resonance 50%, Intensity 60%, Delay 30.3%, Mix 40%
+    (frames 03:00, 03:12)
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: jzsa8qUB7Ls
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 180
+  added: 2026-12-12
+- id: put-the-flanger-before-the-distortion-its
+  claim: Put the flanger before the distortion - its moving resonances keep
+    triggering the distortion differently; with the flanger after the distortion
+    'the sound becomes much simpler again'
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: jzsa8qUB7Ls
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 194
+  added: 2026-12-12
+- id: fred-split-the-scared-synth-into-separate
+  claim: Fred split the Scared synth into separate monophonic notes on their own
+    tracks so each note glides at its own speed
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: jzsa8qUB7Ls
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 271
+  added: 2026-12-12
+- id: valhallaroom-on-fred-s-dark-pad-reads
+  claim: ValhallaRoom on Fred's DARK PAD reads Large Room, Mix 45.4%, Predelay
+    10.0 ms, Decay 1.10 s, High Cut 15000 Hz, Depth 94.9% (frame 02:40), its
+    decay automated ahead of both distortions
+  topic: pads
+  status: unverified
+  sources:
+    - video: jzsa8qUB7Ls
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 160
+  added: 2026-12-12
+- id: fred-keeps-one-menu-of-the-8
+  claim: Fred keeps one menu of the 8 to 12 plugins he uses and works only within
+    it; his university demo of the same sounds built with different plugin sets
+    showed no difference that mattered
+  topic: workflow
+  status: unverified
+  sources:
+    - video: jzsa8qUB7Ls
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 392
+  added: 2026-12-12
+- id: fred-starts-days-by-making-drones-for
+  claim: Fred starts days by making drones - for HARDSTYLE 2 a stock Steinway
+    Grand Piano played into a big reverb (frame 02:00) - and says any sound
+    works, reverbed or stretched; it is mainly the choice of harmony
+  topic: pads
+  status: unverified
+  sources:
+    - video: 88Ge_yAKP48
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 111
+  added: 2026-12-12
+- id: fred-s-hardstyle-2-droplets-are-the
+  claim: Fred's HARDSTYLE 2 'droplets' are the chord notes on a randomizer that
+    picks a different note each time with no pattern, so each chord arrives
+    slightly differently framed
+  topic: keys
+  status: unverified
+  sources:
+    - video: 88Ge_yAKP48
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 222
+  added: 2026-12-12
+- id: fred-s-hardstyle-2-bass-is-just
+  claim: Fred's HARDSTYLE 2 bass is 'just the default Serum sound' (track 'serum
+    clean') into Soundtoys FilterFreak (Tap Tempo 140 bpm, Rhythm 1 bar, Shape
+    Triangle, frame 06:12), Overdrive and Kickstart
+  topic: bass
+  status: unverified
+  sources:
+    - video: 88Ge_yAKP48
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 346
+  added: 2026-12-12
+- id: fred-chopped-a-live-drummer-s-20
+  claim: Fred chopped a live drummer's 20-minute take for fills but avoided 'a big
+    roomy rocky sound' - club drums need 'to knock and have precision'
+  topic: drums
+  status: unverified
+  sources:
+    - video: 88Ge_yAKP48
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 541
+  added: 2026-12-12
+- id: fred-s-drum-start-point-is-usually
+  claim: Fred's drum start point is usually a real sound he hits himself - 'the
+    sound of things hitting wood' - recorded and then sculpted
+  topic: drums
+  status: unverified
+  sources:
+    - video: XMpZVZsHS9Y
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 300
+  added: 2026-12-12
+- id: fred-s-kick-on-this-record-is
+  claim: Fred's kick on this record is 'a really simple hip-hop style kick' and
+    the snare is sampled from the Amen break for nostalgia, only poking through
+    on a few occasions
+  topic: drums
+  status: unverified
+  sources:
+    - video: XMpZVZsHS9Y
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 395
+  added: 2026-12-12
+- id: fred-rejected-four-to-the-floor-and
+  claim: Fred rejected four-to-the-floor and 'too playful' loops, kept a break
+    that felt played, then remade it on sounds that 'knocked a bit more' - a
+    tightened, slowed jungle break without the ghost notes
+  topic: drums
+  status: unverified
+  sources:
+    - video: XMpZVZsHS9Y
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 127
+  added: 2026-12-12
+- id: fred-slows-a-found-sample-right-down
+  claim: Fred slows a found sample right down and tunes it, then reharmonizes it
+    with Melodyne's polyphonic pitch editing - changing the bass note is the
+    most powerful change
+  topic: chops
+  status: unverified
+  sources:
+    - video: ODN-uhzoRy8
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 95
+  added: 2026-12-12
+- id: fred-pitches-some-repeats-of-a-vocal
+  claim: Fred pitches some repeats of a vocal line up so the singer sounds like
+    his younger self answering the present-day voice
+  topic: chops
+  status: unverified
+  sources:
+    - video: ODN-uhzoRy8
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 650
+  added: 2026-12-12
+- id: once-a-record-is-done-fred-sometimes
+  claim: Once a record is done Fred sometimes prints it through tape pitched about
+    half a semitone off - say 30 cents lower or 40 higher - so it falls between
+    keys
+  topic: mix
+  status: unverified
+  sources:
+    - video: ODN-uhzoRy8
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 360
+  added: 2026-12-12
+- id: fred-chops-sounds-with-logic-tremolo-for
+  claim: Fred chops sounds with Logic Tremolo for simple patterns, by hand into
+    audio for different lengths, or with a step-sequenced gate; a 7-step (or
+    15-step) gate keeps drifting against the four-bar loop
+  topic: chops
+  status: unverified
+  sources:
+    - video: ODN-uhzoRy8
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 762
+  added: 2026-12-12
+- id: fred-keeps-a-pitch-shifter-on-the
+  claim: Fred keeps a pitch shifter on the master so he can hear the whole idea in
+    other keys instantly
+  topic: workflow
+  status: unverified
+  sources:
+    - video: ODN-uhzoRy8
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 329
+  added: 2026-12-12
+- id: fred-puts-a-musician-s-mouth-sounds
+  claim: Fred puts a musician's mouth sounds - a 'shh', a 'woo' - through effects
+    so they become rhythmic percussion such as an animated shaker
+  topic: chops
+  status: unverified
+  sources:
+    - video: DtQKfjTGy_s
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 177
+  added: 2026-12-12
+- id: fred-delays-each-jamming-player-by-a
+  claim: Fred delays each jamming player by a different latency while drums stay
+    locked - bass 1,619 samples, guitar 526, Ben 1,500, beer bottle 1,097 - and
+    putting them back on time 'totally loses the feeling'
+  topic: drums
+  status: unverified
+  sources:
+    - video: DtQKfjTGy_s
+      channel: Tape Notes Podcast
+      cls: firsthand
+      t: 380
+  added: 2026-12-12
+- id: for-a-fred-again-style-vocal-pitch
+  claim: For a Fred again.. style vocal, pitch it up 200 cents while shifting the
+    formant down 200 cents - it gives 'the impression that our vocal is being
+    pitched down' and a more atmospheric feel
+  topic: chops
+  status: unverified
+  sources:
+    - video: zNdVArU3Ols
+      channel: Noteable
+      cls: generic
+      t: 81
+  added: 2026-12-12
+- id: for-a-delilah-style-intro-heard-from
+  claim: For a Delilah-style intro heard 'from outside the room', automate a
+    high-pass and a reverb on the master together and open them as the track
+    enters the room
+  topic: arrangement
+  status: unverified
+  sources:
+    - video: zNdVArU3Ols
+      channel: Noteable
+      cls: generic
+      t: 230
+  added: 2026-12-12
+- id: sam-smyers-nathan-fred-again-pad-two
+  claim: "Sam Smyers' Nathan (Fred again..) pad: two default saws at unison 16,
+    osc B an octave down and quieter, Air Can 3 noise, LFO 1 at 1/2 on osc A
+    fine tune, env 1 attack 107 ms, decay 784 ms, sustain 0.0 dB also on an MG
+    Low 18 cutoff, drive about 33%, tape distortion 47% wet, hall reverb 35%
+    wet, poly 8"
+  topic: pads
+  status: unverified
+  sources:
+    - video: irMBByLQO9I
+      channel: Sam Smyers
+      cls: reputable
+      t: 263
+  added: 2026-12-12
+- id: automate-a-macro-on-fine-tuning-so
+  claim: Automate a macro on fine tuning so a pad's notes slowly drift out of tune
+    across the chord progression (Sam Smyers' Nathan recreation)
+  topic: pads
+  status: unverified
+  sources:
+    - video: irMBByLQO9I
+      channel: Sam Smyers
+      cls: reputable
+      t: 297
+  added: 2026-12-12
+- id: sam-smyers-turn-on-the-lights-again
+  claim: Sam Smyers' Turn On The Lights again.. drums layer the kick with a copy
+    that is 100% room reverb, and layer the snare with a rimshot
+  topic: drums
+  status: unverified
+  sources:
+    - video: irMBByLQO9I
+      channel: Sam Smyers
+      cls: reputable
+      t: 0
+  added: 2026-12-12
+- id: turn-on-the-lights-again-bass-recreation
+  claim: "Turn On The Lights again.. bass recreation: two Analog_BD_Sin sines with
+    osc B fine-tuned up so they phase against each other for the wobble, mono,
+    portamento always, MG Low 18 for drive, then compression and tube
+    distortion"
+  topic: bass
+  status: unverified
+  sources:
+    - video: irMBByLQO9I
+      channel: Sam Smyers
+      cls: reputable
+      t: 49
+  added: 2026-12-12
+- id: sammy-virji-says-the-one-constant-across
+  claim: Sammy Virji says the one constant across his music is 'the swingy drums,
+    which I've got from UKG', including the tracks people mislabel as garage
+  topic: drums
+  status: unverified
+  sources:
+    - video: gxecPt9iFcU
+      channel: Powertools Podcast
+      cls: firsthand
+      t: 575
+  added: 2026-12-12
+- id: sammy-virji-and-salute-made-survive-by
+  claim: Sammy Virji and Salute made Survive by each chopping the same sample
+    alone for 15 minutes, then pushing both sets of chops together - that is why
+    the track has two parts
+  topic: chops
+  status: unverified
+  sources:
+    - video: gxecPt9iFcU
+      channel: Powertools Podcast
+      cls: firsthand
+      t: 1037
+  added: 2026-12-12
+- id: sammy-virji-had-his-trombonist-dad-record
+  claim: Sammy Virji had his trombonist dad record fully formed horn samples of
+    melodies Sammy wrote for Same Day Cleaning, then worked with them as samples
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: gxecPt9iFcU
+      channel: Powertools Podcast
+      cls: firsthand
+      t: 447
+  added: 2026-12-12
+- id: attack-s-never-let-you-go-fm
+  claim: "Attack's Never Let You Go FM bass in Meld: osc A muted, osc B Harmonic
+    Fm at Ratio 100.0 and Amount 11.9 (frame 03:34), Mono and Legato on,
+    internal limiter on - the ratio 'starts to sound really good from 60
+    onward'"
+  topic: bass
+  status: unverified
+  sources:
+    - video: pzf3_WTBKno
+      channel: Attack Magazine
+      cls: reputable
+      t: 167
+  added: 2026-12-12
+- id: the-wobble-in-attack-s-never-let
+  claim: The wobble in Attack's Never Let You Go bass is LFO 1 to osc B Volume 100
+    and Filter Freq 55 (frame 04:08), filter SVF 12dB at 43.2 Hz, LFO Ramp at
+    1/4 with Shape 22.2 and Slope 53.2, Drive 47%
+  topic: bass
+  status: unverified
+  sources:
+    - video: pzf3_WTBKno
+      channel: Attack Magazine
+      cls: reputable
+      t: 213
+  added: 2026-12-12
+- id: attack-finishes-its-virji-fm-bass-with
+  claim: Attack finishes its Virji FM bass with a reverb send, EQ cutting the
+    highs, sidechain compression from the kick and Chorus-Ensemble at about 25%
+    wet for width
+  topic: bass
+  status: unverified
+  sources:
+    - video: pzf3_WTBKno
+      channel: Attack Magazine
+      cls: reputable
+      t: 300
+  added: 2026-12-12
+- id: attack-s-never-let-you-go-vocal
+  claim: Attack's Never Let You Go vocal chops use Simpler's portamento glide on a
+    two-note riff, chorus on the chop group and sidechain to the kick
+  topic: chops
+  status: unverified
+  sources:
+    - video: pzf3_WTBKno
+      channel: Attack Magazine
+      cls: reputable
+      t: 120
+  added: 2026-12-12
+- id: the-talk-of-the-town-fred-again
+  claim: The Talk of the Town (Fred again.., Sammy Virji, Reggie) bass is a plucky
+    bass with a phaser on it; the brighter, crunchier sections come from
+    automating the filter cutoff up
+  topic: bass
+  status: unverified
+  sources:
+    - video: qqqqN5Ef5CU
+      channel: Sam Smyers
+      cls: reputable
+      t: 32
+  added: 2026-12-12
+- id: sam-smyers-talk-of-the-town-bass
+  claim: "Sam Smyers' Talk of the Town bass (frames 01:30-02:05): mono, sine sub
+    OCT -2 plus default saw OCT -2, RAND 0, amp env 1.0 ms, 1.00 s, 0.0 dB, 177
+    ms; env 2 0.5 ms, 731 ms, 5%, 219 ms into MG Low 24 at 63 Hz with range 63
+    to 1564 Hz, res 10%"
+  topic: bass
+  status: unverified
+  sources:
+    - video: qqqqN5Ef5CU
+      channel: Sam Smyers
+      cls: reputable
+      t: 90
+  added: 2026-12-12
+- id: keep-a-bass-phaser-out-of-the
+  claim: "Keep a bass phaser out of the low end: send the bass about 80% to a bus
+    with the phaser at 5 poles, high feedback, 100% mix and freq about 367, then
+    low cut the bus at 95 Hz (frame 03:32)"
+  topic: bass
+  status: unverified
+  sources:
+    - video: qqqqN5Ef5CU
+      channel: Sam Smyers
+      cls: reputable
+      t: 170
+  added: 2026-12-12
+- id: bounce-phaser-chorus-or-unison-sounds-to
+  claim: Bounce phaser, chorus or unison sounds to audio before finishing -
+    free-running LFOs make them come out different on every play and every
+    export
+  topic: workflow
+  status: unverified
+  sources:
+    - video: qqqqN5Ef5CU
+      channel: Sam Smyers
+      cls: reputable
+      t: 280
+  added: 2026-12-12
+- id: uk-bass-tutorials-virji-style-kick-two
+  claim: "UK Bass Tutorials' Virji-style kick: two 909-inspired layers with the
+    low fundamental tuned to the key's fifth (G1 in C minor), then Drum Buss,
+    Utility mono and EQ Eight cutting low and boxy frequencies"
+  topic: drums
+  status: unverified
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 77
+  added: 2026-12-12
+- id: uk-bass-tutorials-puts-drum-buss-on
+  claim: "UK Bass Tutorials puts Drum Buss on every drum channel of its
+    Virji-style beat in Soft mode with Crunch 0% and Boom 0%: Drive 60% on the
+    kick (Damp 4.63 kHz), 94% on claps (Damp 14.5 kHz), 40% on hats (Damp 20
+    kHz) - frames 01:48, 02:46, 05:50"
+  topic: drums
+  status: unverified
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 108
+  added: 2026-12-12
+- id: put-a-reversed-copy-of-the-clap
+  claim: Put a reversed copy of the clap before the first clap of each bar, both
+    in one choke group, the reverse lightly crushed with Redux (Downsample 3.56,
+    Soft) and low-passed around 9.35 kHz - a move from Virji's Forever
+  topic: drums
+  status: unverified
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 132
+  added: 2026-12-12
+- id: uk-bass-tutorials-virji-groove-is-2steps1
+  claim: UK Bass Tutorials' Virji groove is 2Steps1 130 at base 1/16 with timing
+    40%, velocity 40%, random 0% (frame 03:48), applied to claps, snares and
+    hats but not the kick
+  topic: drums
+  status: unverified
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 214
+  added: 2026-12-12
+- id: virji-s-forever-has-a-bit-crushed
+  claim: Virji's Forever has a bit-crushed snare - the recreation raises Simpler
+    attack to 11.5 ms so it hits less hard (decay 908 ms, sustain -inf), then
+    Redux Downsample 3.71 Soft and EQ cutting both nasty highs and lows (frame
+    04:18)
+  topic: drums
+  status: unverified
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 230
+  added: 2026-12-12
+- id: put-garage-snares-and-a-second-closed
+  claim: Put garage snares and a second closed hat on the triplet grid - subtle,
+    but it gives a two-step loop more groove
+  topic: drums
+  status: unverified
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 290
+  added: 2026-12-12
+- id: tighten-garage-drum-one-shots-with-the
+  claim: Tighten garage drum one-shots with the sampler's amp envelope - sustain
+    down, decay shaped - rather than cutting the clip short; frame 05:50 shows
+    an open 909 at decay 1.06 s, release 133 ms, choked with the closed hat
+  topic: drums
+  status: corroborated
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 345
+    - video: tmQ-2tF6thc
+      channel: Julien Earle
+      cls: generic
+      t: 77
+  added: 2026-12-12
+- id: drier-club-tracks-get-one-short-reverb
+  claim: Drier club tracks get one short reverb send shared by the drums and
+    vocals - UK Bass Tutorials uses Live's Empty Club preset
+  topic: mix
+  status: unverified
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 181
+  added: 2026-12-12
+- id: uk-bass-tutorials-virji-wob-frame-11
+  claim: "UK Bass Tutorials' Virji wob (frame 11:35): Serum sine OCT -2 with Warp
+    FM from B, osc B sine OCT 0 at level 0 so it only modulates, LFO 1 in
+    envelope mode at 1/2 on the FM amount, amp env 54 ms, 1.00 s, 0.0 dB, 30 ms,
+    mono, Hyper unison 4, then Overdrive 83% on the mid band and Utility mono"
+  topic: bass
+  status: unverified
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 676
+  added: 2026-12-12
+- id: a-garage-wob-can-come-from-a
+  claim: A garage wob can come from a one-shot LFO or envelope moving the FM
+    amount of a sine bass - a short rise, then a fall each note
+  topic: bass
+  status: corroborated
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 700
+    - video: UAf1AFCnvMk
+      channel: Zen World - EvoSounds
+      cls: reputable
+      t: 60
+  added: 2026-12-12
+- id: uk-bass-tutorials-virji-style-m1-organ
+  claim: "UK Bass Tutorials' Virji-style M1 organ lead (frame 14:18): two
+    Analog_BD_Sin sines, A OCT -1, B SEM +7, unison 3 each, MG Low 12 on both,
+    amp env 5.0 ms, 1.00 s decay, -inf sustain, 42 ms, mono, a pluck envelope on
+    the cutoff, then Saturator Analog Clip 5.71 dB and Utility Bass Mono 500 Hz"
+  topic: keys
+  status: unverified
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 840
+  added: 2026-12-12
+- id: make-vocal-chops-staccato-with-auto-pan
+  claim: Make vocal chops staccato with Auto Pan at phase 0 so it only moves
+    volume - frame 16:55 shows Amount 100%, Rate 1/2, Offset 180, Shape 100% -
+    then Saturator Analog Clip 5.71 dB and a low cut
+  topic: chops
+  status: unverified
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 1000
+  added: 2026-12-12
+- id: virji-uses-a-scratch-sample-as-a
+  claim: Virji uses a scratch sample as a stop - it bookends the section while
+    every other element drops out around it
+  topic: arrangement
+  status: unverified
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 921
+  added: 2026-12-12
+- id: sidechain-only-the-low-frequencies-of-the
+  claim: Sidechain only the low frequencies of the bass group to the kick, using a
+    rack, so the mids and highs keep their level
+  topic: bass
+  status: unverified
+  sources:
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 788
+  added: 2026-12-12
+- id: for-virji-style-garage-drums-send-kick
+  claim: For Virji-style garage drums send kick and snare to one shared send with
+    a little low cut and heavy Drum Buss, and percussion to one shared Redux
+    send - the shared processing glues them where Redux on each track would not
+  topic: drums
+  status: unverified
+  sources:
+    - video: tmQ-2tF6thc
+      channel: Julien Earle
+      cls: generic
+      t: 139
+  added: 2026-12-12
+- id: gain-stage-garage-drums-in-three-tiers
+  claim: Gain-stage garage drums in three tiers - kick, snare and main hat
+    loudest, secondary percussion next, constant background percussion quietest
+  topic: drums
+  status: unverified
+  sources:
+    - video: tmQ-2tF6thc
+      channel: Julien Earle
+      cls: generic
+      t: 386
+  added: 2026-12-12
+- id: for-virji-style-garage-use-short-shakers
+  claim: For Virji-style garage use short shakers as the main hat rather than a
+    long 909 open hat
+  topic: drums
+  status: unverified
+  sources:
+    - video: tmQ-2tF6thc
+      channel: Julien Earle
+      cls: generic
+      t: 222
+  added: 2026-12-12
+- id: virji-style-fm-bass-two-sines-with
+  claim: "Virji-style FM bass: two sines with B modulating A by FM or phase
+    distortion - a higher ratio sounds more metallic, lower stays thick - and
+    keep the distortion after it modest or it loses the composed Virji sound"
+  topic: bass
+  status: unverified
+  sources:
+    - video: UAf1AFCnvMk
+      channel: Zen World - EvoSounds
+      cls: reputable
+      t: 30
+  added: 2026-12-12
+- id: wave-shaped-virji-style-bass-three-or
+  claim: "Wave-shaped Virji-style bass: three or four sines at low levels into
+    heavy distortion, then change individual sine levels (or LFO them) to change
+    the tone"
+  topic: bass
+  status: unverified
+  sources:
+    - video: UAf1AFCnvMk
+      channel: Zen World - EvoSounds
+      cls: reputable
+      t: 90
+  added: 2026-12-12
+- id: zen-world-hears-virji-automating-the-open
+  claim: Zen World hears Virji automating the open hat's tune in Cops & Robbers
+    and recreates it with a tune automation lane on the Drum Rack pad
+  topic: drums
+  status: unverified
+  sources:
+    - video: 1W34KN5rCf0
+      channel: Zen World - EvoSounds
+      cls: reputable
+      t: 545
+  added: 2026-12-12
+- id: an-overmono-style-synth-part-is-one
+  claim: "An Overmono-style synth part is one saw through a low-pass with a
+    decaying filter envelope - Hollow Ground's Gunk version (Analog, frame
+    03:32): 24 dB low-pass at 201 Hz, envelope 5 ms / 351 ms / 0 / 250 ms at Env
+    4.00, playing offbeats as the bass, with a high-passed copy on every other
+    16th as the lead, all notes pushed slightly early for swing"
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: JaudD9OZE2I
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 206
+    - video: 5HbiuV6Xmgo
+      channel: Locky Park
+      cls: generic
+      t: 321
+  added: 2026-12-12
+  note: the second track's version (04:46) reads 146 Hz, Res 33%, decay 304 ms,
+    release 469 ms, Env 4.32

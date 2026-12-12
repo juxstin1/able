@@ -1,0 +1,37 @@
+id: chris-lake-noise-808-operator
+name: "808 with Roar noise injected in the mids, Chris Lake DJ Mag session"
+device: Operator
+role: bass
+artists: [Chris Lake]
+genre: [tech-house]
+params:
+  "Osc-A Wave": "Sine"
+  "Osc-B Level": "-inf dB"
+  "Osc-C Level": "-inf dB"
+  "Osc-D Level": "-inf dB"
+  "Filter On": "On"
+  "Filter Type": "Lowpass"
+  "Filter Freq": "109 Hz"
+fx:
+  - device: roar
+    params: { "Routing": "Multi Band", "Low": "200 Hz", "High": "2.00 kHz", "Shaper 2 Type": "Noise", "Shaper 2 Amt": "0.0 %", "Drive": "0.0 dB", "Tone": "0.0 %", "Compress": "25 %", "Dry/Wet": "100 %" }
+play:
+  pattern: "808 line under a 128 BPM tech house beat; automate Roar Shaper 2 Amt from 0 upward across each 8 bars"
+  part: bass
+sources: [chris-lake-s-roar-on-an-808, roar-has-a-noise-injector-that-adds, chris-lake-ducks-every-bass-with-kickstart]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  The Roar settings are firsthand and frame-read (DJ Mag "Chris Lake Makes A Tech-House Track From
+  Scratch", BLvk4yIbxCw, 14:55-15:15). The 808 itself is NOT: his source is Omnisphere's "Warfare"
+  patch (only its "1 A Filt Cutoff 0.109 kHz" is on screen), so the Operator sine plus a 109 Hz
+  lowpass is a stand-in, hence reconstruction. His words: "Roar... there's like a noise injector...
+  that's the 808 without the noise injection... then you put the noise injection on." The automation
+  lane is literally "Roar: Shaper 2 Amt", ramping up over each 8 bars (the frames read 0.0 % then
+  0.8 % early in the ramp; the top value was not shown). On the Mid stage: Shaper Noise, Level 0.0 dB,
+  Bias 0.00, Filter LP 16.0 kHz, Res 0.10, Pre. Global: Tone freq 180 Hz, FB Mode Time 18.2 ms with
+  FB Amount 0.0 %, SC HPF on, Output -0.0 dB. "Shaper 2 Type" is named by analogy with the lane name;
+  Routing/Low/High/Compress are on-screen labels. After Roar he runs Kickstart 2 (a plugin, internal
+  trigger, no sidechain input); the native stand-in is a kick-keyed Compressor (sidechain.ts), which
+  is a translation.

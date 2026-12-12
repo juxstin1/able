@@ -1,0 +1,42 @@
+id: fisher-atmosphere-lead-wavetable
+name: "Atmosphere lead, from Sam Smyers' FISHER recreation"
+device: Wavetable
+role: lead
+artists: [FISHER]
+genre: [tech-house]
+params:
+  "Osc 1 On": "On"
+  "Osc 2 On": "On"
+  "Amp Attack": "0%"
+  "Amp Decay": "99 ms"
+  "Amp Sustain": "0%"
+  "Amp Release": "66 ms"
+  "Flt 1 On": "On"
+  "Flt 1 Type": "Lowpass"
+  "Flt 1 LP/HP": "PRD"
+  "Flt 1 Slope": "12"
+fx:
+  - device: overdrive
+    params: { "Drive": "64 %", "Tone": "48 %", "Dynamics": "79 %", "Dry/Wet": "69 %" }
+  - device: erosion
+    params: { "Freq": "6.23 kHz", "Width": "0.81", "Amount": "36.4" }
+  - device: reverb
+    params: { "Predelay": "9.00 ms", "Decay Time": "0.36 s", "Dry/Wet": "34.5 %" }
+play:
+  pattern: "short notes - the amp envelope has no sustain; pitch bend range 2"
+  part: hook
+sources: [sam-smyers-atmosphere-lead-recreation-a-square]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  No firsthand FISHER source; Sam Smyers' recreation (hlP2p3g32bw), translated from Serum to
+  Wavetable. Serum (frames 05:30-06:50): Osc A square with 2 unison voices, Osc B "Default" saw with
+  7 voices at detune 0.13, mono, env 1 0.0 ms attack, decay 79 ms raised to 99 ms, -inf sustain, 66 ms
+  release, MG Low 12 (mapped to PRD 12), no Serum fx. Hand steps: Osc 1 a square and Osc 2 a saw from
+  the Basics tables; Wavetable's unison is one setting for both oscillators, so choose voices and
+  amount by ear; mono; cutoff was not shown. Ableton fx read off frame 04:50: Overdrive with its
+  band at 597 Hz, width 4.40 (set on the XY pad); Erosion in Noise mode. His reverb is Valhalla
+  VintageVerb (Ambience mode, mix 34.5 %, predelay 9.00 ms, decay 0.36 s, high cut 2800 Hz, low cut
+  10 Hz, size 10 %); Live's Reverb stands in, carrying predelay, decay and mix only. The EQ Eight
+  after it was switched off in that frame. Overdrive and Erosion names are on-screen labels.

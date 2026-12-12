@@ -1,0 +1,57 @@
+id: fisher-fm-house-bass-operator
+name: "FISHER-style FM house bass, Olean's Operator version"
+device: Operator
+role: bass
+artists: [FISHER]
+genre: [tech-house]
+params:
+  "Algorithm": "Alg. 1"
+  "Osc-A Wave": "Sine"
+  "A Coarse": 1
+  "Osc-A Level": "-12 dB"
+  "Osc-B Wave": "Sine"
+  "B Coarse": 1
+  "Osc-B Level": "-12 dB"
+  "Osc-C Wave": "Sine"
+  "C Coarse": 3
+  "Osc-C Level": "-29 dB"
+  "Osc-D Level": "-inf dB"
+  "Ae Attack": "0.00 ms"
+  "Ae Init": "-inf dB"
+  "Ae Peak": "0.0 dB"
+  "Ae Decay": "1.03 s"
+  "Ae Sustain": "-9.7 dB"
+  "Ae Release": "50.0 ms"
+  "Be Attack": "0.00 ms"
+  "Be Init": "-inf dB"
+  "Be Peak": "0.0 dB"
+  "Be Decay": "3.02 s"
+  "Be Sustain": "-14 dB"
+  "Be Release": "50.0 ms"
+  "Ce Attack": "0.00 ms"
+  "Ce Init": "-inf dB"
+  "Ce Peak": "0.0 dB"
+  "Ce Decay": "10.9 ms"
+  "Ce Sustain": "-inf dB"
+  "Ce Release": "50.0 ms"
+  "Osc-A Feedb": 0
+  "LFO On": "Off"
+  "Spread": 0
+  "Tone": "70 %"
+play:
+  pattern: "125 BPM house bass"
+  part: bass
+sources: [olean-s-fisher-style-fm-house-bass]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  No firsthand FISHER source; Olean's House, "FM Bass like Sweely or Fisher in any Synth"
+  (f2PZlHN1Hu0), the second (FISHER) example at 125 BPM, Operator values read off frames 05:00-06:20.
+  His routing: "operator A is the carrier being modulated by operator B and then operator B is being
+  modulated by operator C" with D off - the algorithm was not on screen; Alg. 1 (serial) with D at
+  -inf gives that chain. On the envelopes: "we don't have envelopes that drop down all the way instead
+  we have a little decay at the beginning but then sustain a certain level", and C is "more like a
+  little plop... just really modulating the beginning". Which envelope belongs to A vs B was read from
+  the selected-row brackets (A 1.03 s / -9.7 dB, B 3.02 s / -14 dB); treat that pairing as likely, not
+  certain. All waves Sine, feedback 0 %, filter left at its open default (18.5 kHz), LFO off.

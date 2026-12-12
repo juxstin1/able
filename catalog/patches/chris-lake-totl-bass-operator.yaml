@@ -1,0 +1,42 @@
+id: chris-lake-totl-bass-operator
+name: "Turn Off The Lights deep bass, from Big Z's remake"
+device: Operator
+role: bass
+artists: [Chris Lake]
+genre: [tech-house]
+params:
+  "Osc-A Wave": "Saw D"
+  "Osc-B Level": "-inf dB"
+  "Osc-C Level": "-inf dB"
+  "Osc-D Level": "-inf dB"
+  "Transpose": -24
+  "Ae Attack": "1.20 ms"
+  "Ae Decay": "785 ms"
+  "Ae Sustain": "0.0 dB"
+  "Ae Release": "50.0 ms"
+  "Filter On": "Off"
+fx:
+  - device: compressor
+    params: {}
+  - device: dynamic-tube
+    params: {}
+  - device: auto-filter
+    params: {}
+play:
+  pattern: "call and response with a short-decay 808 that sounds like a low tom"
+  part: bass
+sources: [big-z-s-turn-off-the-lights]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  No firsthand source: this is Big Z's remake ("Chris Lake - Turn Off The Lights (Remake + Presets)",
+  8rbtLSh8MMY), translated from Serum to Operator. Frame 03:50: Basic Shapes saw at OCT -2 (here
+  Transpose -24), one voice, mono, env 1.2 ms / 0 hold / 785 ms / 0.0 dB sustain / 50 ms, no filter
+  on the oscillator page, pitch bend +2/-5. His words: "just a saw wave right in the middle of the
+  mix... in the effect section... first I'm compressing it then I'm adding a lot of tube" distortion,
+  then a Low 24 filter "to cut off those higher frequencies". The fx steps load with defaults because
+  no knob values were shown: turn Dynamic Tube up hard, set Auto Filter to a 24 dB lowpass and pull it
+  down by ear. Serum's saw is mapped to Saw D (Operator's full-harmonic saw). Set Operator to one voice
+  by hand. The chords in the same video (saw two octaves down, sync window x2, 15 voices, bit crusher,
+  filter drive 20 %, OTT ~10 %) are a claim only (big-z-s-turn-off-the-lights-2), not a recipe yet.
