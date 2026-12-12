@@ -1,0 +1,92 @@
+{
+  "bpm": 140,
+  "key": "E minor",
+  "startBeat": 32,
+  "tracks": [
+    {
+      "id": "live_1251186200",
+      "name": "FEISTY - Drums",
+      "clips": [
+        {
+          "id": "live_1250795416",
+          "notes": 132,
+          "verified": true
+        },
+        {
+          "id": "live_1250792816",
+          "notes": 140,
+          "verified": true
+        },
+        {
+          "id": "live_1250806160",
+          "notes": 132,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "live_1250806720",
+      "name": "FEISTY - Organ Bass",
+      "clips": [
+        {
+          "id": "live_1248036504",
+          "notes": 40,
+          "verified": true
+        },
+        {
+          "id": "live_1248036384",
+          "notes": 40,
+          "verified": true
+        },
+        {
+          "id": "live_1248036224",
+          "notes": 32,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "live_1248037864",
+      "name": "FEISTY - Keys",
+      "clips": [
+        {
+          "id": "live_1627713320",
+          "notes": 96,
+          "verified": true
+        },
+        {
+          "id": "live_1627713120",
+          "notes": 64,
+          "verified": true
+        },
+        {
+          "id": "live_1627712800",
+          "notes": 96,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "live_1627712200",
+      "name": "FEISTY - Pluck",
+      "clips": []
+    }
+  ],
+  "ideas": [
+    {
+      "name": "01 - Cheeky",
+      "startBar": 9,
+      "endBar": 16
+    },
+    {
+      "name": "02 - Bite Back",
+      "startBar": 17,
+      "endBar": 24
+    },
+    {
+      "name": "03 - Trouble",
+      "startBar": 25,
+      "endBar": 32
+    }
+  ]
+}
