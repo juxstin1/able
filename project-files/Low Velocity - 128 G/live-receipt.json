@@ -1,0 +1,35 @@
+{
+  "tempo": 128,
+  "clips": [
+    {
+      "track": "LOW VELOCITY - Pulse",
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Low Velocity - 128 G\\Low Pulse.wav",
+      "start": 0,
+      "end": 32,
+      "warping": false
+    },
+    {
+      "track": "LOW VELOCITY - Sub",
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Low Velocity - 128 G\\Sub Weight.wav",
+      "start": 0,
+      "end": 32,
+      "warping": false
+    }
+  ],
+  "peaks": [
+    {
+      "name": "LOW VELOCITY - Pulse",
+      "peak": 0.7631586194038391
+    },
+    {
+      "name": "LOW VELOCITY - Sub",
+      "peak": 0.6579017043113708
+    },
+    {
+      "name": "Master",
+      "peak": 0.8011024594306946
+    }
+  ],
+  "playing": false,
+  "existingTracksRetained": 4
+}
