@@ -1,0 +1,18 @@
+{
+  "bpm": 101.84506225585938,
+  "bars": 8,
+  "peaks": [
+    {
+      "name": "1-Serum 2",
+      "meterPeak": 0.9146775603294373
+    },
+    {
+      "name": "Master",
+      "meterPeak": 0.9146775603294373
+    }
+  ],
+  "signalPresent": true,
+  "belowClipping": true,
+  "stopped": true,
+  "note": "Live meter verification, not an audio listening assessment."
+}

@@ -1,0 +1,15 @@
+{
+  "trackId": "live_827519424",
+  "track": "1-Serum 2",
+  "clipId": "live_1636603144",
+  "name": "FLOAT - B minor - 8 bars",
+  "startBar": 1,
+  "endBar": 8,
+  "noteCount": 41,
+  "deviceId": "live_130552208",
+  "exposedSerumParametersUnchanged": true,
+  "synthParameterWrites": 0,
+  "readbackPassed": true,
+  "stopped": true,
+  "midi": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Float - Serum Bass 2026-09-11\\Float - B minor - 101.85 BPM.mid"
+}

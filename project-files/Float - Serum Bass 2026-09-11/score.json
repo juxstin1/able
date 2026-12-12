@@ -1,0 +1,268 @@
+{
+  "title": "FLOAT - B minor - 8 bars",
+  "bpm": 101.84506225585938,
+  "bars": 8,
+  "beats": 32,
+  "key": "B minor",
+  "roots": [
+    "B",
+    "G",
+    "D",
+    "A"
+  ],
+  "notes": [
+    {
+      "pitch": 35,
+      "time": 0.5,
+      "duration": 0.79,
+      "velocity": 105
+    },
+    {
+      "pitch": 35,
+      "time": 1.54,
+      "duration": 0.36,
+      "velocity": 84
+    },
+    {
+      "pitch": 42,
+      "time": 2.29,
+      "duration": 0.34,
+      "velocity": 91
+    },
+    {
+      "pitch": 47,
+      "time": 2.79,
+      "duration": 0.69,
+      "velocity": 96
+    },
+    {
+      "pitch": 42,
+      "time": 3.56,
+      "duration": 0.28,
+      "velocity": 78
+    },
+    {
+      "pitch": 35,
+      "time": 4.5,
+      "duration": 1.13,
+      "velocity": 101
+    },
+    {
+      "pitch": 38,
+      "time": 5.79,
+      "duration": 0.32,
+      "velocity": 88
+    },
+    {
+      "pitch": 42,
+      "time": 6.29,
+      "duration": 0.67,
+      "velocity": 94
+    },
+    {
+      "pitch": 49,
+      "time": 7.04,
+      "duration": 0.42,
+      "velocity": 83
+    },
+    {
+      "pitch": 47,
+      "time": 7.58,
+      "duration": 0.29,
+      "velocity": 76
+    },
+    {
+      "pitch": 31,
+      "time": 8.5,
+      "duration": 0.81,
+      "velocity": 104
+    },
+    {
+      "pitch": 31,
+      "time": 9.54,
+      "duration": 0.34,
+      "velocity": 83
+    },
+    {
+      "pitch": 38,
+      "time": 10.29,
+      "duration": 0.34,
+      "velocity": 91
+    },
+    {
+      "pitch": 43,
+      "time": 10.79,
+      "duration": 0.68,
+      "velocity": 95
+    },
+    {
+      "pitch": 38,
+      "time": 11.56,
+      "duration": 0.27,
+      "velocity": 77
+    },
+    {
+      "pitch": 31,
+      "time": 12.5,
+      "duration": 1.15,
+      "velocity": 100
+    },
+    {
+      "pitch": 35,
+      "time": 13.79,
+      "duration": 0.33,
+      "velocity": 86
+    },
+    {
+      "pitch": 38,
+      "time": 14.29,
+      "duration": 0.64,
+      "velocity": 93
+    },
+    {
+      "pitch": 42,
+      "time": 15.04,
+      "duration": 0.43,
+      "velocity": 84
+    },
+    {
+      "pitch": 40,
+      "time": 15.58,
+      "duration": 0.29,
+      "velocity": 77
+    },
+    {
+      "pitch": 38,
+      "time": 16.5,
+      "duration": 0.8,
+      "velocity": 104
+    },
+    {
+      "pitch": 38,
+      "time": 17.54,
+      "duration": 0.35,
+      "velocity": 85
+    },
+    {
+      "pitch": 45,
+      "time": 18.29,
+      "duration": 0.34,
+      "velocity": 92
+    },
+    {
+      "pitch": 50,
+      "time": 18.79,
+      "duration": 0.69,
+      "velocity": 97
+    },
+    {
+      "pitch": 45,
+      "time": 19.56,
+      "duration": 0.27,
+      "velocity": 78
+    },
+    {
+      "pitch": 38,
+      "time": 20.5,
+      "duration": 1.13,
+      "velocity": 100
+    },
+    {
+      "pitch": 42,
+      "time": 21.79,
+      "duration": 0.33,
+      "velocity": 87
+    },
+    {
+      "pitch": 45,
+      "time": 22.29,
+      "duration": 0.65,
+      "velocity": 93
+    },
+    {
+      "pitch": 52,
+      "time": 23.04,
+      "duration": 0.42,
+      "velocity": 85
+    },
+    {
+      "pitch": 50,
+      "time": 23.58,
+      "duration": 0.29,
+      "velocity": 77
+    },
+    {
+      "pitch": 33,
+      "time": 24.5,
+      "duration": 0.8,
+      "velocity": 105
+    },
+    {
+      "pitch": 33,
+      "time": 25.54,
+      "duration": 0.35,
+      "velocity": 84
+    },
+    {
+      "pitch": 40,
+      "time": 26.29,
+      "duration": 0.34,
+      "velocity": 91
+    },
+    {
+      "pitch": 45,
+      "time": 26.79,
+      "duration": 0.68,
+      "velocity": 95
+    },
+    {
+      "pitch": 40,
+      "time": 27.56,
+      "duration": 0.27,
+      "velocity": 77
+    },
+    {
+      "pitch": 33,
+      "time": 28.5,
+      "duration": 1.16,
+      "velocity": 101
+    },
+    {
+      "pitch": 40,
+      "time": 29.79,
+      "duration": 0.32,
+      "velocity": 87
+    },
+    {
+      "pitch": 45,
+      "time": 30.29,
+      "duration": 0.42,
+      "velocity": 93
+    },
+    {
+      "pitch": 42,
+      "time": 30.79,
+      "duration": 0.41,
+      "velocity": 87
+    },
+    {
+      "pitch": 38,
+      "time": 31.29,
+      "duration": 0.23,
+      "velocity": 80
+    },
+    {
+      "pitch": 37,
+      "time": 31.66,
+      "duration": 0.22,
+      "velocity": 73
+    }
+  ],
+  "source": {
+    "trackId": "live_827519424",
+    "deviceId": "live_130552208",
+    "preset": "Existing loaded Serum 2 state; no preset or synth parameter writes"
+  },
+  "midi": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Float - Serum Bass 2026-09-11\\Float - B minor - 101.85 BPM.mid",
+  "brief": "Floating syncopated bass with two-bar call/answer phrases and gentle velocity accents"
+}
