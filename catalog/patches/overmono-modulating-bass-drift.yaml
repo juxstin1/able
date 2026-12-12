@@ -1,0 +1,60 @@
+id: overmono-modulating-bass-drift
+name: "Sustained modulating bass, the Attack Magazine 'Overmono type' Drift patch"
+device: Drift
+role: bass
+artists: [Overmono]
+genre: [uk-breakbeat, uk-house]
+params:
+  "Osc 1 Wave": "Saw"
+  "Osc 1 Oct": -1
+  "Osc 1 Shape": 0
+  "Osc 1 Gain": "-6.0 dB"
+  "Osc 2 Wave": "Sine"
+  "Osc 2 Oct": -1
+  "Osc 2 Detune": 0
+  "Osc 2 Gain": "1.9 dB"
+  "Noise Gain": "-18 dB"
+  "LP Type": "II"
+  "LP Freq": "1.29 kHz"
+  "LP Reso": "0.34"
+  "HP Freq": "10.0 Hz"
+  "Env 1 Attack": "1.00 ms"
+  "Env 1 Decay": "600 ms"
+  "Env 1 Sustain": "100 %"
+  "Env 1 Release": "600 ms"
+  "Env 2 Attack": "2.55 s"
+  "Env 2 Decay": "2.75 s"
+  "Env 2 Sustain": "32 %"
+  "Env 2 Release": "73.4 ms"
+  "LFO Wave": "Sine"
+  "LFO Rate": "3.29 Hz"
+  "Voice Mode": "Unison"
+  "Drift": "37 %"
+  "Vel > Vol": "50 %"
+  "Volume": "-6.0 dB"
+fx:
+  - device: utility
+    params: { "Bass Mono": "On", "Bass Freq": "200 Hz" }
+  - device: glue-compressor
+    params: { "Threshold": "-21.9 dB", "Makeup": "2.86 dB", "Range": "25.0 dB" }
+play:
+  register: "one sustained low note; Osc 1 and 2 both an octave down"
+  pattern: "a single held note per bar or longer; the movement is automation of the cutoff and of Env 2's shape amount, not new notes"
+  part: bass
+sources: [drift-modulating-single-note-bass-frame-read, recent-uk-house-and-breakbeat-overmono-bicep]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  Reconstruction: no Overmono source describes their bass patch. This is Attack Magazine's
+  "Make Overmono Type Bass With Drift" (ZGclAwFu78Q), values read off frames 01:55-06:50. Their words:
+  "sustained single note bass lines because we want the interest to come from sound design and
+  modulation... popular in recent UK house and breakbeat with artists like Overmono, Bicep and Fred
+  again". Hand steps the param list cannot do: Osc 1 Shape mod source = Env 2 at 67% (the macro they
+  automate, 22% early on); Env 2 loop on, so it cycles; noise routed around the filter (the small arrow);
+  Mod matrix LFO -> LP Freq about 41% and Env 2 -> LFO Rate about 1.2%; Unison amount 29%, 32 voices;
+  Note PB on. LP Freq 1.29 kHz is the early frame - they then put it on a macro and swept it to 20.0
+  kHz, so automate it. Glue is their "808" preset (ratio 4, soft clip on, SC EQ 200 Hz), then the
+  stock Reverb "Small Room" preset with Dry/Wet to taste ("experiment with the dry wet"). Drift
+  names: LP Freq, Osc 1 Shape and LFO Amt match the macro auto-names on screen; the rest are panel
+  labels, unchecked.

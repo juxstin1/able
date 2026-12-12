@@ -1,0 +1,52 @@
+id: burial-unison-harmonics-wavetable
+name: "Unison harmonics layer over a separate mono sub, Hollow Ground's Burial study"
+device: Wavetable
+role: bass
+artists: [Burial]
+genre: [uk-garage, future-garage]
+params:
+  "Osc 1 On": "On"
+  "Osc 2 On": "Off"
+  "Flt 1 On": "On"
+  "Flt 1 Type": "Lowpass"
+  "Flt 1 LP/HP": "Clean"
+  "Flt 1 Slope": "12"
+  "Flt 1 Res": "0%"
+  "Amp Attack": "1.00 ms"
+  "Amp Decay": "600 ms"
+  "Amp Sustain": "-6.0 dB"
+  "Amp Release": "600 ms"
+  "Unison Amount": "99%"
+  "Glide": "52.7 ms"
+  "Volume": "-9.0 dB"
+fx:
+  - device: saturator
+    params: {}
+  - device: eq-eight
+    params: { "1 Filter On A": "On", "1 Frequency A": "111 Hz", "1 Q A": "0.66" }
+  - device: reverb
+    params: {}
+play:
+  register: "bass, the same notes as the sub layer"
+  pattern: "four long notes per phrase, mono with glide between them"
+  part: bass
+sources: [burial-style-bass-in-two-layers-a]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  Reconstruction: Burial has said nothing about his bass patches; the nearest he comes is "Something
+  happens when I hear the subs, the rolling drums and vocals together" (The Wire, 2007). Hollow Ground
+  Productions, "How To (Sort Of) Make Music Like Burial (Part 1)" (Bp89uJASruY), 08:00-09:11, frames
+  08:25 and 08:50. Their words: "the bass is going to come in two layers, the sub layer and the
+  harmonics layer... a bit like the bass in Etched Headplate. Put it in mono and add some glide... you
+  create harmonics using the sine wave and classic unison, eight voices and ninety percent amount. The
+  reason why we do this in two layers is because if you add unison to the sub it will make the sub
+  unstable... saturator, cutting off the lows, and reverb... you do need to sidechain the sub layer to
+  the kick... you don't want to sidechain the harmonics." Unison Amount reads 99% on screen against
+  "ninety" spoken. The frame's wavetable position reads 69% while he says sine, so Osc 1 Pos is left at
+  its default. Flt 1 Freq is mid-drag at 514 Hz, so it is left out. The amp envelope is identical on
+  both layers and may be Live's default. Hand steps: Mono on, Unison mode Classic, 8 voices. The EQ
+  Eight band 1 is a low cut by its icon, slope not legible. Saturator and Reverb had no values on
+  screen. The sub layer is a duplicate in the same Instrument Rack: sine, Unison None, Glide 60.3 ms
+  then 52.7 ms, Volume -9.0 dB, sidechained to the kick.

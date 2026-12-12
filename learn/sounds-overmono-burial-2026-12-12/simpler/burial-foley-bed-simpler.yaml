@@ -1,0 +1,38 @@
+id: burial-foley-bed-simpler
+name: "Foley and rain bed: a field recording dropped 20 semitones, glued, small reverb, OTT"
+device: Simpler
+role: texture
+artists: [Burial]
+genre: [uk-garage, future-garage]
+params:
+  "Transpose": "-20 st"
+fx:
+  - device: eq-eight
+    params: { "1 Filter On A": "On", "1 Frequency A": "220 Hz", "1 Q A": "0.53" }
+  - device: glue-compressor
+    params: { "Threshold": "-27.0 dB", "Makeup": "0.00 dB" }
+  - device: reverb
+    params: { "Decay Time": "891 ms", "Room Size": "176.45", "Stereo Image": "120.00", "Dry/Wet": "22 %" }
+  - device: multiband-dynamics
+    params: { "Amount": "79 %" }
+  - device: eq-eight
+    params: { "2 Filter On A": "On", "2 Frequency A": "240 Hz", "2 Q A": "0.63" }
+play:
+  pattern: "one looped recording under the whole section, panned apart from a second (frames: 20L / 20R)"
+  part: drums
+sources: [burial-style-foley-bed-a-room-recording, build-a-burial-style-atmosphere-bed-from, burial-uses-rain-partly-to-cover-up, burial-would-rather-have-tape-crackle-than]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  Parked here: lib/patches.ts accepts only the four synths. Reconstruction of the chain; Burial's own
+  words give the why, not settings. The Wire (2007): "I partly use the rain to cover up the lameness of
+  my tunes"; "It's like a veil across the far wall of the tune". Dan Hancox (2007): "I love tape
+  crackle, that's a beautiful sound"; "I just like tunes to be as atmospheric as fuck, I don't like
+  that clean sound". Chain from Hollow Ground (Bp89uJASruY 07:13, frames 07:30 and 07:40, a "Texture"
+  group of two ZOOM recordings): leaves "transposed down minus 20 semitones... roll off the lows...
+  glue... reverb... OTT", then a second low cut. The Multiband Dynamics is its OTT preset, Amount 79%. Both EQ
+  bands are low cuts by icon, slope not legible. Antidote Audio (XjIC9IpRyHI 00:58) does the same with
+  kitchen foley: "EQ... just those mids... drench it in reverb" (Ballad Reverb preset, Decay 1.92 s,
+  56% wet). Crackle: Minosaur puts vinyl crackle inside the drum group so it pumps with the parallel
+  compression; Vinyl Distortion has no source values.

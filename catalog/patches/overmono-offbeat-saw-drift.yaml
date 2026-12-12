@@ -1,0 +1,34 @@
+id: overmono-offbeat-saw-drift
+name: "Offbeat filtered saw, Hollow Ground's Gunk part moved from Analog to Drift"
+device: Drift
+role: bass
+artists: [Overmono]
+genre: [uk-breakbeat]
+params:
+  "Osc 1 Wave": "Saw"
+  "LP Type": "II"
+  "LP Freq": "201 Hz"
+  "Env 2 Attack": "5.00 ms"
+  "Env 2 Decay": "351 ms"
+  "Env 2 Sustain": "0 %"
+  "Env 2 Release": "250 ms"
+play:
+  register: "bass; a second copy an octave up with the lows cut is the lead"
+  pattern: "bass on the offbeat 8ths; the high-passed copy on every other 16th; push every note slightly early for swing"
+  part: bass
+sources: [an-overmono-style-synth-part-is-one]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  Reconstruction twice over: no Overmono source describes this part, and the values come from Live's
+  Analog, translated here to Drift. Hollow Ground Productions (JaudD9OZE2I), frame 03:32. Their words:
+  "analog, one oscillator, saw, notes are on the offbeat. Turn the filter down, turn the envelope up to
+  four, and you got it. And for the same instrument, but cut off the lows, and the note hits on every
+  other 16th note. To give it some swing, you have to take all the notes and push them slightly
+  forward." Analog showed LP24 (taken as Drift's type II, the steeper one), 201 Hz, Res 0%, filter
+  envelope A 5 ms, D 351 ms, S 0.00, R 250 ms with Env amount 4.00. Hand steps: in Drift route Env 2
+  to LP Freq in the filter's Freq Mod slot. Analog's "Env 4.00" has no Drift equivalent, so set the
+  amount by ear. Turn Osc 2 and noise down. Locky Park (5HbiuV6Xmgo 05:21) builds the same idea
+  differently: a saw with a filter ADSR into "SVF low pass 2 with quite a bit of resonance", 8th notes,
+  some dropped an octave. Drift names are panel labels, unchecked.

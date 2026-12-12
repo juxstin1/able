@@ -1,0 +1,40 @@
+id: overmono-sampled-vocal-simpler
+name: "Vocal hook made to feel sampled: stacked compression, phone low cut, chorus, duck"
+device: Simpler
+role: fx
+artists: [Overmono]
+genre: [uk-breakbeat]
+params: {}
+fx:
+  - device: compressor
+    params: {}
+  - device: reverb
+    params: { "Decay Time": "3.79 s", "Dry/Wet": "19 %" }
+  - device: chorus-ensemble
+    params: { "Mode": "Chorus", "Rate": "0.23 Hz", "Amount": "86 %", "Feedback": "15 %", "Width": "156 %", "Warmth": "58 %", "Dry/Wet": "56 %" }
+  - device: compressor
+    params: { "S/C On": "On", "Ratio": "4.00 : 1", "Attack": "1.00 ms", "Release": "30.0 ms", "Threshold": "-25.5 dB", "Knee": "6.0 dB" }
+  - device: eq-eight
+    params: { "1 Filter On A": "On", "1 Frequency A": "206 Hz", "1 Q A": "0.58", "3 Filter On A": "On", "3 Filter Type A": "Bell", "3 Frequency A": "2.50 kHz", "3 Gain A": "1.0 dB" }
+play:
+  pattern: "a ripped or recorded vocal, chopped; keep the backing vocals and artifacts in"
+  part: hook
+sources: [overmono-run-a-vocal-through-about-four, overmono-take-out-loads-of-the-bottom, overmono-often-add-about-a-1-db, overmono-put-a-tal-chorus-on-basically, overmono-raise-a-vocal-s-formants-at, once-a-vocal-feels-like-a-sample, heavy-compression-on-a-vocal-ripped-from, overmono-style-vocal-chain-frame-04-04]
+confidence: frame-read
+names_checked: false
+untested: true
+remarks: >-
+  Parked here: lib/patches.ts accepts only Drift, Meld, Operator and Wavetable. Two sources are
+  merged. Firsthand, from Overmono on Tape Notes (A-_N2PcZAtQ): formants "up a lot, same pitch" (frame
+  03:25: AlterBoy Formant 0.60, then Auto Shift D# minor at 100%); "the TAL chorus which we rinse on
+  basically everything"; a vocal preset that "takes a lot of the lows out"; a sidechain duck; a "16th
+  note stereo slapback"; a Discord4 widener (13 / -13, 16 / 24 ms, 10% mix); "like 1 dB boost at
+  2.5" for bite; compressors stacked to "about 20 dBs of compression if you add them all up", the last
+  doing "minus 5... maybe more like minus 6", so it feels "like we sampled it from an old Chicago house
+  record". Then "this is feeling like a sample. Let's bounce that". The numbers on Reverb, Chorus,
+  sidechain and the 206 Hz cut are Hollow Ground's (JaudD9OZE2I frame 04:04: "reverb, then very heavy
+  chorus, and then heavily side chain it to the kick"), so they rest on one generic source. The
+  2.5 kHz +1 dB and the stack depth are firsthand. Hand steps: formants via Complex Pro warp Formants
+  (no Auto Shift on the allowed list); stack the first Compressor until the total reduction is about 20
+  dB; Echo 1/16 slapback and Shifter for the widener, no native values; sidechain Audio From = the
+  kick; the 206 Hz band is a low cut.

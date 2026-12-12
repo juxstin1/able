@@ -1,0 +1,53 @@
+id: overmono-saw-pluck-wavetable
+name: "Octave-up saw pluck layer with dotted echo, grit and kick duck, Hollow Ground's Overmono study"
+device: Wavetable
+role: pluck
+artists: [Overmono]
+genre: [uk-breakbeat]
+params:
+  "Osc 1 On": "On"
+  "Osc 1 Pos": "58%"
+  "Osc 2 On": "Off"
+  "Transpose": 12
+  "Flt 1 On": "On"
+  "Flt 1 Type": "Lowpass"
+  "Flt 1 LP/HP": "Clean"
+  "Flt 1 Slope": "12"
+  "Flt 1 Res": "13%"
+  "LFO 1 Rate": "2.02 Hz"
+  "LFO 1 Amount": "15 %"
+  "LFO 1 Shaping": "-28 %"
+  "Unison Amount": "23%"
+  "Volume": "-15 dB"
+fx:
+  - device: echo
+    params: { "Feedback": "35 %", "Stereo": "200 %", "Dry/Wet": "6.3 %" }
+  - device: hybrid-reverb
+    params: { "Dry/Wet": "23 %" }
+  - device: saturator
+    params: { "Type": "Analog Clip", "Drive": "16.0 dB", "Output": "-10.6 dB", "Dry/Wet": "100 %" }
+  - device: compressor
+    params: { "S/C On": "On", "Ratio": "4.00 : 1", "Attack": "0.22 ms", "Release": "30.0 ms", "Threshold": "-25.5 dB", "Knee": "6.0 dB" }
+play:
+  register: "mid, an octave above the saw lead it doubles"
+  pattern: "played in on a keyboard, not drawn, so it stays loose; short notes"
+  part: hook
+sources: [play-an-overmono-style-lead-in-on, an-overmono-style-synth-part-is-one]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  Reconstruction: Overmono have not described this sound. Hollow Ground Productions (JaudD9OZE2I),
+  the "Everything U Need" breakdown, frames 04:46-05:00. Their words: "very similar to the saw analog
+  lead in Gunk, but don't draw these MIDI notes in. You have to play them out on a keyboard because
+  they sound very loose... Run the sound through an echo... Then put on a hybrid reverb called empty
+  walls, then heavy saturation. Then side chain it to the kick. Turn up the volume and cut off the
+  lows... an instrument rack with another instrument in parallel which is the wavetable with a
+  heavier pluck with the saw up one octave." This recipe is that Wavetable layer only; the other layer
+  is Live's Analog, not one of the four synths (one saw, LP24 at 146 Hz automated, Res 33%, env 5 ms /
+  304 ms / 0 / 469 ms, Env 4.32, Uni Detune 60.94, Glide 50%). Hand steps: table Basics / Basic Shapes;
+  Unison mode Shimmer, 4 voices; Poly 8. Flt 1 Freq read 20.0 Hz with modulation on it, so the cutoff
+  is driven from the matrix (routing not on screen) - left out; set the cutoff and its envelope by
+  ear. LFO 1 destination not shown. Echo: both sides 1/8 dotted sync, ping pong, and its knobs are the
+  ones he rides live (marked red). Hybrid Reverb: load its "Empty Walls" preset, then 23% wet. Then
+  an EQ Eight low cut and a Utility, values not legible. Compressor Audio From = the kick.

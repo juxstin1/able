@@ -1,0 +1,56 @@
+id: overmono-gliding-sub-operator
+name: "Gliding FM sub with a hand-played filter wub, Hollow Ground's Overmono study"
+device: Operator
+role: sub
+artists: [Overmono]
+genre: [uk-breakbeat]
+params:
+  "Osc-A On": "On"
+  "Osc-A Wave": "Sine"
+  "A Coarse": "0.5"
+  "Osc-A Level": "0.0 dB"
+  "Osc-B On": "On"
+  "Osc-B Wave": "Sine"
+  "B Coarse": 1
+  "Osc-B Level": "-30 dB"
+  "Osc-C On": "On"
+  "Osc-C Wave": "Sine"
+  "C Coarse": 2
+  "Osc-C Level": "-30 dB"
+  "D Coarse": 1
+  "Osc-D Level": "-inf dB"
+  "Ae Attack": "0.00 ms"
+  "Ae Init": "-inf dB"
+  "Ae Peak": "0.0 dB"
+  "Ae Decay": "1.00 s"
+  "Ae Sustain": "0.0 dB"
+  "Ae Release": "400 ms"
+  "Filter On": "On"
+  "Filter Type": "Lowpass"
+  "Filter Slope": "24 dB"
+  "Filter Circuit - LP/HP": "Clean"
+  "Filter Res": "28 %"
+  "LFO On": "Off"
+  "Glide On": "On"
+  "Glide Time": "85 ms"
+  "Tone": "70 %"
+  "Volume": "-18 dB"
+play:
+  register: "sub, notes transposed down after drawing"
+  pattern: "a few long notes that go up, down and up, overlapping so the glide connects them"
+  part: bass
+sources: [overmono-style-gliding-sub-in-operator-sine]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  Reconstruction: Overmono have not described this patch. Hollow Ground Productions, "How To Make
+  Music Like Overmono" (JaudD9OZE2I), frames 09:15 and 09:35. Their words: "Operator sine wave voice
+  one glide on 85 milliseconds... They're all sine waves in FM. Then you get that gliding sub bass.
+  It's a very distinctive British thing and very distinctive for Overmono... play around with the
+  filter giving it some wah wah effects." Oscillator rows read D, C, B, A top to bottom; the envelope
+  shown is A's. Glide Time 85 ms is spoken, not on screen. Hand steps: Voices = 1 (the global panel is
+  off screen, so set it by hand); Algorithm not shown, so leave the default, which stacks D > C > B > A;
+  Filter Freq was 18.5 kHz then 4.01 kHz while he played it, so ride it by hand or automate it for
+  the wub. After it: Auto Filter (OSR circuit, envelope attack 6.00 ms, release 200 ms) and an EQ
+  Eight whose band values are not legible.

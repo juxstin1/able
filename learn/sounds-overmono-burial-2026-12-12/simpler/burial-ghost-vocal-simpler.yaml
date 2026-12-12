@@ -1,0 +1,35 @@
+id: burial-ghost-vocal-simpler
+name: "Pitched ghost vocal: long reverb crushed after the tail, low-passed, OTT"
+device: Simpler
+role: fx
+artists: [Burial]
+genre: [uk-garage, future-garage]
+params: {}
+fx:
+  - device: reverb
+    params: { "Decay Time": "2.64 s", "Dry/Wet": "53 %" }
+  - device: redux
+    params: { "Rate": "8.10 kHz", "Bits": 16, "Dry/Wet": "100 %" }
+  - device: auto-filter
+    params: { "Freq": "1.27 kHz", "Res": "0 %" }
+  - device: multiband-dynamics
+    params: {}
+play:
+  pattern: "acapella phrases cut into new sentences, each section pitched by a different amount, left to circle"
+  part: hook
+sources: [cavernous-burial-style-vocal-chain-in-stock, for-the-ghost-vocal-pitch-the-vocal, burial-pitches-female-vocals-down-so-they, burial-cut-acapellas-into-new-sentences-that]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  Parked here: lib/patches.ts accepts only the four synths. Reconstruction: Burial never named a
+  chain. He worked in Sound Forge, a wave editor. His words (The Wire, 2007): "I cut up acapellas
+  and made different sentences"; "I got a lot of those quite low-quality vocals and started to pitch
+  them up and down"; "I like pitching down female vocals so they sound male, and pitching up male
+  vocals so they sound like a girl singing"; (Dan Hancox, 2007) "You choose a certain vocal and let it
+  circle around". The chain is Minosaur's (yXfjhGzcAqY, frame 00:55), one generic source: "reverb
+  with long decay, then bitcrusher, then auto filter... low pass... around 1 to 2K, then OTT", where
+  the reduced sample rate after the reverb gives "decaying crispiness"; he pitched the vocal "down by
+  over an octave". Auto Filter is LP 24 SVF and moved 1.27 to 1.52 kHz. The Reverb's other values match
+  Live's defaults. Multiband Dynamics = its OTT preset. Hand step: Simpler Transpose - no single
+  number, pitch per section by ear. Auto Filter and Redux names are panel labels.

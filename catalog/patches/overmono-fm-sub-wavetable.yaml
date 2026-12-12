@@ -1,0 +1,43 @@
+id: overmono-fm-sub-wavetable
+name: "Mono sine sub with 11% FM for small-speaker harmonics, Hollow Ground's Overmono study"
+device: Wavetable
+role: sub
+artists: [Overmono]
+genre: [uk-breakbeat]
+params:
+  "Osc 1 On": "On"
+  "Osc 1 Pos": "0%"
+  "Osc 1 Effect 1": "0%"
+  "Osc 1 Effect 2": "11%"
+  "Osc 2 On": "Off"
+  "Flt 1 On": "On"
+  "Flt 1 Type": "Lowpass"
+  "Flt 1 LP/HP": "Clean"
+  "Flt 1 Slope": "12"
+  "Flt 1 Freq": "2.46 kHz"
+  "Flt 1 Res": "0%"
+  "Amp Attack": "0.07 ms"
+  "Amp Decay": "420 ms"
+  "Amp Sustain": "0.0 dB"
+  "Amp Release": "5.59 ms"
+  "Volume": "-12 dB"
+fx:
+  - device: compressor
+    params: { "S/C On": "On", "Ratio": "4.00 : 1", "Attack": "0.12 ms", "Release": "30.0 ms", "Threshold": "-20.7 dB", "Knee": "6.0 dB", "Dry/Wet": "100 %" }
+play:
+  register: "sub"
+  pattern: "short sub notes under the kick pattern; the amp decay of 420 ms keeps them short"
+  part: bass
+sources: [give-a-mono-sine-sub-about-11]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  Reconstruction: Overmono have not described their sub. Hollow Ground Productions (JaudD9OZE2I),
+  frame 06:52 on the "Bass Sub" track. Their words: "wavetable sine wave in mono. And then you just
+  turn the FM up to 11%. To give it some harmonics so the sound will come through on shitty speakers
+  and then turn the drive up on the filter." Hand steps: Osc 1 effect mode = FM (Tune 0.0%, Amt being
+  typed as 11 - the track's automation chooser reads "Osc 1 Effect 2", so Effect 2 is taken as Amt);
+  table = Basics / Basic Shapes at the sine end; Mono on, Glide 0.00 ms, Unison None. Filter Drive
+  "up", with no value shown, so set it by ear. Compressor: Audio From = the kick track, Post FX, RMS,
+  sidechain EQ on near 88.8 Hz.
