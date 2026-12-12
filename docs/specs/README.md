@@ -38,7 +38,8 @@ What he loved, and what this upgrade keeps:
 | 05 | [Safety and housekeeping](05-safety.md) | 6, plus CLI bugs | yes |
 | 06 | [Working with Justin](06-working-with-justin.md) | 4, 5, 6 | yes (docs + CLAUDE.md) |
 | 07 | [Later](07-later.md) | recipe builder, audio staging, Splice, Serum | no, spec only |
-| 08 | [Melody bank](08-melody-bank.md) | 2: learn from real melodies, per instrument | next round (Justin's idea) |
+| 08 | [Melody bank](08-melody-bank.md) | 2: learn from real melodies, per instrument | yes: 50 excerpts, --like, hook writer retuned from them |
+| 09 | [Real sounds](09-real-sounds.md) | sound choice: sourced Drift/Meld/Operator/Wavetable recipes | code yes; recipes researched; NOT yet run in Live |
 
 ## Build order
 
