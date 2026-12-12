@@ -74,7 +74,7 @@ async function genLike(style: string, part: Part, p: Parsed, ctx: Ctx, id: strin
   const h = await chooseHarmony(p, ctx, { tonal: true, hook: part === "hook", what: part });
   if (!h.chords) throw new Error("--like needs --chords or --from-set: the shape is re-fitted to the chords, never to guessed ones");
   const r = likeShape(ref, { key: h.key!, chords: h.chords, seed: sd, bars });
-  const report = p.flags.report ? checkPart(part, r.notes, { bars, chords: parseChords(r.chords), key: parseKeyArg(h.key!).key }) : undefined;
+  const report = p.flags.report ? checkPart(part, r.notes, { bars, style, chords: parseChords(r.chords), key: parseKeyArg(h.key!).key }) : undefined;
   return {
     style, part, key: r.key, chords: r.chords, harmony: "given", seed: sd,
     like: { id: ref.id, artist: ref.artist, title: ref.title, section: ref.section, role: ref.role, difference: r.difference, attempts: r.attempts, contour: r.contour },

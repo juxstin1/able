@@ -42,7 +42,8 @@
 //
 // checkPart(part, notes, ctx) => PartReport
 //   The spec's offline checks as data, for any notes (not only this engine's). ctx: { bars, plan?,
-//   chords?, key?, kicks?, bassNotes?, interplay?, mode?, pads?, hookRegister?, keysTop? }.
+//   chords?, key?, kicks?, bassNotes?, interplay?, mode?, pads?, hookRegister?, keysTop?, style?,
+//   hookEnvelope? }. A hook is checked against hookEnvelope (default: hookEnvelope(style)).
 //   PartReport: { part, bars, plan, form ("AABA..."), distinctBars, pitchClasses (per 2-bar cell),
 //   onKick (bass, 0..1), lowest {midi, name, hz}, velocity {min, max, range}, checks: [{name, pass,
 //   value, want}], pass }. Checks that need missing ctx (no chords, no kicks) are left out, not passed.
@@ -50,13 +51,19 @@
 // plan(seed, bars = 8, section?) => Role[]   phraseStyle(style) => the old STYLES call shapes.
 //
 // Thresholds come from 24 transcribed notes (learn/edm-ukg-2026-12-02/NOTE-EXCERPTS.csv) and are
-// starting points. Passing them proves the generator follows the spec, not that it sounds good.
+// starting points - except the hook's, which come from the melody bank (learn/melodies, hookEnvelope):
+// the style's genre hooks when >= 8 match, else every hook, q1-q3 widened by 20% of the IQR; spec 03's
+// fixed numbers only when the bank is missing. Passing them proves the generator follows the spec (or
+// sits where real hooks sit), not that it sounds good.
 import { DRUM, hit, rand, seed as seedGlobal, type Note } from "./midi.js";
 import { UKG_KICKS, hatFillNotes, drumFillNotes, kickSnare, trapHats, straightHats, type Pads, type UkgKick } from "./patterns.js";
 import {
   QUALITIES, chordAt, chordTimeline, formatChords, hz, noteName, parseChords, parseKeyArg, pcName, progressionChords, scalePcs,
   type Chord, type Key,
 } from "./harmony.js";
+// lib/melodies.ts imports this module too. The cycle is safe because neither module calls into the other
+// while it loads - the hook envelope below is built on first use, never at import.
+import { MELODIES_DIR, STYLE_GENRES, loadMelodies, melodyStats, spread, type MelChord, type Melody, type MelodyStats } from "./melodies.js";
 
 export type Part = "drums" | "hats" | "bass" | "keys" | "keysCalm" | "hook";
 export type Role = "est" | "rep" | "turn" | "ans" | "end";
@@ -778,18 +785,161 @@ function writeKeys(h: Harm, pr: Profile, o: { bars: number; seed: number; top: [
   return { notes: humaniseBy(out, mix(o.seed, "humanise"), "keys", 3, 0.008).sort(byTime), stabs, voicings: spans.map((s, i) => ({ chord: s.chord.symbol, start: s.start, voicing: voicings[i] })) };
 }
 
-// ---- Hook
+// ---- Hook envelope: the melody bank's numbers (docs/specs/08, step 2)
+//
+// Spec 03's hook rules came from 24 transcribed notes. The bank (learn/melodies, lib/melodies.ts) holds
+// real hooks, and their per-excerpt stats (melodyStats) give each stat a median and q1-q3:
+//   - the hooks tagged with the style's genre (lib/melodies.ts STYLE_GENRES) when there are at least
+//     HOOK_MIN_MATCHES of them, else every hook in the bank;
+//   - per stat a band, q1 - HOOK_WIDEN x IQR .. q3 + HOOK_WIDEN x IQR, kept inside the stat's domain.
+//     The writer draws its per-seed targets from the distribution clamped to that band; checkPart tests
+//     each hook against it.
+//   - fewer than HOOK_MIN_MATCHES hooks in the whole bank, or no learn/melodies (a test sandbox): spec
+//     03's fixed numbers (source "spec-03") and its original hook checks.
+// Built once per (dir, style) and cached: a running daemon keeps its copy until it restarts.
 
-// Motifs as scale steps from the anchor: an anchor repeated 2-3 times, a step or third departure, a
-// stepwise return (Kammy 5-5-5-7-6-5; ten's D-C#-D turn).
-const MOTIFS: readonly (readonly number[])[] = [
-  [0, 0, 0, 2, 1, 0],
-  [0, 0, -1, 0],
-  [0, 0, 1, 0],
-  [0, 0, 0, -1, 0],
-  [0, 0, 2, 1, 0],
-  [0, 0, 0, 1, 0],
-];
+export const HOOK_STATS = ["span", "pitchClasses", "repeatRatio", "on8", "entry", "chordToneRatio", "onsetsPerBar"] as const;
+export type HookStat = (typeof HOOK_STATS)[number];
+export interface HookBand { n: number; median: number; q1: number; q3: number; lo: number; hi: number; values: number[] }
+export interface HookEnvelope {
+  source: "bank" | "spec-03";
+  n: number; // excerpts behind it; 0 for spec-03
+  filter: string; // which hooks, or why the fixed numbers
+  stats: Record<HookStat, HookBand>;
+}
+export const HOOK_MIN_MATCHES = 8;
+export const HOOK_WIDEN = 0.2;
+const HOOK_DOMAIN: Record<HookStat, readonly [number, number]> = {
+  span: [0, 36], pitchClasses: [1, 12], repeatRatio: [0, 1], on8: [0, 1], entry: [0, 3.75], chordToneRatio: [0, 1], onsetsPerBar: [0.25, 16],
+};
+const within = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+const sortNum = (xs: number[]) => [...xs].sort((a, b) => a - b);
+
+/** Linear-interpolated quantile (R-7, as lib/melodies.ts spread) of sorted values, u in 0..1. */
+function quantileAt(sorted: readonly number[], u: number): number {
+  const pos = (sorted.length - 1) * within(u, 0, 1);
+  const a = Math.floor(pos);
+  const b = Math.ceil(pos);
+  return sorted[a] + (sorted[b] - sorted[a]) * (pos - a);
+}
+function bandOf(k: HookStat, values: number[], fixed?: [number, number]): HookBand {
+  const s = spread(values)!;
+  const [dlo, dhi] = HOOK_DOMAIN[k];
+  const [lo, hi] = fixed ?? [pct(Math.max(dlo, s.q1 - HOOK_WIDEN * s.iqr)), pct(Math.min(dhi, s.q3 + HOOK_WIDEN * s.iqr))];
+  return { n: fixed ? 0 : s.n, median: s.median, q1: s.q1, q3: s.q3, lo, hi, values: sortNum(values) };
+}
+
+/** Spec 03's fixed hook numbers, for when there is no bank to learn from. Its checks measure A (bars 1-2). */
+function spec03Envelope(why: string): HookEnvelope {
+  return {
+    source: "spec-03", n: 0, filter: `spec 03's fixed numbers - ${why}`,
+    stats: {
+      span: bandOf("span", [2, 3, 4, 5], [0, 5]), // A: <= 5 semitones
+      pitchClasses: bandOf("pitchClasses", [2, 3], [1, 3]), // A: <= 3 pitch classes
+      repeatRatio: bandOf("repeatRatio", [0.35, 0.6], [0.3, 1]),
+      on8: bandOf("on8", [0.92, 1], [0.9, 1]),
+      entry: bandOf("entry", [0.5, 1], [0.5, 1]), // never the downbeat
+      chordToneRatio: bandOf("chordToneRatio", [1], [0, 1]), // no tensions: held notes are chord tones or 7ths/9ths
+      onsetsPerBar: bandOf("onsetsPerBar", [2.5, 3.5], [2, 4.5]),
+    },
+  };
+}
+
+const envelopes = new Map<string, HookEnvelope>();
+/** The hook envelope for a style (its genre's hooks, else all hooks, else spec 03), cached per (dir, style). */
+export function hookEnvelope(style?: string, dir = MELODIES_DIR): HookEnvelope {
+  const k = `${dir}\n${style ?? ""}`;
+  let env = envelopes.get(k);
+  if (!env) envelopes.set(k, (env = buildHookEnvelope(style, dir)));
+  return env;
+}
+function buildHookEnvelope(style: string | undefined, dir: string): HookEnvelope {
+  let ms: Melody[];
+  try {
+    ms = loadMelodies(dir);
+  } catch (e) {
+    return spec03Envelope(`the bank does not load (${(e as Error).message})`);
+  }
+  const hooks = ms.filter((m) => m.role === "hook");
+  const words = style ? (STYLE_GENRES[style] ?? [style]) : [];
+  const own = hooks.filter((m) => m.genre.some((g) => words.includes(g.toLowerCase())));
+  const pick = own.length >= HOOK_MIN_MATCHES ? own : hooks;
+  if (pick.length < HOOK_MIN_MATCHES) return spec03Envelope(`${hooks.length} hook(s) in the bank, fewer than ${HOOK_MIN_MATCHES}`);
+  const st = pick.map(melodyStats);
+  const fallback = spec03Envelope("");
+  const stats = Object.fromEntries(
+    HOOK_STATS.map((k) => {
+      const vs = st.map((s) => s[k]).filter((v): v is number => v !== null);
+      return [k, vs.length ? bandOf(k, vs) : fallback.stats[k]];
+    }),
+  ) as Record<HookStat, HookBand>;
+  return { source: "bank", n: pick.length, filter: pick === own ? `${pick.length} ${style} hooks (${words.join("|")})` : `all ${pick.length} hooks`, stats };
+}
+
+/** What the hook writer aims for, drawn per seed: each stat from the envelope's own distribution, clamped
+ *  to its band. Whole numbers for span and pitch classes; the entry on the 8th grid, at most beat 2. */
+export interface HookTargets { span: number; pitchClasses: number; repeatRatio: number; on8: number; entry: number; chordToneRatio: number; onsetsPerBar: number }
+export function hookTargets(env: HookEnvelope, seed: number): HookTargets {
+  const r = makeRng(mix(seed, "hook:targets"));
+  const t = {} as HookTargets;
+  for (const k of HOOK_STATS) {
+    const b = env.stats[k];
+    let v = within(quantileAt(b.values, r.next()), b.lo, b.hi);
+    if (k === "span" || k === "pitchClasses") v = within(Math.round(v), Math.ceil(b.lo - EPS), Math.floor(b.hi + EPS));
+    if (k === "entry") v = within(Math.round(v * 2) / 2, Math.ceil(b.lo * 2 - EPS) / 2, Math.min(2, Math.floor(b.hi * 2 + EPS) / 2));
+    t[k] = pct(v);
+  }
+  return t;
+}
+
+/** The tensions a held hook note may sit on besides a chord tone: the 9th, the 11th (the #11 over a major
+ *  3rd) and the 6th over the chord - each only when the key's local scale has it and the chord does not.
+ *  Never a b9 or a b6, and never a chromatic note. */
+export function tensionPcs(c: Chord, scale: number[]): number[] {
+  const sc = localScale(scale, c);
+  const major3 = c.pcs.includes(mod12(c.root + 4)) && !c.pcs.includes(mod12(c.root + 3));
+  return [2, major3 ? 6 : 5, 9].map((iv) => mod12(c.root + iv)).filter((pc) => sc.includes(pc) && !c.pcs.includes(pc));
+}
+
+/** melodyStats (lib/melodies.ts) of notes written in `key` over `chords` - the bank's own measure, so a
+ *  generated hook and a real one are scored the same way. Onsets are quantised to 16ths first. */
+export function hookStats(notes: Note[], o: { bars: number; key?: Key; chords?: Chord[] }): MelodyStats | null {
+  if (!notes.length) return null;
+  const tonic = o.key?.tonic ?? 0;
+  const chords: MelChord[] | undefined = o.chords
+    ? chordTimeline(o.chords, o.bars * 4).map((s) => ({ root_st: mod12(s.chord.root - tonic), quality: s.chord.quality, start: s.start, len: s.end - s.start }))
+    : undefined;
+  const mel = { role: "hook", bars: o.bars, notes: notes.map((n) => ({ st: n.pitch - 60 - tonic, start: q16(n.time) / 4, len: n.duration })), chords };
+  return melodyStats(mel as unknown as Melody);
+}
+
+// ---- Hook
+//
+// One 2-bar cell per seed, in the A A' A A'' form: a motif bar (the anchor struck 1-3 times from the entry,
+// then departures by step, skip or the odd leap) and an answer bar running into a held landing, then space.
+// The motif bar follows the plan (turn: the first departures go the other way; ans: no peak); the answer
+// bar follows the unit (A' lands on a new tone; A'' cuts the landing and anticipates the next downbeat at
+// 3.75, sustained across it). Held notes (>= 0.5 beat) are chord tones or 9th/11th/6th tensions; a
+// passing or neighbour tone that is neither stays short. Over moving harmony the anchor stays while it is
+// held, else moves to the nearest chord tone.
+//
+// The rhythm, contour and anchor come from the targets (hookTargets). HOOK_CANDIDATES cells are drawn per
+// seed and the one that passes checkPart and sits closest to the targets is kept - deterministic per seed.
+
+interface HEv { t: number; d: number; step: number; kind: "anchor" | "dep" | "land" | "ant"; j: number } // j: index in the cell (-1: added)
+/** A realized hook note. ct: held (>= 0.5 beat) on a chord tone; alt: a held departure that could sit a step
+ *  away on the other kind of held tone (a tension for a chord tone, a chord tone for a tension). */
+type HN = Note & { kind: HEv["kind"]; j: number; ct?: boolean; alt: number; cut?: boolean }; // cut: shortened, not held
+export const HOOK_CANDIDATES = 48;
+
+/** 8th positions a..b inclusive. */
+const eighths = (a: number, b: number) => range(Math.max(0, Math.round((b - a) * 2) + 1)).map((k) => a + k * 0.5);
+function pickSome<T>(r: Rng, xs: readonly T[], k: number): T[] {
+  const pool = [...xs];
+  const out: T[] = [];
+  while (out.length < k && pool.length) out.push(pool.splice(r.int(pool.length), 1)[0]);
+  return out;
+}
 
 function nearestAllowed(p: number, allowed: Set<number>, lo: number, hi: number, not?: number): number {
   for (let d = 0; d <= 12; d++)
@@ -797,145 +947,230 @@ function nearestAllowed(p: number, allowed: Set<number>, lo: number, hi: number,
   return p;
 }
 
-function writeHook(h: Harm, o: { bars: number; seed: number; reg: [number, number]; interplay: Interplay; section?: Section }, roles: Role[], bassNotes: Note[]) {
-  const r = makeRng(mix(o.seed, "hook"));
-  const [lo, hi] = o.reg;
-  let motif = [...r.pick(MOTIFS)];
-  const bassOn = new Set(bassNotes.map((n) => q16(n.time)));
-  // Entry at 0.5 or 1.0, never the downbeat. 0.75 (the Kammy entry) is left out: one 16th in a
-  // motif that plays every other bar alone breaks the >= 90%-on-8ths check.
-  const motifBars = range(o.bars).filter((b) => b % 2 === 0);
-  const occupied = (t: number) => o.interplay === "hocket" && motifBars.some((b) => bassOn.has(q16(b * 4 + t)));
-  const entries = [0.5, 1, 1.5].filter((e) => !occupied(e));
-  const entry = entries.includes(0.5) && entries.includes(1) ? r.pick([0.5, 1]) : (entries[0] ?? 0.5);
-  const free = range(8).map((k) => entry + k * 0.5).filter((t) => t <= 3.5 && !occupied(t));
-  // a hocket against a busy bass leaves fewer 8ths: drop repeated anchors first, then the return, never the peak
-  // order: the return, the anchor after the peak (the next landing returns instead), anchors past two, the peak
-  while (motif.length > Math.max(2, free.length)) {
-    const peakAt = motif.reduce((b, x, i) => (Math.abs(x) > Math.abs(motif[b]) ? i : b), 0);
-    const ret = motif.findIndex((x, i) => x !== 0 && i !== peakAt);
-    const after = motif.findIndex((x, i) => x === 0 && i > peakAt);
-    const extra = motif.findIndex((x, i) => x === 0 && i >= 2 && i < peakAt);
-    motif.splice(ret >= 0 ? ret : after >= 0 ? after : extra >= 0 ? extra : peakAt, 1);
+/** The cell: unit-relative beats 0-8, scale steps from the anchor. `free` says which 8ths may sound. */
+function hookCell(r: Rng, tg: HookTargets, free: (t: number) => boolean, env: HookEnvelope): { ev: HEv[]; entry: number } {
+  // the entry: the target, else the nearest free 8th inside the band, else the nearest free 8th
+  const all = eighths(0, 3.5).filter(free);
+  const eb = env.stats.entry;
+  const inBand = all.filter((t) => t >= eb.lo - EPS && t <= eb.hi + EPS);
+  const entry = [...(inBand.length ? inBand : all)].sort((a, b) => Math.abs(a - tg.entry) - Math.abs(b - tg.entry) || a - b)[0] ?? tg.entry;
+  // onsets in the cell (2 bars), inside the band once the A'' anticipation adds its one per 8 bars
+  const ob = env.stats.onsetsPerBar;
+  const want = within(Math.round(2 * tg.onsetsPerBar + r.next() - 0.5), Math.max(4, Math.ceil(2 * ob.lo - EPS)), Math.max(4, Math.floor(2 * ob.hi - 0.25 + EPS)));
+  // the landing, held 1-1.5 beats; an entry on the downbeat keeps half a beat of air before the next unit
+  const lands = (entry === 0 ? [6, 6.5] : [6, 6.5, 7]).filter(free);
+  const land = lands.length ? r.pick(lands) : eighths(5, 7).filter(free).pop() ?? 7;
+  const landEnd = Math.min(land + r.pick([1, 1.5]), entry === 0 ? 7.5 : 8);
+  const s1 = eighths(entry, 3.5).filter(free);
+  const s2 = eighths(4, land - 0.5).filter(free);
+  const k1 = s1.length ? within(Math.round(want * (0.45 + 0.25 * r.next())), Math.min(3, s1.length), s1.length) : 0;
+  const k2 = within(want - 1 - k1, 0, s2.length);
+  const head = s1.length ? [s1[0], ...pickSome(r, s1.slice(1), k1 - 1)] : [];
+  const tail = r.chance(0.5) ? s2.slice(s2.length - k2) : pickSome(r, s2, k2);
+  const ts = [...head, ...tail, land].sort((a, b) => a - b);
+  // off the 8th grid, no more often than keeps the part at its 8ths target (the A'' anticipation is one more):
+  // a note pushed a 16th late, or a 16th pair into the next 8th that takes another note's place
+  const offs = Math.max(0, Math.floor((1 - tg.on8) * ts.length - 0.25 + EPS));
+  for (let i = 0; i < offs; i++) {
+    const c = ts.filter((t, k) => k > 0 && t !== land && Number.isInteger(t * 2) && t + 0.25 < land && free(t + 0.25) && !ts.includes(t + 0.25));
+    if (!c.length) break;
+    const t = r.pick(c);
+    const spare = ts.filter((x, k) => k > 0 && x !== land && x !== t && x !== t + 0.5 && Number.isInteger(x * 2));
+    if (ts.includes(t + 0.5) && spare.length && r.chance(0.5)) {
+      ts.splice(ts.indexOf(r.pick(spare)), 1);
+      ts.push(t + 0.25);
+    } else ts[ts.indexOf(t)] = t + 0.25;
+    ts.sort((a, b) => a - b);
   }
-  let slots = free.slice(0, motif.length);
-  if (free.length > motif.length && r.chance(0.6)) {
-    // one breath inside the cell
-    const at = 1 + r.int(motif.length - 1);
-    slots = [...free.slice(0, at), ...free.slice(at + 1, motif.length + 1)];
-  }
-  const lastLong = r.chance(0.5);
-  const spaceBars = range(o.bars).filter((b) => b % 2 === 1);
-  const landFree = [0.5, 1, 1.5, 2].filter((t) => !(o.interplay === "hocket" && spaceBars.some((b) => bassOn.has(q16(b * 4 + t)))));
-  const landAt = landFree.includes(0.5) && landFree.includes(1) ? r.pick([0.5, 1]) : (landFree[0] ?? 0.5);
-  const ch0 = chordAt(h.chords, entry);
-  // The anchor: a tone of bar 1's chord, preferring one that stays a chord tone or 7th/9th over the
-  // later motif bars (bar 5 above all) and whose leap, if the motif has one, lands on a chord tone
-  // there too - a repeated pitch over moving harmony (Winny) keeps the motif the same motif.
-  const leap = motif.find((x) => Math.abs(x) >= 2);
-  const holds = (p: number, b: number) => {
-    const t = b * 4 + entry;
-    const ch = chordAt(h.chords, t);
-    if (!allowedPcs(ch, h.scale).has(mod12(p))) return false;
-    if (leap === undefined) return true;
-    return allowedPcs(chordAt(h.chords, b * 4 + slotsTime(leap)), h.scale).has(mod12(stepFrom(p, leap, localScale(h.scale, ch))));
-  };
-  function slotsTime(step: number) {
-    return slots[Math.max(0, motif.indexOf(step))] ?? entry;
-  }
-  const cands = range(hi - lo + 1).map((k) => lo + k).filter((p) => p >= lo + 2 && p <= hi - 4 && ch0.pcs.includes(mod12(p)));
-  const score = (p: number) => (holds(p, 4) ? 8 : 0) + motifBars.filter((b) => holds(p, b)).length + (mod12(p) === ch0.root ? 0 : 0.5);
-  const bestScore = Math.max(...cands.map(score));
-  const top = cands.filter((p) => score(p) >= bestScore - 0.5);
-  const home = top.length ? r.pick(top) : nearestAllowed(Math.round((lo + hi) / 2), new Set(ch0.pcs), lo, hi);
-  let anchor = home;
-  type HN = Note & { kind: "anchor" | "dep" | "land" };
-  const out: HN[] = [];
-  const allowedAt = (t: number) => allowedPcs(chordAt(h.chords, t), h.scale);
-  let depPitch = anchor;
-  let cellPitches: number[] = [anchor]; // the last motif bar's pitches: a landing stays inside their 5-semitone window
-  const landing = (al: Set<number>, near: number, not?: number) => {
-    const wlo = Math.max(lo, Math.max(...cellPitches) - 5);
-    const whi = Math.min(hi, Math.min(...cellPitches) + 5);
-    const inWin = range(whi - wlo + 1).map((k) => wlo + k).filter((p) => al.has(mod12(p)) && p !== not);
-    const own = inWin.filter((p) => cellPitches.some((c) => mod12(c) === mod12(p)));
-    const pool = own.length ? own : inWin;
-    return pool.length ? pool.reduce((b, p) => (Math.abs(p - near) < Math.abs(b - near) ? p : b)) : nearestAllowed(near, al, lo, hi, not);
-  };
-  roles.forEach((role, bar) => {
-    const b0 = bar * 4;
-    const motifBar = bar % 2 === 0 && !(role === "end" && bar === o.bars - 1 && o.bars % 2 === 0);
-    if (motifBar) {
-      // back to the home anchor whenever it is allowed again, else the nearest chord tone to it
-      anchor = allowedAt(b0 + entry).has(mod12(home)) ? home : nearestAllowed(home, new Set(chordAt(h.chords, b0 + entry).pcs), lo, hi);
-      const notes: HN[] = motif.map((step, k) => {
-        const t = b0 + slots[k];
-        const ch = chordAt(h.chords, t);
-        const al = allowedPcs(ch, h.scale);
-        let p = step === 0 ? anchor : stepFrom(anchor, step, localScale(h.scale, ch));
-        if (step === 0 && !al.has(mod12(p))) p = nearestAllowed(p, new Set(ch.pcs), lo, hi);
-        if (Math.abs(step) >= 2 && !al.has(mod12(p))) p = stepFrom(anchor, Math.sign(step), localScale(h.scale, ch)); // a leap must land on a chord tone
-        const isLast = k === motif.length - 1;
-        let dur = isLast && lastLong && slots[k] + 1 <= 4 ? 1 : 0.5;
-        if (!al.has(mod12(p))) dur = 0.375; // a non-chord tone only passes or neighbours
-        return { pitch: p, time: t, duration: dur, velocity: step === 0 ? 85 : 90, kind: step === 0 ? "anchor" : "dep" };
-      });
-      const peak = notes.reduce((a, n) => (n.pitch > a.pitch ? n : a), notes[0]);
-      if (peak.kind === "dep") peak.velocity = 100;
-      const dep = notes.find((n) => n.kind === "dep");
-      if (dep) depPitch = dep.pitch;
-      cellPitches = notes.map((n) => n.pitch);
-      if (role === "turn") {
-        // the departure goes the other way (<= 2 notes change); the anchor repeats stay
-        notes.forEach((n, k) => {
-          if (motif[k] === 0) return;
-          const ch = chordAt(h.chords, n.time);
-          let p = stepFrom(anchor, -motif[k], localScale(h.scale, ch));
-          if (Math.abs(motif[k]) >= 2 && !allowedPcs(ch, h.scale).has(mod12(p))) p = stepFrom(anchor, -Math.sign(motif[k]), localScale(h.scale, ch));
-          // out of the register: the nearest allowed tone inside it (clamping would land off the scale)
-          n.pitch = p >= lo && p <= hi ? p : nearestAllowed(p, allowedPcs(ch, h.scale), lo, hi, anchor);
-          n.duration = allowedPcs(ch, h.scale).has(mod12(n.pitch)) ? Math.max(n.duration, 0.5) : 0.375;
-        });
-      }
-      if (role === "ans" && notes.length > 2) notes.splice(notes.indexOf(peak), 1); // the answer: no peak, just the anchor
-      if (role === "end") notes.pop();
-      out.push(...notes);
-      if (role === "end") out.push(anticipation(bar));
-      return;
-    }
-    // the space bar, by 2-bar unit: A = a held landing, A' = a new landing tone, A'' = the anticipation
-    // of bar 9 (the spec's fixed hook form; the last bar is always A'')
-    const at = b0 + landAt;
-    const al = allowedAt(at);
-    const land = al.has(mod12(anchor)) ? anchor : landing(al, anchor);
-    const unit = Math.floor(bar / 2) % 4;
-    const kind = bar === o.bars - 1 || unit === 3 ? "A''" : unit === 1 ? "A'" : "A";
-    if (kind === "A'") {
-      const alt = [depPitch, ...motif.map((s) => stepFrom(anchor, s, localScale(h.scale, chordAt(h.chords, at))))].find((p) => p !== land && al.has(mod12(p)) && p >= lo && p <= hi);
-      out.push({ pitch: alt ?? landing(al, land + 2, land), time: at, duration: 1.5, velocity: 95, kind: "land" });
-    } else if (kind === "A''") {
-      const strict = new Set(chordAt(h.chords, at).pcs);
-      out.push({ pitch: strict.has(mod12(land)) ? land : nearestAllowed(land, strict, lo, hi), time: at, duration: 0.5, velocity: 90, kind: "land" }, anticipation(bar));
-    } else out.push({ pitch: land, time: at, duration: 1.5, velocity: 95, kind: "land" });
+  const d = ts.map((t, k) => {
+    if (t === land) return landEnd - land;
+    const gap = ts[k + 1] - t;
+    if (!Number.isInteger(t * 2) || gap < 0.5 - EPS) return Math.min(gap, 0.25);
+    return gap >= 1 - EPS && r.chance(0.4) ? Math.min(gap, 1) : 0.5;
   });
-  function anticipation(bar: number): HN {
-    // anticipate the next downbeat at 3.75 and sustain across it (Delilah); a tone of the chord it lands in
-    const next = chordAt(h.chords, (bar + 1) * 4);
-    const here = allowedAt(bar * 4 + 3.75);
-    const tones = range(hi - lo + 1).map((k) => lo + k).filter((p) => next.pcs.includes(mod12(p)));
-    tones.sort((a, b) => Math.abs(a - anchor) - Math.abs(b - anchor) || (here.has(mod12(b)) ? 1 : 0) - (here.has(mod12(a)) ? 1 : 0));
-    return { pitch: tones[0] ?? anchor, time: bar * 4 + 3.75, duration: 1.25, velocity: 95, kind: "land" };
+  // contour: the anchor struck, a walk to one extreme and the other (their distance ~ the span target),
+  // repeated notes on the way as the repeat target asks, then the landing near the anchor. The walk keeps to
+  // a pitch set of about the pitch-class target - a wide span with few pitch classes skips degrees, as the
+  // real hooks do.
+  const n = ts.length;
+  const R = within(Math.round(tg.span / (1.55 + 0.35 * r.next())), 1, 7); // ~1.7 semitones a scale step
+  const up = r.int(R + 1);
+  const [lo, hi] = [up - R, up];
+  const ends = [...new Set([0, lo, hi])];
+  const inner = range(R + 1).map((k) => lo + k).filter((x) => !ends.includes(x));
+  const set = sortNum([...ends, ...pickSome(r, inner, within(tg.pitchClasses - r.int(2), 2, R + 1) - ends.length)]);
+  const reps = Math.max(0, Math.round(tg.repeatRatio * n) - r.int(3));
+  const strikes = within(1 + reps - r.int(2), 1, 3);
+  let budget = Math.max(0, reps - (strikes - 1));
+  const extremes = [hi, lo].filter((x) => x !== 0).map((x) => set.indexOf(x));
+  if (extremes.length === 2 && r.chance(0.5)) extremes.reverse();
+  const near0 = set.filter((x) => x !== 0 && Math.abs(x) <= 2);
+  const landStep = r.chance(0.4) || !near0.length ? 0 : r.pick(near0);
+  const goals = [...extremes, set.indexOf(landStep)];
+  const steps: number[] = [];
+  let cur = set.indexOf(0); // an index into the pitch set
+  let g = 0;
+  for (let i = 0; i < n; i++) {
+    if (i === n - 1) steps.push(landStep);
+    else if (i < strikes) steps.push(0);
+    else {
+      while (g < goals.length - 1 && cur === goals[g]) g++;
+      const dist = goals[g] - cur;
+      if (budget > 0 && r.chance(Math.min(0.85, budget / (n - 1 - i)))) budget--;
+      else if (dist === 0) cur = cur >= set.length - 1 ? cur - 1 : cur <= 0 ? cur + 1 : cur + r.pick([1, -1]);
+      else cur += Math.abs(dist) >= 3 && r.chance(0.2) ? dist : Math.sign(dist) * Math.min(Math.abs(dist), r.chance(0.2) ? 2 : 1);
+      steps.push(set[cur]);
+    }
   }
-  let notes: Note[] = out.map(({ kind: _k, ...n }) => n);
-  if (o.interplay === "hocket") {
+  const ev = ts.map((t, i): HEv => ({ t, d: d[i], step: steps[i], kind: i === n - 1 ? "land" : i < strikes ? "anchor" : "dep", j: i }));
+  return { ev, entry };
+}
+
+function writeHook(h: Harm, o: { bars: number; seed: number; reg: [number, number]; interplay: Interplay; env: HookEnvelope }, roles: Role[], bassNotes: Note[]) {
+  const [lo, hi] = o.reg;
+  const { env } = o;
+  const bank = env.source === "bank";
+  const tg = hookTargets(env, o.seed);
+  const bassOn = new Set(bassNotes.map((n) => q16(n.time)));
+  const units = Math.ceil(o.bars / 2);
+  // an 8th is free when the bass does not play it in bars 1-2 or 5-6 (hocket; the bass's own variations
+  // elsewhere are dodged note by note afterwards) - and, under spec 03, when it is not a downbeat
+  const free = (t: number) =>
+    !(!bank && Math.abs(t % 4) < EPS) && !(o.interplay === "hocket" && [0, 2].some((u) => u < units && bassOn.has(q16(u * 8 + t))));
+  const tensions = (ch: Chord) => (bank ? tensionPcs(ch, h.scale) : [...allowedPcs(ch, h.scale)]);
+  const held = (p: number, ch: Chord) => ch.pcs.includes(mod12(p)) || tensions(ch).includes(mod12(p));
+  const inReg = range(hi - lo + 1).map((k) => lo + k);
+
+  /** The home anchor: a held tone of the entry's chord, preferring one that stays held where the later
+   *  units enter (bar 5 above all) and leaves room in the register for the cell's contour. */
+  function pickHome(r: Rng, ev: HEv[], entry: number): number {
+    const ch0 = chordAt(h.chords, entry);
+    const sc0 = localScale(h.scale, ch0);
+    const [sLo, sHi] = [Math.min(...ev.map((e) => e.step)), Math.max(...ev.map((e) => e.step))];
+    const cands = inReg.filter((p) => held(p, ch0));
+    const fits = cands.filter((p) => stepFrom(p, sLo, sc0) >= lo && stepFrom(p, sHi, sc0) <= hi);
+    const roomy = fits.length ? fits : cands;
+    const at5 = chordAt(h.chords, 16 + entry);
+    const pool = units > 2 && roomy.some((p) => held(p, at5)) ? roomy.filter((p) => held(p, at5)) : roomy; // bar 5 restates bar 1
+    if (!pool.length) return nearestAllowed(Math.round((lo + hi) / 2), new Set(ch0.pcs), lo, hi);
+    // half the candidates favour an anchor that is a tension somewhere (Winny's tonic over the bII): the
+    // chord-tone share of held notes falls with it
+    const tn = r.chance(0.5) ? 1.4 : 0.6;
+    const score = (p: number) =>
+      range(units).reduce((s, u) => {
+        const ch = chordAt(h.chords, u * 8 + entry);
+        return s + (u === 2 ? 2 : 1) * (ch.pcs.includes(mod12(p)) ? 1 : held(p, ch) ? tn : 0);
+      }, 0.2);
+    return r.weighted(pool.map((p) => [p, score(p)] as const));
+  }
+
+  /** A tone of `pcs` near `want` (within a 4th), preferring a pitch class the hook already uses. */
+  function toneNear(want: number, pcs: number[], used: Set<number>, not?: number): number {
+    const c = inReg.filter((p) => pcs.includes(mod12(p)) && p !== not && Math.abs(p - want) <= 5);
+    const own = c.filter((p) => used.has(mod12(p)));
+    const pool = own.length ? own : c;
+    return pool.length ? pool.reduce((b, p) => (Math.abs(p - want) < Math.abs(b - want) ? p : b)) : nearestAllowed(want, new Set(pcs), lo, hi, not);
+  }
+  /** The anticipation of the next downbeat: a tone of the chord it lands in, held here if it can be. */
+  function anticipation(t: number, anchor: number, used: Set<number>): number {
+    const next = chordAt(h.chords, (Math.floor(t / 4 + EPS) + 1) * 4);
+    const here = chordAt(h.chords, t);
+    const both = next.pcs.filter((pc) => held(pc, here));
+    return toneNear(anchor, both.length ? both : next.pcs, used);
+  }
+
+  /** The cell over every unit's chords. Departures in `lean` that land on a held chord tone move a step to a
+   *  tension; those in `resolve` that land on a held tension move a step to a chord tone; those in `short`
+   *  are played short in every unit (one articulation per position, so the repeats stay the same figure). */
+  function realize(cell: HEv[], entry: number, home: number, lean: ReadonlySet<number>, resolve: ReadonlySet<number>, short: ReadonlySet<number>): HN[] {
+    const out: HN[] = [];
+    const sLo = Math.min(...cell.map((e) => e.step));
+    const sHi = Math.max(...cell.map((e) => e.step));
+    for (let u = 0; u < units; u++) {
+      const b0 = u * 8;
+      const mBar = 2 * u;
+      const aBar = mBar + 1;
+      const hasAnswer = aBar < o.bars;
+      let evs = cell.map((e) => ({ ...e })).filter((e) => hasAnswer || e.t < 4);
+      const motifDeps = evs.filter((e) => e.t < 4 && e.kind === "dep");
+      // the turn: the first departures go the other way, inside the cell's own range
+      if (roles[mBar] === "turn")
+        motifDeps.slice(0, 2).forEach((e) => {
+          const s = within(-e.step, sLo, sHi);
+          e.step = s !== e.step ? s : e.step > sLo ? e.step - 1 : e.step + 1;
+        });
+      if (roles[mBar] === "ans" && evs.filter((e) => e.t < 4).length > 2 && motifDeps.length) {
+        const peak = motifDeps.reduce((a, b) => (Math.abs(b.step) > Math.abs(a.step) ? b : a)); // the answer: no peak
+        evs = evs.filter((e) => e !== peak);
+      }
+      const kind = !hasAnswer ? "motif" : aBar === o.bars - 1 || u % 4 === 3 ? "A''" : u % 4 === 1 ? "A'" : "A";
+      if (!hasAnswer && roles[mBar] === "end") {
+        evs.pop();
+        evs.push({ t: 3.75, d: 1.25, step: 0, kind: "ant", j: -1 });
+      }
+      if (kind === "A''") {
+        const L = evs.find((e) => e.kind === "land");
+        if (L) L.d = Math.min(L.d, 0.5);
+        evs.push({ t: 7.75, d: 1.25, step: 0, kind: "ant", j: -1 });
+      }
+      const chE = chordAt(h.chords, b0 + entry);
+      const anchor = held(home, chE) ? home : nearestAllowed(home, new Set(chE.pcs), lo, hi);
+      const notes: HN[] = [];
+      let prevStep = 0;
+      for (const e of evs) {
+        const t = b0 + e.t;
+        const ch = chordAt(h.chords, t);
+        const sc = localScale(h.scale, ch);
+        let p: number;
+        let d = e.kind === "dep" && short.has(e.j) ? Math.min(e.d, 0.375) : e.d;
+        let alt = 0;
+        let cut = false;
+        const used = new Set([...out, ...notes].map((x) => mod12(x.pitch)));
+        if (e.kind === "ant") p = anticipation(t, anchor, used);
+        else if (e.kind === "land") {
+          // a chord tone; A' lands on a different one than A would
+          const want = stepFrom(anchor, e.step, sc);
+          const pA = toneNear(want, ch.pcs, used);
+          p = kind === "A'" ? toneNear(want, ch.pcs, used, pA) : pA;
+        } else if (e.kind === "anchor") p = held(anchor, ch) ? anchor : nearestAllowed(anchor, new Set(ch.pcs), lo, hi);
+        else {
+          p = stepFrom(anchor, e.step, sc);
+          if (p < lo || p > hi) p = nearestAllowed(p, new Set(sc), lo, hi);
+          // a step away the way the line was going, else the other way
+          const dir = Math.sign(e.step - prevStep) || 1;
+          const near = (pcs: number[], from: number) => [dir, 2 * dir, -dir, -2 * dir].map((x) => from + x).find((x) => x >= lo && x <= hi && pcs.includes(mod12(x)));
+          if (d >= 0.5 - EPS && !held(p, ch)) {
+            if (Math.abs(e.step - prevStep) >= 2) p = nearestAllowed(p, new Set(ch.pcs), lo, hi); // a leap lands on a chord tone
+            else d = 0.375; // a passing or neighbour tone stays short
+            cut = d < 0.5;
+          } else if (d >= 0.5 - EPS && ch.pcs.includes(mod12(p))) {
+            const q = near(tensions(ch), p); // lean onto a 9th/11th/6th
+            alt = q === undefined ? 0 : q - p;
+            if (lean.has(e.j)) p += alt;
+          } else if (d >= 0.5 - EPS) {
+            const q = near(ch.pcs, p); // resolve the tension
+            alt = q === undefined ? 0 : q - p;
+            if (resolve.has(e.j)) p += alt;
+          }
+        }
+        prevStep = e.step;
+        const vel = e.kind === "anchor" ? 85 : e.kind === "dep" ? 90 : 95;
+        notes.push({ pitch: p, time: t, duration: d, velocity: vel, kind: e.kind, j: e.j, ct: d >= 0.5 - EPS && ch.pcs.includes(mod12(p)), alt, cut });
+      }
+      const deps = notes.filter((x) => x.kind === "dep" && x.time < b0 + 4);
+      const peak = deps.reduce<HN | undefined>((a, x) => (!a || x.pitch > a.pitch ? x : a), undefined);
+      if (peak) peak.velocity = 100;
+      out.push(...notes);
+    }
+    if (o.interplay !== "hocket") return out;
     // never an onset shared with the bass: slide to a free neighbouring 8th, else drop it
-    const taken = new Set(notes.map((n) => q16(n.time)));
-    notes = notes.flatMap((n) => {
+    const taken = new Set(out.map((n) => q16(n.time)));
+    return out.flatMap((n) => {
       if (!bassOn.has(q16(n.time))) return [n];
-      const b0 = Math.floor(n.time / 4 + EPS) * 4;
-      for (const dt of n.time - b0 > 3.6 ? [-0.25, -0.75] : [0.5, -0.5, 1, -1]) {
-        const t = n.time + dt; // moves stay on the 8th grid (the 3.75 anticipation steps back onto it)
-        if (t - b0 >= 0.5 - EPS && t - b0 <= 3.5 + EPS && !bassOn.has(q16(t)) && !taken.has(q16(t))) {
+      const bar0 = Math.floor(n.time / 4 + EPS) * 4;
+      for (const dt of n.time - bar0 > 3.6 ? [-0.25, -0.75] : [0.5, -0.5, 1, -1]) {
+        const t = n.time + dt;
+        if (t - bar0 >= (bank ? 0 : 0.5) - EPS && t - bar0 <= 3.5 + EPS && !bassOn.has(q16(t)) && !taken.has(q16(t))) {
           taken.delete(q16(n.time));
           taken.add(q16(t));
           return [{ ...n, time: t }];
@@ -944,7 +1179,50 @@ function writeHook(h: Harm, o: { bars: number; seed: number; reg: [number, numbe
       return [];
     });
   }
-  return { notes: humaniseBy(notes, mix(o.seed, "humanise"), "hook", 3, 0.004).sort(byTime), motif };
+
+  const ctx: CheckCtx = { bars: o.bars, plan: roles, chords: h.chords, key: h.key, bassNotes, interplay: o.interplay, hookRegister: o.reg, hookEnvelope: env };
+  const distance = (s: PartReport["stats"]) =>
+    HOOK_STATS.reduce((sum, k) => {
+      const v = s?.[k];
+      if (v === null || v === undefined) return sum;
+      const b = env.stats[k];
+      return sum + (k === "entry" ? 0.5 : 1) * (Math.abs(v - tg[k]) / Math.max(b.hi - b.lo, 0.05));
+    }, 0);
+  let best: { notes: Note[]; score: number } | undefined;
+  for (let i = 0; i < HOOK_CANDIDATES; i++) {
+    const r = makeRng(mix(o.seed, `hook:${i}`));
+    const { ev, entry } = hookCell(r, tg, free, env);
+    const home = pickHome(r, ev, entry);
+    // the chord-tone share of held notes, toward its target: lean departures onto tensions, or resolve
+    // them, one cell position at a time (every unit moves together, so the form holds)
+    const first = realize(ev, entry, home, new Set(), new Set(), new Set());
+    const short = new Set(first.filter((n) => n.cut).map((n) => n.j));
+    const base = short.size ? realize(ev, entry, home, new Set(), new Set(), short) : first;
+    const heldNotes = base.filter((n) => n.duration >= 0.5 - EPS);
+    let need = heldNotes.filter((n) => n.ct).length - Math.round(tg.chordToneRatio * heldNotes.length);
+    const lean = new Set<number>();
+    const resolve = new Set<number>();
+    const at = (j: number, u: number) => base.find((n) => n.j === j && Math.floor(n.time / 8 + EPS) === u);
+    // bar 5 restates bar 1 (>= 80% of its notes): at most one motif-bar position may move in one and not the other
+    let slack = Math.floor(0.2 * ev.filter((e) => e.t < 4).length);
+    for (const j of pickSome(r, [...new Set(ev.filter((e) => e.kind === "dep").map((e) => e.j))], ev.length)) {
+      if (need === 0) break;
+      const movable = base.filter((n) => n.j === j && n.alt && n.ct === need > 0).length;
+      if (!movable || movable > Math.abs(need) + 1) continue;
+      const [b1, b5] = [at(j, 0), at(j, 2)];
+      const differs = !!b1 && !!b5 && b1.time < 4 && (b1.alt !== b5.alt || b1.ct !== b5.ct);
+      if (differs && slack-- <= 0) continue;
+      (need > 0 ? lean : resolve).add(j);
+      need -= Math.sign(need) * movable;
+    }
+    const notes: Note[] = (lean.size || resolve.size ? realize(ev, entry, home, lean, resolve, short) : base)
+      .sort(byTime)
+      .map(({ kind: _k, j: _j, ct: _c, alt: _a, cut: _x, ...n }) => n);
+    const rep = checkPart("hook", notes, ctx);
+    const score = rep.checks.filter((c) => !c.pass).length * 100 + distance(rep.stats);
+    if (!best || score < best.score - 1e-9) best = { notes, score };
+  }
+  return { notes: humaniseBy(best!.notes, mix(o.seed, "humanise"), "hook", 3, 0.004).sort(byTime), targets: tg };
 }
 
 // ---- writePart
@@ -964,6 +1242,7 @@ export interface WriteOpts {
   plan?: Role[];
   planSeed?: number;
   ending?: Ending;
+  hookEnvelope?: HookEnvelope;
 }
 export interface WriteResult {
   notes: Note[];
@@ -1033,8 +1312,15 @@ export function writePart(style: string, part: Part, opts: WriteOpts): WriteResu
     const reg: [number, number] = opts.register ?? [67, 79];
     const interplay = opts.interplay ?? "overlap";
     const bassNotes = opts.bassNotes ?? writeBass(h, { bars, seed, mode, section: opts.section, kicks: kicksFor() }, roles, estKicks16).notes;
-    notes = writeHook(h, { bars, seed, reg, interplay, section: opts.section }, roles, bassNotes).notes;
-    report = checkPart(part, notes, { ...base, bassNotes, interplay, hookRegister: reg });
+    const env = opts.hookEnvelope ?? hookEnvelope(style);
+    const hk = writeHook(h, { bars, seed, reg, interplay, env }, roles, bassNotes);
+    notes = hk.notes;
+    report = checkPart(part, notes, { ...base, bassNotes, interplay, hookRegister: reg, hookEnvelope: env });
+    const t = hk.targets;
+    report.design = {
+      envelope: env.filter,
+      targets: `span ${t.span} st, ${t.pitchClasses} pitch classes, repeat ${t.repeatRatio}, ${t.on8} on 8ths, entry ${t.entry}, chord tones ${t.chordToneRatio} of held notes, ${t.onsetsPerBar} onsets/bar`,
+    };
   }
   return { notes, plan: roles, key: key.name, chords: formatChords(chords), harmony: opts.chords ? "given" : "assumed", report };
 }
@@ -1070,6 +1356,7 @@ export interface PartReport {
   onKick?: number;
   lowest?: { midi: number; name: string; hz: number };
   velocity: { min: number; max: number; range: number };
+  stats?: Pick<MelodyStats, HookStat>; // hook: the bank's measures of this part (hookStats)
   checks: Check[];
   pass: boolean;
 }
@@ -1085,6 +1372,8 @@ export interface CheckCtx {
   pads?: Pads;
   hookRegister?: [number, number];
   keysTop?: [number, number];
+  style?: string; // hook: whose genre's envelope (default: all hooks)
+  hookEnvelope?: HookEnvelope; // hook: test against this one instead
 }
 
 // A note up to 0.03 beats early (humanise) still belongs to the next bar; a 32nd at 3.875 stays in its own.
@@ -1239,32 +1528,64 @@ export function checkPart(part: Part, notes: Note[], ctx: CheckCtx): PartReport 
     add("keys: top voice below the hook register", Math.max(...tops) < hhi && meanTop < (hlo + hhi) / 2, `max ${Math.max(...tops)}, mean ${meanTop.toFixed(1)}`, `max < ${hhi}, mean < ${(hlo + hhi) / 2}`);
   }
 
-  if (part === "hook") {
+  if (part === "hook" && notes.length) {
     const ns = [...notes].sort(byTime);
-    const reps = ns.slice(1).filter((n, i) => n.pitch === ns[i].pitch).length / Math.max(1, ns.length - 1);
-    add("hook: pitch repeat ratio", reps >= 0.3, pct(reps), ">= 0.3");
-    const A = [...(B[0] ?? []), ...(B[1] ?? [])];
-    if (A.length) {
-      const pcs = new Set(A.map((n) => n.pitch % 12)).size;
-      const span = Math.max(...A.map((n) => n.pitch)) - Math.min(...A.map((n) => n.pitch));
-      add("hook: A has <= 3 pitch classes and <= 5 semitones", pcs <= 3 && span <= 5, `${pcs} pcs, ${span} st`, "<= 3 pcs, <= 5 st");
-    }
-    const on8 = ns.filter((n) => q16(n.time) % 2 === 0).length / Math.max(1, ns.length);
-    add("hook: onsets on 8ths", on8 >= 0.9 - EPS, pct(on8), ">= 0.9");
-    const down = ns.filter((n) => in16(n) === 0).length;
-    add("hook: never on the downbeat", down === 0, down, "0");
-    if (ctx.chords) {
-      const scale = ctx.key ? scalePcs(ctx.key) : [];
-      const ok = (n: Note, strict: boolean) => {
-        const t = q16(n.time) / 4;
-        const here = chordAt(ctx.chords!, t);
-        const next = chordAt(ctx.chords!, (barOf(n) + 1) * 4);
-        const crosses = n.time + n.duration > (barOf(n) + 1) * 4 + EPS;
-        const set = (c: Chord) => (strict ? new Set(c.pcs) : allowedPcs(c, scale));
-        return set(here).has(mod12(n.pitch)) || (crosses && set(next).has(mod12(n.pitch)));
-      };
+    const env = ctx.hookEnvelope ?? hookEnvelope(ctx.style);
+    const st = hookStats(ns, ctx)!;
+    report.stats = Object.fromEntries(HOOK_STATS.map((k) => [k, st[k]])) as PartReport["stats"];
+    const scale = ctx.key ? scalePcs(ctx.key) : [];
+    /** Held tones: chord tones plus the 9th/11th/6th tensions (the bank), or the 7th/9th (spec 03). */
+    const heldSet = (c: Chord, strict: boolean) => new Set(strict ? c.pcs : env.source === "bank" ? [...c.pcs, ...tensionPcs(c, scale)] : allowedPcs(c, scale));
+    const ok = (n: Note, strict: boolean) => {
+      const here = chordAt(ctx.chords!, q16(n.time) / 4);
+      const next = chordAt(ctx.chords!, (barOf(n) + 1) * 4);
+      const crosses = n.time + n.duration > (barOf(n) + 1) * 4 + EPS;
+      return heldSet(here, strict).has(mod12(n.pitch)) || (crosses && heldSet(next, strict).has(mod12(n.pitch)));
+    };
+    const heldCheck = (name: string) => {
       const bad = ns.filter((n) => n.duration >= 0.5 - EPS && !ok(n, false));
-      add("hook: held notes are chord tones or 7ths/9ths", bad.length === 0, bad.length ? bad.map((n) => `${noteName(n.pitch, ctx.key)}@${q16(n.time) / 4}`).join(" ") : "all", "every note >= 0.5 beat");
+      add(name, bad.length === 0, bad.length ? bad.map((n) => `${noteName(n.pitch, ctx.key)}@${q16(n.time) / 4}`).join(" ") : "all", "every note >= 0.5 beat");
+    };
+    if (env.source === "bank") {
+      // each measure inside the bank's band (q1-q3 widened by HOOK_WIDEN x IQR), measured as melodyStats measures a real hook
+      const band = (k: HookStat, name: string) => {
+        const v = st[k];
+        if (v === null) return;
+        const b = env.stats[k];
+        add(name, v >= b.lo - EPS && v <= b.hi + EPS, v, `${b.lo}-${b.hi} (${env.filter}: median ${b.median}, q1-q3 ${b.q1}-${b.q3})`);
+      };
+      band("repeatRatio", "hook: pitch repeat ratio");
+      band("pitchClasses", "hook: pitch classes");
+      band("span", "hook: span (semitones)");
+      band("on8", "hook: onsets on 8ths");
+      if (ctx.interplay === "hocket") {
+        // a hocket takes the 8ths the bass leaves: where it enters and how dense it is are the bass's call,
+        // so only the upper bound of the density holds
+        const b = env.stats.onsetsPerBar;
+        add("hook: onsets per bar (hocket: at most the bank's)", st.onsetsPerBar <= b.hi + EPS, st.onsetsPerBar, `<= ${b.hi} (${env.filter}: q1-q3 ${b.q1}-${b.q3})`);
+      } else {
+        band("entry", "hook: entry beat");
+        band("onsetsPerBar", "hook: onsets per bar");
+      }
+      if (ctx.chords) {
+        heldCheck("hook: held notes are chord tones or 9th/11th/6th tensions");
+        band("chordToneRatio", "hook: chord-tone share of held notes");
+      }
+    } else {
+      // spec 03's fixed numbers (no bank to learn from)
+      add("hook: pitch repeat ratio", st.repeatRatio >= 0.3 - EPS, st.repeatRatio, ">= 0.3");
+      const A = [...(B[0] ?? []), ...(B[1] ?? [])];
+      if (A.length) {
+        const pcs = new Set(A.map((n) => n.pitch % 12)).size;
+        const span = Math.max(...A.map((n) => n.pitch)) - Math.min(...A.map((n) => n.pitch));
+        add("hook: A has <= 3 pitch classes and <= 5 semitones", pcs <= 3 && span <= 5, `${pcs} pcs, ${span} st`, "<= 3 pcs, <= 5 st");
+      }
+      add("hook: onsets on 8ths", st.on8 >= 0.9 - EPS, st.on8, ">= 0.9");
+      const down = ns.filter((n) => in16(n) === 0).length;
+      add("hook: never on the downbeat", down === 0, down, "0");
+      if (ctx.chords) heldCheck("hook: held notes are chord tones or 7ths/9ths");
+    }
+    if (ctx.chords) {
       const lastBar = B[bars - 1] ?? [];
       const land = lastBar[lastBar.length - 1];
       if (land) add("hook: last-bar landing is a chord tone", ok(land, true), `${noteName(land.pitch, ctx.key)}@${q16(land.time) / 4}`, "a tone of its chord (or the chord it sustains into)");

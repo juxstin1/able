@@ -1,13 +1,18 @@
 // The spec-03 offline checks (docs/specs/03-phrase-writing.md, "Offline checks"): seeds 1-10, 8 bars,
 // quantised to 16ths. Every check runs twice - once through checkPart's report, and the ones that matter
-// most again straight from the notes here, so a bug in checkPart cannot pass its own generator.
+// most again straight from the notes here, so a bug in checkPart cannot pass its own generator. The hook is
+// held to the melody bank (learn/melodies) instead of spec 03's fixed numbers, and the bank side is
+// measured here from the yaml too, not taken from the envelope the writer uses.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DRUM, rand, seed, type Note } from "../lib/midi.js";
 import { bassline } from "../lib/patterns.js";
-import { PLAN_TEMPLATES, checkPart, phraseStyle, plan, planFrom, writePart, type Part, type WriteOpts } from "../lib/phrase.js";
+import { PLAN_TEMPLATES, checkPart, hookEnvelope, phraseStyle, plan, planFrom, writePart, type Part, type WriteOpts } from "../lib/phrase.js";
+import { STYLE_GENRES, loadMelodies, melodyStats, type MelChord, type Melody } from "../lib/melodies.js";
 import { LEGACY_STYLES, STYLES } from "../lib/styles.js";
 import { chordAt, parseChords, parseKey, scalePcs } from "../lib/harmony.js";
+import path from "node:path";
+import os from "node:os";
 
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const EM = { key: "E minor", chords: "Em9:2 Cmaj9:2 Am11:2 Bm7:2" };
@@ -24,7 +29,9 @@ const DRUMS = [...FORM, "drums: kick and snare unswung", "drums: bar 4 within 3 
 const HATS = [...FORM, "drums: bar 4 within 3 hits of bar 1", "drums: fill/gap in the last 1-2 beats"];
 const BASS = [...FORM, "bass: distinct bar rhythms", "bass: pitch classes per 2-bar cell", "bass: first onset of each bar is the chord root", "bass: lowest note", "bass: velocity range"];
 const KEYS = [...FORM, "keys: every bar has an onset", "keys: movement per voice", "keys: top voice below the hook register"];
-const HOOK = [...FORM, "hook: pitch repeat ratio", "hook: A has <= 3 pitch classes", "hook: onsets on 8ths", "hook: held notes are chord tones", "hook: last-bar landing is a chord tone"];
+// the bank checks; a hocket's entry and density are the bass's call, so only overlap checks the entry
+const HOCKET = [...FORM, "hook: pitch repeat ratio", "hook: pitch classes", "hook: span (semitones)", "hook: onsets on 8ths", "hook: onsets per bar", "hook: held notes are chord tones", "hook: chord-tone share of held notes", "hook: last-bar landing is a chord tone", "hook: hocket shares no onset"];
+const HOOK = [...HOCKET.filter((x) => !x.startsWith("hook: hocket")), "hook: entry beat"];
 const CASES: Case[] = [
   ["ukg", "drums", {}, DRUMS],
   ["ukg", "drums", { kick: "classic" }, DRUMS],
@@ -39,14 +46,14 @@ const CASES: Case[] = [
   ["ukg", "keys", { key: "A major" }, KEYS],
   ["ukg", "keysCalm", EM, KEYS],
   ["ukg", "hook", EM, HOOK],
-  ["ukg", "hook", { ...EM, interplay: "hocket" }, [...HOOK, "hook: hocket shares no onset"]],
+  ["ukg", "hook", { ...EM, interplay: "hocket" }, HOCKET],
   ["ukg", "hook", AMAJ, HOOK],
   ["house", "drums", {}, DRUMS],
   ["house", "hats", {}, HATS],
   ["house", "bass", { key: "F1" }, BASS],
   ["house", "keys", { key: "F1" }, KEYS],
   ["house", "keysCalm", { key: "D dorian" }, KEYS],
-  ["house", "hook", { ...FM, interplay: "hocket" }, [...HOOK, "hook: hocket shares no onset"]],
+  ["house", "hook", { ...FM, interplay: "hocket" }, HOCKET],
 ];
 
 test("determinism: same seed, same notes - and the engine never touches lib/midi.ts's global RNG", () => {
@@ -112,15 +119,65 @@ test("bass, from the notes: root first in every bar, 25-50% on the drums' kicks 
   assert.equal(write("ukg", "bass", 1, { key: "F1" }).notes[0].pitch, 41, "--root F1: the first note is F1 itself");
 });
 
-test("hook, from the notes: 8ths, never the downbeat, and in hocket never an onset the bass plays", () => {
+test("hook, from the notes: mostly 8ths, and in hocket never an onset the bass plays", () => {
   for (const [o, style] of [[{ ...EM, interplay: "hocket" as const }, "ukg"], [{ ...FM, interplay: "hocket" as const }, "house"]] as const)
     for (const s of SEEDS) {
       const h = write(style, "hook", s, o).notes;
       const bass = new Set(write(style, "bass", s, o).notes.map((n) => q16(n.time)));
       assert.deepEqual(h.filter((n) => bass.has(q16(n.time))), [], `${style} seed ${s}: shared onsets`);
-      assert.ok(h.filter((n) => q16(n.time) % 2 === 0).length / h.length >= 0.9, `${style} seed ${s}: off the 8ths`);
-      assert.ok(!h.some((n) => q16(n.time) % 16 === 0), `${style} seed ${s}: on a downbeat`);
+      assert.ok(h.filter((n) => q16(n.time) % 2 === 0).length / h.length >= 0.75, `${style} seed ${s}: off the 8ths`);
     }
+});
+
+// The bank's hooks for a style (its genre tags when >= 8 match, else every hook), measured with the bank's
+// own melodyStats; and a generated hook measured the same way, built here from the notes.
+const quart = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const at = (q: number) => {
+    const pos = (s.length - 1) * q;
+    const [lo, hi] = [Math.floor(pos), Math.ceil(pos)];
+    return s[lo] + (s[hi] - s[lo]) * (pos - lo);
+  };
+  return { q1: at(0.25), median: at(0.5), q3: at(0.75) };
+};
+function bankHooks(style: string): Melody[] {
+  const hooks = loadMelodies().filter((m) => m.role === "hook");
+  const genre = hooks.filter((m) => m.genre.some((g) => STYLE_GENRES[style].includes(g)));
+  return genre.length >= 8 ? genre : hooks;
+}
+function measure(notes: Note[], key: string, chords: string) {
+  const tonic = parseKey(key).tonic;
+  const cs = parseChords(chords);
+  const mel: MelChord[] = Array.from({ length: 32 }, (_, b) => {
+    const c = chordAt(cs, b);
+    return { root_st: (((c.root - tonic) % 12) + 12) % 12, quality: c.quality, start: b, len: 1 };
+  });
+  return melodyStats({ role: "hook", bars: 8, chords: mel, notes: notes.map((n) => ({ st: n.pitch - 60 - tonic, start: q16(n.time) / 4, len: n.duration })) } as unknown as Melody);
+}
+
+test("hook vs the bank: over seeds 1-20 the medians sit inside the bank's q1-q3", () => {
+  const STATS = ["span", "pitchClasses", "repeatRatio", "on8", "chordToneRatio"] as const;
+  for (const [style, o] of [["ukg", EM], ["ukg", AMAJ], ["house", { ...FM, interplay: "hocket" as const }]] as const) {
+    const bank = bankHooks(style).map(melodyStats);
+    assert.ok(bank.length >= 8, `${style}: ${bank.length} bank hooks`);
+    const ours = Array.from({ length: 20 }, (_, i) => measure(write(style, "hook", i + 1, o).notes, o.key, o.chords));
+    for (const k of STATS) {
+      const b = quart(bank.map((m) => m[k]).filter((x): x is number => x !== null));
+      const g = quart(ours.map((m) => m[k]).filter((x): x is number => x !== null)).median;
+      assert.ok(g >= b.q1 - 1e-9 && g <= b.q3 + 1e-9, `${style} ${o.chords} ${k}: median ${g}, bank q1-q3 ${b.q1}-${b.q3}`);
+    }
+  }
+});
+
+test("hook without the bank: spec 03's fixed numbers, checks and all", () => {
+  const env = hookEnvelope("ukg", path.join(os.tmpdir(), "able-no-melodies-here"));
+  assert.equal(env.source, "spec-03");
+  for (const s of SEEDS) {
+    const r = write("ukg", "hook", s, { ...EM, hookEnvelope: env });
+    assert.ok(r.report.checks.some((c) => c.name === "hook: never on the downbeat"), `seed ${s}: the spec-03 checks`);
+    assert.deepEqual(r.report.checks.filter((c) => !c.pass).map((c) => c.name), [], `seed ${s}`);
+    assert.ok(!r.notes.some((n) => q16(n.time) % 16 === 0), `seed ${s}: on a downbeat`);
+  }
 });
 
 test("keys, from the notes: every bar has an onset, in every style (the chords() silent-bar bug)", () => {
