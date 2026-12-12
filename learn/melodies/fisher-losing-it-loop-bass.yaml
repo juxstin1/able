@@ -1,0 +1,44 @@
+id: fisher-losing-it-loop-bass
+artist: "FISHER"
+title: "Losing It"
+section: loop
+role: bass
+genre: [tech-house]
+key: "G phrygian"
+bpm: 125
+bars: 4
+source:
+  kind: piano-roll
+  url: "https://topmusicarts.com/blogs/news/fisher-losing-it-deconstructed-and-hot-to-make-in-ableton"
+  revision: "article image 'Bass' clip, cached 2026-12-02 by the 12-02 study"
+  retrieved: 2026-12-02
+  sha256: "6b6911e7cf0bc9121fe11e26c6e3c6dcf049f1b0219cd4b75e1247d7b07a8a01"
+confidence: visual-estimate
+notes:
+  - { st: 0, start: 0, len: 0.5 }
+  - { st: 0, start: 0.75, len: 0.5 }
+  - { st: 1, start: 1.5, len: 0.25 }
+  - { st: 0, start: 1.75, len: 0.25 }
+  - { st: 0, start: 2, len: 0.5 }
+  - { st: 0, start: 2.75, len: 0.5 }
+  - { st: 0, start: 3.5, len: 0.5 }
+  - { st: 0, start: 4, len: 0.5 }
+  - { st: 0, start: 4.75, len: 0.5 }
+  - { st: 0, start: 5.5, len: 0.5 }
+  - { st: 0, start: 6, len: 0.25 }
+  - { st: 0, start: 6.5, len: 0.5 }
+  - { st: 0, start: 7.5, len: 0.5 }
+  - { st: 0, start: 8, len: 0.5 }
+  - { st: 0, start: 8.75, len: 0.5 }
+  - { st: 1, start: 9.5, len: 0.25 }
+  - { st: 0, start: 9.75, len: 0.25 }
+  - { st: 0, start: 10, len: 0.5 }
+  - { st: 0, start: 10.75, len: 0.5 }
+  - { st: 0, start: 11.5, len: 0.5 }
+  - { st: 0, start: 12, len: 0.5 }
+  - { st: 0, start: 12.75, len: 0.5 }
+  - { st: 0, start: 13.5, len: 0.5 }
+  - { st: 0, start: 14, len: 0.25 }
+  - { st: 0, start: 14.5, len: 0.5 }
+  - { st: 0, start: 15.5, len: 0.5 }
+remarks: "Tonic G and 125 bpm follow the article, which calls the track G major; the riff's only other pitch is G# (st 1, a b2), so it is labelled phrygian here - st depends only on the tonic. Mostly one pitch in a dotted-eighth/eighth syncopation, with a G# flick in bars 1 and 3. 12-02 study read only the first two beats of this image. Read from a screenshot of a third-party remake's piano roll (https://topmusicarts.com/blogs/news/fisher-losing-it-deconstructed-and-hot-to-make-in-ableton), 16th grid calibrated from bar 1 x=144.0 and bar 2 x=409.0; box lengths rounded to 16ths, so short gaps between notes are not measured."

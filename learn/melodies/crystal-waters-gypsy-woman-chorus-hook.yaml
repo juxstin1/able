@@ -1,0 +1,51 @@
+id: crystal-waters-gypsy-woman-chorus-hook
+artist: "Crystal Waters"
+title: "Gypsy Woman (She's Homeless)"
+section: chorus
+role: hook
+genre: [house]
+key: "D minor"
+bpm: 120
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/crystal-waters/gypsy-woman"
+  revision: "rev 18, 2026-11-09, section chorus hash Pxe-YWLBexb"
+  retrieved: 2026-12-12
+  sha256: "d8334ebee4c0d21a6b68e746b13e91b0c7224678168aaf0b81bbfcee68a20260"
+confidence: community-transcription
+notes:
+  - { st: 0, start: 0, len: 1 }
+  - { st: -6, start: 1, len: 0.5 }
+  - { st: -5, start: 1.5, len: 0.5 }
+  - { st: -12, start: 2, len: 1 }
+  - { st: -6, start: 3, len: 0.5 }
+  - { st: -5, start: 3.5, len: 0.5 }
+  - { st: 0, start: 4, len: 1 }
+  - { st: -6, start: 5, len: 0.5 }
+  - { st: -5, start: 5.5, len: 0.5 }
+  - { st: -12, start: 6, len: 1 }
+  - { st: -6, start: 7, len: 0.5 }
+  - { st: -5, start: 7.5, len: 0.5 }
+  - { st: 0, start: 8, len: 1 }
+  - { st: -6, start: 9, len: 0.5 }
+  - { st: -5, start: 9.5, len: 0.5 }
+  - { st: -12, start: 10, len: 1 }
+  - { st: -6, start: 11, len: 0.5 }
+  - { st: -5, start: 11.5, len: 0.5 }
+  - { st: 0, start: 12, len: 1 }
+  - { st: -6, start: 13, len: 0.5 }
+  - { st: -5, start: 13.5, len: 0.5 }
+  - { st: -12, start: 14, len: 1 }
+  - { st: -6, start: 15, len: 0.5 }
+  - { st: -5, start: 15.5, len: 0.5 }
+chords:
+  - { root_st: 7, quality: "m7", start: 0, len: 1.75 }
+  - { root_st: 8, quality: "maj7", start: 1.75, len: 2.25 }
+  - { root_st: 5, quality: "m7", start: 4, len: 1.75 }
+  - { root_st: 10, quality: "9", start: 5.75, len: 2.25 }
+  - { root_st: 0, quality: "m9", start: 8, len: 1.75 }
+  - { root_st: 0, quality: "m7", start: 9.75, len: 2.25 }
+  - { root_st: 0, quality: "m9", start: 12, len: 1.75 }
+  - { root_st: 0, quality: "m7", start: 13.75, len: 2.25 }
+remarks: "Same one-bar figure every bar (tonic, #4-5 approach, low tonic, #4-5): the chromatic #4 leading into the 5th is the colour. Chords change under it. Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1)."

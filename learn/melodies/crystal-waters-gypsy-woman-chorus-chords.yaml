@@ -1,0 +1,62 @@
+id: crystal-waters-gypsy-woman-chorus-chords
+artist: "Crystal Waters"
+title: "Gypsy Woman (She's Homeless)"
+section: chorus
+role: chords
+genre: [house]
+key: "D minor"
+bpm: 120
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/crystal-waters/gypsy-woman"
+  revision: "rev 18, 2026-11-09, section chorus hash Pxe-YWLBexb"
+  retrieved: 2026-12-12
+  sha256: "d8334ebee4c0d21a6b68e746b13e91b0c7224678168aaf0b81bbfcee68a20260"
+confidence: community-transcription
+notes:
+  - { st: 7, start: 0, len: 1.75 }
+  - { st: 10, start: 0, len: 1.75 }
+  - { st: 14, start: 0, len: 1.75 }
+  - { st: 17, start: 0, len: 1.75 }
+  - { st: 8, start: 1.75, len: 2.25 }
+  - { st: 12, start: 1.75, len: 2.25 }
+  - { st: 15, start: 1.75, len: 2.25 }
+  - { st: 19, start: 1.75, len: 2.25 }
+  - { st: 5, start: 4, len: 1.75 }
+  - { st: 8, start: 4, len: 1.75 }
+  - { st: 12, start: 4, len: 1.75 }
+  - { st: 15, start: 4, len: 1.75 }
+  - { st: 10, start: 5.75, len: 2.25 }
+  - { st: 12, start: 5.75, len: 2.25 }
+  - { st: 14, start: 5.75, len: 2.25 }
+  - { st: 17, start: 5.75, len: 2.25 }
+  - { st: 20, start: 5.75, len: 2.25 }
+  - { st: 0, start: 8, len: 1.75 }
+  - { st: 2, start: 8, len: 1.75 }
+  - { st: 3, start: 8, len: 1.75 }
+  - { st: 7, start: 8, len: 1.75 }
+  - { st: 10, start: 8, len: 1.75 }
+  - { st: 0, start: 9.75, len: 2.25 }
+  - { st: 3, start: 9.75, len: 2.25 }
+  - { st: 7, start: 9.75, len: 2.25 }
+  - { st: 10, start: 9.75, len: 2.25 }
+  - { st: 0, start: 12, len: 1.75 }
+  - { st: 2, start: 12, len: 1.75 }
+  - { st: 3, start: 12, len: 1.75 }
+  - { st: 7, start: 12, len: 1.75 }
+  - { st: 10, start: 12, len: 1.75 }
+  - { st: 0, start: 13.75, len: 2.25 }
+  - { st: 3, start: 13.75, len: 2.25 }
+  - { st: 7, start: 13.75, len: 2.25 }
+  - { st: 10, start: 13.75, len: 2.25 }
+chords:
+  - { root_st: 7, quality: "m7", start: 0, len: 1.75 }
+  - { root_st: 8, quality: "maj7", start: 1.75, len: 2.25 }
+  - { root_st: 5, quality: "m7", start: 4, len: 1.75 }
+  - { root_st: 10, quality: "9", start: 5.75, len: 2.25 }
+  - { root_st: 0, quality: "m9", start: 8, len: 1.75 }
+  - { root_st: 0, quality: "m7", start: 9.75, len: 2.25 }
+  - { root_st: 0, quality: "m9", start: 12, len: 1.75 }
+  - { root_st: 0, quality: "m7", start: 13.75, len: 2.25 }
+remarks: "v7 - VI(maj7) | iv7 - VII9 | i9 - i7 | i9 - i7, each change pushed a sixteenth before beat 3 (1.75 beats into the bar). Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1). notes = the tab's chord symbols spelled in close position from the entered bass note (inversions kept, omitted tones left out); the recording's actual voicing and register are not transcribed."

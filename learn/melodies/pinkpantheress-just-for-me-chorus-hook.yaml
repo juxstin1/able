@@ -1,0 +1,68 @@
+id: pinkpantheress-just-for-me-chorus-hook
+artist: "PinkPantheress"
+title: "Just for me"
+section: chorus
+role: hook
+genre: [uk-garage, pop]
+key: "C major"
+bpm: 134
+bars: 8
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/pinkpantheress/just-for-me"
+  revision: "rev 2, 2024-02-21, section chorus hash bWgMKEekolX"
+  retrieved: 2026-12-12
+  sha256: "1bdef4015901d973e8e283eae3d700755e008e30fc707cadbe0596b07bebfdf1"
+confidence: community-transcription
+notes:
+  - { st: 7, start: 3.5, len: 0.25 }
+  - { st: 7, start: 3.75, len: 0.25 }
+  - { st: 7, start: 4, len: 0.5 }
+  - { st: 9, start: 4.5, len: 0.25 }
+  - { st: 7, start: 4.75, len: 0.75 }
+  - { st: 7, start: 5.5, len: 0.25 }
+  - { st: 7, start: 5.75, len: 0.25 }
+  - { st: 7, start: 6, len: 0.5 }
+  - { st: 9, start: 6.5, len: 0.25 }
+  - { st: 7, start: 6.75, len: 0.75 }
+  - { st: -1, start: 7.5, len: 0.25 }
+  - { st: -1, start: 7.75, len: 0.5 }
+  - { st: 7, start: 11.5, len: 0.25 }
+  - { st: 7, start: 11.75, len: 0.25 }
+  - { st: 7, start: 12, len: 0.5 }
+  - { st: 9, start: 12.5, len: 0.25 }
+  - { st: 4, start: 12.75, len: 0.75 }
+  - { st: 4, start: 13.5, len: 0.25 }
+  - { st: 4, start: 13.75, len: 0.25 }
+  - { st: 4, start: 14, len: 0.5 }
+  - { st: 5, start: 14.5, len: 0.5 }
+  - { st: 7, start: 15, len: 0.5 }
+  - { st: 5, start: 15.5, len: 0.5 }
+  - { st: 4, start: 16, len: 0.5 }
+  - { st: 4, start: 17, len: 0.5 }
+  - { st: 4, start: 18, len: 0.5 }
+  - { st: 4, start: 19, len: 0.5 }
+  - { st: 4, start: 20, len: 0.5 }
+  - { st: 4, start: 21, len: 0.5 }
+  - { st: 4, start: 21.5, len: 0.25 }
+  - { st: 4, start: 21.75, len: 0.25 }
+  - { st: 4, start: 22, len: 0.5 }
+  - { st: 5, start: 22.5, len: 0.5 }
+  - { st: 7, start: 23, len: 0.5 }
+  - { st: 5, start: 23.5, len: 0.5 }
+  - { st: 4, start: 24, len: 0.5 }
+  - { st: 4, start: 25, len: 0.5 }
+  - { st: 4, start: 26, len: 0.5 }
+  - { st: 4, start: 27, len: 0.5 }
+  - { st: 4, start: 28, len: 0.5 }
+  - { st: 7, start: 29.5, len: 0.5 }
+  - { st: 4, start: 30, len: 0.5 }
+  - { st: 11, start: 30.5, len: 0.5 }
+  - { st: 4, start: 31, len: 0.5 }
+  - { st: 7, start: 31.5, len: 0.5 }
+chords:
+  - { root_st: 0, quality: "", start: 4, len: 4 }
+  - { root_st: 9, quality: "m", start: 8, len: 6.5 }
+  - { root_st: 0, quality: "", start: 16, len: 8 }
+  - { root_st: 9, quality: "m", start: 24, len: 8 }
+remarks: "Sixteenth pickups into each phrase; bars 5-8 sit on the 3rd, an eighth note on every beat. Source window: bars 1-8 of the tab's 'Chorus' section (start = its 1-based beat 1)."

@@ -1,0 +1,48 @@
+id: pinkpantheress-boys-a-liar-chorus-chords
+artist: "PinkPantheress"
+title: "Boy's a liar"
+section: chorus
+role: chords
+genre: [uk-garage, pop]
+key: "D minor"
+bpm: 133
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/pinkpantheress/boys-a-liar"
+  revision: "rev 6, 2024-12-21, section chorus hash ZOxVQdJMgdq"
+  retrieved: 2026-12-12
+  sha256: "35e5f6a46abebdfc6e026a70dfeed9211375c2fe69ac69cfc6d1bea06096bc01"
+confidence: community-transcription
+notes:
+  - { st: 8, start: 0, len: 4 }
+  - { st: 12, start: 0, len: 4 }
+  - { st: 15, start: 0, len: 4 }
+  - { st: 19, start: 0, len: 4 }
+  - { st: 5, start: 4, len: 2 }
+  - { st: 8, start: 4, len: 2 }
+  - { st: 12, start: 4, len: 2 }
+  - { st: 15, start: 4, len: 2 }
+  - { st: 10, start: 6, len: 2 }
+  - { st: 14, start: 6, len: 2 }
+  - { st: 17, start: 6, len: 2 }
+  - { st: 19, start: 6, len: 2 }
+  - { st: 8, start: 8, len: 4 }
+  - { st: 12, start: 8, len: 4 }
+  - { st: 15, start: 8, len: 4 }
+  - { st: 19, start: 8, len: 4 }
+  - { st: 5, start: 12, len: 2 }
+  - { st: 8, start: 12, len: 2 }
+  - { st: 12, start: 12, len: 2 }
+  - { st: 15, start: 12, len: 2 }
+  - { st: 10, start: 14, len: 2 }
+  - { st: 14, start: 14, len: 2 }
+  - { st: 17, start: 14, len: 2 }
+chords:
+  - { root_st: 8, quality: "maj7", start: 0, len: 4 }
+  - { root_st: 5, quality: "m7", start: 4, len: 2 }
+  - { root_st: 7, quality: "m7", start: 6, len: 2 }
+  - { root_st: 8, quality: "maj7", start: 8, len: 4 }
+  - { root_st: 5, quality: "m7", start: 12, len: 2 }
+  - { root_st: 10, quality: "", start: 14, len: 2 }
+remarks: "VI(maj7) - iv7 - v7 (inverted) - VI(maj7) - iv7 - VII: sevenths throughout, never landing on i in these bars. Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1). notes = the tab's chord symbols spelled in close position from the entered bass note (inversions kept, omitted tones left out); the recording's actual voicing and register are not transcribed. Inversions: root st 7 (m7) over st 10 at 6."

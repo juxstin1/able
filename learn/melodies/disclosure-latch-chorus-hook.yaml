@@ -1,0 +1,40 @@
+id: disclosure-latch-chorus-hook
+artist: "Disclosure (feat. Sam Smith)"
+title: "Latch"
+section: chorus
+role: hook
+genre: [house, uk-garage]
+key: "Ab major"
+bpm: 122
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/disclosure/latch"
+  revision: "rev 12, 2024-09-13, section chorus hash kwxAdapWgKG"
+  retrieved: 2026-12-12
+  sha256: "112dd8a919b752b36f986f5247c23d647fa49297794f8fcb20df08b2dc8c56c1"
+confidence: community-transcription
+notes:
+  - { st: 7, start: 0, len: 1 }
+  - { st: 0, start: 1, len: 1 }
+  - { st: 0, start: 2, len: 0.5 }
+  - { st: 2, start: 2.5, len: 0.5 }
+  - { st: 4, start: 3, len: 1 }
+  - { st: 2, start: 4, len: 1 }
+  - { st: 0, start: 5, len: 1 }
+  - { st: -3, start: 6, len: 1 }
+  - { st: -5, start: 7.5, len: 0.5 }
+  - { st: 7, start: 8, len: 1 }
+  - { st: 0, start: 9, len: 1 }
+  - { st: 0, start: 10, len: 0.5 }
+  - { st: 2, start: 10.5, len: 0.5 }
+  - { st: 4, start: 11, len: 1 }
+  - { st: 4, start: 14, len: 1 }
+  - { st: 4, start: 15, len: 0.25 }
+  - { st: 2, start: 15.25, len: 0.75 }
+chords:
+  - { root_st: 2, quality: "m7", start: 0, len: 4 }
+  - { root_st: 5, quality: "maj7", start: 4, len: 4 }
+  - { root_st: 0, quality: "sus4", start: 8, len: 4 }
+  - { root_st: 5, quality: "maj9", start: 12, len: 4 }
+remarks: "Wide opening leap (5th down to the tonic) then stepwise 1-2-3; bar 4 enters only halfway through the bar. Several chords carry add13/sus colours the shared quality list cannot spell (see below). Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1). Tab swing factor 0.66 (start/len are the straight grid). Inversions: root st 5 (maj7) over st 9 at 4. Chord qualities approximated to the nearest lib/harmony.ts quality: root st 5 with intervals {0,4,7,9,11} stored as maj7; root st 0 with intervals {0,5,7,9,11} stored as sus4; root st 5 with intervals {0,2,4,6,7,11} stored as maj9."

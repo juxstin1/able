@@ -1,0 +1,39 @@
+id: disclosure-latch-verse-vocal
+artist: "Disclosure (feat. Sam Smith)"
+title: "Latch"
+section: verse
+role: vocal
+genre: [house, uk-garage]
+key: "Ab major"
+bpm: 123
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/disclosure/latch"
+  revision: "rev 10, 2024-09-13, section verse hash nZgWYrErory"
+  retrieved: 2026-12-12
+  sha256: "797eba67a5cbfcec7d6c5191eb8f158752bb8463fe74879f3c0e8702289c1337"
+confidence: community-transcription
+notes:
+  - { st: -12, start: 0, len: 2.5 }
+  - { st: -12, start: 2.5, len: 0.5 }
+  - { st: -12, start: 3, len: 0.5 }
+  - { st: -10, start: 3.5, len: 0.5 }
+  - { st: -10, start: 4, len: 1 }
+  - { st: -12, start: 5, len: 1 }
+  - { st: -12, start: 7, len: 0.5 }
+  - { st: -10, start: 7.5, len: 0.5 }
+  - { st: -10, start: 8, len: 1 }
+  - { st: -12, start: 9, len: 1 }
+  - { st: -12, start: 10, len: 1 }
+  - { st: -8, start: 11, len: 1 }
+  - { st: -8, start: 12, len: 1 }
+  - { st: 4, start: 14, len: 1 }
+  - { st: 4, start: 15, len: 0.25 }
+  - { st: 2, start: 15.25, len: 0.75 }
+chords:
+  - { root_st: 2, quality: "m7", start: 0, len: 4 }
+  - { root_st: 5, quality: "maj7", start: 4, len: 4 }
+  - { root_st: 0, quality: "sus2", start: 8, len: 4 }
+  - { root_st: 5, quality: "maj9", start: 12, len: 4 }
+remarks: "Low, narrow verse line (tonic and 2nd an octave down) that jumps up into the chorus register in bar 4. Source window: bars 1-4 of the tab's 'Verse' section (start = its 1-based beat 1). Tab swing factor 0.64 (start/len are the straight grid). Inversions: root st 5 (maj7) over st 9 at 4. Chord qualities approximated to the nearest lib/harmony.ts quality: root st 5 with intervals {0,4,7,9,11} stored as maj7; root st 0 with intervals {0,2,7,9,11} stored as sus2; root st 5 with intervals {0,2,4,6,7,11} stored as maj9."

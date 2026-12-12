@@ -1,0 +1,45 @@
+id: fred-again-ten-drop-hook
+artist: "Fred again.."
+title: "ten"
+section: drop
+role: hook
+genre: [house]
+key: "B minor"
+bpm: 128
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/fred-again/ten"
+  revision: "rev 1, 2023-12-12, section instrumental hash yvmrbXRlmOW"
+  retrieved: 2026-12-02
+  sha256: "456f56722e62c66ff8eaf11faa5ff615b4f7ad1578565c60a4b08ca2a1684bef"
+confidence: community-transcription
+notes:
+  - { st: 10, start: 1, len: 1 }
+  - { st: 3, start: 2, len: 0.5 }
+  - { st: 2, start: 2.5, len: 0.5 }
+  - { st: 3, start: 3, len: 1 }
+  - { st: 3, start: 4, len: 1 }
+  - { st: 10, start: 5, len: 1 }
+  - { st: 7, start: 6, len: 1 }
+  - { st: 5, start: 7, len: 0.5 }
+  - { st: 3, start: 7.5, len: 0.5 }
+  - { st: 3, start: 8, len: 1 }
+  - { st: 10, start: 9, len: 1 }
+  - { st: -2, start: 10, len: 0.5 }
+  - { st: 2, start: 10.5, len: 0.5 }
+  - { st: 2, start: 11, len: 1 }
+  - { st: 3, start: 12, len: 1 }
+  - { st: 10, start: 13, len: 1 }
+  - { st: 7, start: 14, len: 1 }
+  - { st: 5, start: 15, len: 0.5 }
+  - { st: 3, start: 15.5, len: 0.5 }
+chords:
+  - { root_st: 8, quality: "", start: 0, len: 3.5 }
+  - { root_st: 0, quality: "m", start: 3.5, len: 4 }
+  - { root_st: 8, quality: "", start: 7.5, len: 0.5 }
+  - { root_st: 8, quality: "", start: 8, len: 3.5 }
+  - { root_st: 0, quality: "m", start: 11.5, len: 2.5 }
+  - { root_st: 7, quality: "m", start: 14, len: 1.5 }
+  - { root_st: 8, quality: "", start: 15.5, len: 0.5 }
+remarks: "Tab section is 'Instrumental' (filed as drop); the tab does not say which instrument carries it. Leap from the b7 down to the 3rd, then a D-C#-D neighbour turn. First B-minor chord is anticipated at beat 3.5. 12-02 study excerpt. Source window: bars 1-4 of the tab's 'Instrumental' section (start = its 1-based beat 1)."

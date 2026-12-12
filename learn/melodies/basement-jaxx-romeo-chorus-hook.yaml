@@ -1,0 +1,51 @@
+id: basement-jaxx-romeo-chorus-hook
+artist: "Basement Jaxx (feat. Kele Le Roc)"
+title: "Romeo"
+section: chorus
+role: hook
+genre: [house, uk-garage]
+key: "D major"
+bpm: 128
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/basement-jaxx/romeo"
+  revision: "rev 1, 2025-12-21, section chorus hash nvgyvXAWZxk"
+  retrieved: 2026-12-12
+  sha256: "0a33951bf75dd13b9257eee024759aa7902d10c06f30dd4babbb0fbc7bdbd3e3"
+confidence: community-transcription
+notes:
+  - { st: 0, start: 2, len: 0.75 }
+  - { st: 2, start: 2.75, len: 0.75 }
+  - { st: 0, start: 3.5, len: 0.5 }
+  - { st: -3, start: 4, len: 0.5 }
+  - { st: 4, start: 5, len: 0.5 }
+  - { st: 4, start: 5.5, len: 0.5 }
+  - { st: 4, start: 6, len: 1 }
+  - { st: 7, start: 7, len: 1 }
+  - { st: 0, start: 10, len: 0.75 }
+  - { st: 2, start: 10.75, len: 0.75 }
+  - { st: 0, start: 11.5, len: 0.5 }
+  - { st: -3, start: 12, len: 0.5 }
+  - { st: 4, start: 13, len: 0.5 }
+  - { st: 4, start: 13.5, len: 0.5 }
+  - { st: 4, start: 14, len: 1 }
+  - { st: 7, start: 15, len: 1 }
+chords:
+  - { root_st: 0, quality: "maj7", start: 0, len: 1 }
+  - { root_st: 0, quality: "maj7", start: 1, len: 1 }
+  - { root_st: 5, quality: "add9", start: 2, len: 1 }
+  - { root_st: 5, quality: "add9", start: 3, len: 1 }
+  - { root_st: 9, quality: "m7", start: 4, len: 1 }
+  - { root_st: 4, quality: "m7", start: 5, len: 1 }
+  - { root_st: 4, quality: "m7", start: 6, len: 1 }
+  - { root_st: 5, quality: "maj9", start: 7, len: 1 }
+  - { root_st: 0, quality: "maj7", start: 8, len: 1 }
+  - { root_st: 0, quality: "maj7", start: 9, len: 1 }
+  - { root_st: 5, quality: "add9", start: 10, len: 1 }
+  - { root_st: 5, quality: "add9", start: 11, len: 1 }
+  - { root_st: 9, quality: "m7", start: 12, len: 1 }
+  - { root_st: 4, quality: "m7", start: 13, len: 1 }
+  - { root_st: 4, quality: "m7", start: 14, len: 1 }
+  - { root_st: 5, quality: "maj9", start: 15, len: 1 }
+remarks: "Phrase enters on beat 3 (1-2-1) then answers from the 6th below up to the 3rd and 5th. Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1)."

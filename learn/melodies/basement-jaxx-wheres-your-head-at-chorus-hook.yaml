@@ -1,0 +1,44 @@
+id: basement-jaxx-wheres-your-head-at-chorus-hook
+artist: "Basement Jaxx"
+title: "Where's Your Head At"
+section: chorus
+role: hook
+genre: [house, big-beat]
+key: "C major"
+bpm: 130
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/basement-jaxx/wheres-your-head-at"
+  revision: "rev 1, 2025-12-21, section chorus hash kwxAAkaXJxK"
+  retrieved: 2026-12-12
+  sha256: "c75b391f5512d6a24aff3dadacae11ffea13c841f65679236cb846ec26ec256b"
+confidence: community-transcription
+notes:
+  - { st: 7, start: 0, len: 1.5 }
+  - { st: 4, start: 1.5, len: 1.5 }
+  - { st: 7, start: 3, len: 1.5 }
+  - { st: 4, start: 4.5, len: 1.5 }
+  - { st: 4, start: 6, len: 1 }
+  - { st: 3, start: 7, len: 0.5 }
+  - { st: 3, start: 7.5, len: 0.5 }
+  - { st: 4, start: 8, len: 0.5 }
+  - { st: 4, start: 8.5, len: 0.5 }
+  - { st: 3, start: 11, len: 0.5 }
+  - { st: 3, start: 11.5, len: 0.5 }
+  - { st: 4, start: 12, len: 0.5 }
+  - { st: 4, start: 12.5, len: 0.5 }
+  - { st: 4, start: 13, len: 0.5 }
+  - { st: 4, start: 13.5, len: 0.5 }
+  - { st: 4, start: 14, len: 0.5 }
+  - { st: 4, start: 14.5, len: 0.5 }
+  - { st: 4, start: 15, len: 0.5 }
+  - { st: 4, start: 15.5, len: 0.5 }
+chords:
+  - { root_st: 5, quality: "", start: 0, len: 2 }
+  - { root_st: 4, quality: "m", start: 2, len: 1.5 }
+  - { root_st: 0, quality: "", start: 3.5, len: 4.5 }
+  - { root_st: 5, quality: "", start: 8, len: 2 }
+  - { root_st: 4, quality: "m", start: 10, len: 1.5 }
+  - { root_st: 0, quality: "", start: 11.5, len: 4.5 }
+remarks: "Dotted-quarter 5-3-5 shout, then the 3rd and its flattened neighbour (b3, a blue note) in eighths. Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1)."

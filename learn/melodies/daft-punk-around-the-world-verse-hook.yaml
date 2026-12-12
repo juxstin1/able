@@ -1,0 +1,51 @@
+id: daft-punk-around-the-world-verse-hook
+artist: "Daft Punk"
+title: "Around the World"
+section: verse
+role: hook
+genre: [french-house]
+key: "G major"
+bpm: 121
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/daft-punk/around-the-world"
+  revision: "rev 15, 2026-10-31, section verse hash wxKRlkbrZge"
+  retrieved: 2026-12-12
+  sha256: "808d111de5380100346bb2afa9cd71c03058e0737423b062015e0883cb40796a"
+confidence: community-transcription
+notes:
+  - { st: -8, start: 0, len: 0.5 }
+  - { st: -12, start: 0.5, len: 0.5 }
+  - { st: -12, start: 1.5, len: 0.5 }
+  - { st: -13, start: 2, len: 0.5 }
+  - { st: -12, start: 2.5, len: 0.5 }
+  - { st: -12, start: 3, len: 0.5 }
+  - { st: -10, start: 3.5, len: 1 }
+  - { st: -12, start: 4.5, len: 1 }
+  - { st: -13, start: 5.5, len: 1 }
+  - { st: -12, start: 6.5, len: 1 }
+  - { st: -8, start: 7.5, len: 1 }
+  - { st: -12, start: 8.5, len: 0.5 }
+  - { st: -12, start: 9.5, len: 0.5 }
+  - { st: -13, start: 10, len: 0.5 }
+  - { st: -12, start: 10.5, len: 0.5 }
+  - { st: -12, start: 11, len: 0.5 }
+  - { st: -10, start: 11.5, len: 1 }
+  - { st: -12, start: 12.5, len: 1 }
+  - { st: -13, start: 13.5, len: 1 }
+  - { st: -12, start: 14.5, len: 1 }
+  - { st: -8, start: 15.5, len: 0.5 }
+chords:
+  - { root_st: 2, quality: "m", start: 0, len: 3.5 }
+  - { root_st: 5, quality: "", start: 3.5, len: 4 }
+  - { root_st: 9, quality: "m", start: 7.5, len: 4.5 }
+  - { root_st: 11, quality: "m7b5", start: 12, len: 0.5 }
+  - { root_st: 9, quality: "m", start: 12.5, len: 0.5 }
+  - { root_st: 4, quality: "m7", start: 13, len: 0.5 }
+  - { root_st: 2, quality: "m7", start: 13.5, len: 0.5 }
+  - { root_st: 4, quality: "m", start: 14, len: 0.5 }
+  - { root_st: 2, quality: "m", start: 14.5, len: 0.5 }
+  - { root_st: 0, quality: "", start: 15, len: 0.5 }
+  - { root_st: 2, quality: "m", start: 15.5, len: 0.5 }
+remarks: "Role is uncertain: the tab does not name the part, and its register (an octave and more below the tonic) fits either the bass riff or the low vocoder vocal. Filed as hook. Semitone neighbour (tonic, the major 7th below, tonic) inside a narrow range. Source window: bars 1-4 of the tab's 'Verse' section (start = its 1-based beat 1). Inversions: root st 4 (m7) over st 7 at 13; root st 2 (m7) over st 5 at 13.5. Chord qualities approximated to the nearest lib/harmony.ts quality: root st 11 with intervals {0,1,3,5,6,10} stored as m7b5."

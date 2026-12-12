@@ -1,0 +1,48 @@
+id: daft-punk-one-more-time-chorus-hook
+artist: "Daft Punk"
+title: "One More Time"
+section: chorus
+role: hook
+genre: [french-house]
+key: "B minor"
+bpm: 123
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/daft-punk/one-more-time"
+  revision: "rev 10, 2026-08-15, section chorus hash d_gw_BOANgG"
+  retrieved: 2026-12-12
+  sha256: "0197c15209f8662fada651befaeb7aed1a1974fdde524fd1f32aee9ff3604fe8"
+confidence: community-transcription
+notes:
+  - { st: -4, start: 2, len: 0.5 }
+  - { st: -5, start: 2.5, len: 0.25 }
+  - { st: -4, start: 2.75, len: 0.75 }
+  - { st: -5, start: 3.5, len: 1 }
+  - { st: -12, start: 4.5, len: 0.5 }
+  - { st: -9, start: 5, len: 0.5 }
+  - { st: -9, start: 5.5, len: 0.5 }
+  - { st: -7, start: 6, len: 0.5 }
+  - { st: -7, start: 6.5, len: 0.5 }
+  - { st: -9, start: 7, len: 0.5 }
+  - { st: -14, start: 7.5, len: 0.5 }
+  - { st: -12, start: 8, len: 1 }
+  - { st: -9, start: 9, len: 0.25 }
+  - { st: -7, start: 9.25, len: 0.75 }
+  - { st: -9, start: 10, len: 1 }
+  - { st: -9, start: 11, len: 0.25 }
+  - { st: -7, start: 11.25, len: 0.75 }
+  - { st: -9, start: 12, len: 0.5 }
+  - { st: -12, start: 12.5, len: 0.5 }
+  - { st: -9, start: 13, len: 0.5 }
+  - { st: -12, start: 13.5, len: 0.5 }
+  - { st: -9, start: 14, len: 0.25 }
+  - { st: -7, start: 14.25, len: 0.75 }
+  - { st: -9, start: 15, len: 0.5 }
+  - { st: -12, start: 15.5, len: 0.5 }
+chords:
+  - { root_st: 8, quality: "maj7", start: 0, len: 6.5 }
+  - { root_st: 10, quality: "", start: 6.5, len: 1.5 }
+  - { root_st: 8, quality: "maj7", start: 8, len: 6.5 }
+  - { root_st: 10, quality: "", start: 14.5, len: 1.5 }
+remarks: "Entered an octave or more below the tonic (st -4 to -14) - the tab's register, not necessarily the singer's. Neighbour-note cell (b6-5) over a VI7-VII loop. Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1). 1 note(s) shortened at the window end."

@@ -1,0 +1,53 @@
+id: peggy-gou-nanana-drop-lead
+artist: "Peggy Gou"
+title: "(It Goes Like) Nanana"
+section: drop
+role: lead
+genre: [house]
+key: "C dorian"
+bpm: 130
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/peggy-gou/%28it-goes-like%29-nanana"
+  revision: "rev 2, 2023-09-29, section instrumental hash RPxeXrdAgb_"
+  retrieved: 2026-12-12
+  sha256: "bf5c1ad14de8b5e0ec24c9ff7516bb6ecd5369141f84117eacaef1e037da5239"
+confidence: community-transcription
+notes:
+  - { st: 7, start: 0.5, len: 0.25 }
+  - { st: 10, start: 1, len: 0.25 }
+  - { st: 7, start: 1.5, len: 0.25 }
+  - { st: 17, start: 2, len: 0.5 }
+  - { st: 19, start: 2.5, len: 0.5 }
+  - { st: 17, start: 3, len: 0.5 }
+  - { st: 7, start: 3.5, len: 0.25 }
+  - { st: 7, start: 4.5, len: 0.25 }
+  - { st: 10, start: 5, len: 0.25 }
+  - { st: 7, start: 5.5, len: 0.25 }
+  - { st: 12, start: 6, len: 0.5 }
+  - { st: 14, start: 6.5, len: 0.5 }
+  - { st: 12, start: 7, len: 0.5 }
+  - { st: 7, start: 8.5, len: 0.25 }
+  - { st: 9, start: 9, len: 0.25 }
+  - { st: 7, start: 9.5, len: 0.25 }
+  - { st: 10, start: 10, len: 0.5 }
+  - { st: 12, start: 10.5, len: 0.5 }
+  - { st: 10, start: 11, len: 0.5 }
+  - { st: 3, start: 11.5, len: 0.5 }
+  - { st: 7, start: 12.5, len: 0.25 }
+  - { st: 10, start: 13, len: 0.25 }
+  - { st: 7, start: 13.5, len: 0.25 }
+  - { st: 12, start: 14, len: 0.5 }
+  - { st: 14, start: 14.5, len: 0.5 }
+  - { st: 12, start: 15, len: 0.75 }
+chords:
+  - { root_st: 0, quality: "madd9", start: 0, len: 2 }
+  - { root_st: 0, quality: "m", start: 2, len: 2 }
+  - { root_st: 3, quality: "maj7", start: 4, len: 2 }
+  - { root_st: 5, quality: "sus4", start: 6, len: 2 }
+  - { root_st: 0, quality: "madd9", start: 8, len: 2 }
+  - { root_st: 0, quality: "m", start: 10, len: 2 }
+  - { root_st: 3, quality: "maj7", start: 12, len: 2 }
+  - { root_st: 5, quality: "sus4", start: 14, len: 2 }
+remarks: "Tab section is 'Instrumental' (filed as drop). Offbeat sixteenth stabs on the 5th and b7, then a three-note arch an octave up. Source window: bars 1-4 of the tab's 'Instrumental' section (start = its 1-based beat 1)."

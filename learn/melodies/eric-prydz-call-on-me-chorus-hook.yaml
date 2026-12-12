@@ -1,0 +1,61 @@
+id: eric-prydz-call-on-me-chorus-hook
+artist: "Eric Prydz"
+title: "Call On Me"
+section: chorus
+role: hook
+genre: [house]
+key: "Bb major"
+bpm: 127
+bars: 8
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/eric-prydz/call-on-me"
+  revision: "rev 12, 2026-07-05, section chorus hash ZOxVJOQqNxd"
+  retrieved: 2026-12-12
+  sha256: "96f8118bb4f5f635d1aeca4245c7ace7c4985686552a57b9c6a794a659126e55"
+confidence: community-transcription
+notes:
+  - { st: 0, start: 0, len: 4 }
+  - { st: -1, start: 4, len: 0.5 }
+  - { st: -1, start: 4.5, len: 1 }
+  - { st: 0, start: 5.5, len: 1 }
+  - { st: -7, start: 6.5, len: 0.5 }
+  - { st: -5, start: 7, len: 0.5 }
+  - { st: 0, start: 7.5, len: 4 }
+  - { st: -1, start: 12, len: 0.5 }
+  - { st: -1, start: 12.5, len: 1 }
+  - { st: 0, start: 13.5, len: 1 }
+  - { st: -7, start: 14.5, len: 0.5 }
+  - { st: -5, start: 15, len: 0.5 }
+  - { st: 0, start: 15.5, len: 4 }
+  - { st: -1, start: 20, len: 0.5 }
+  - { st: -1, start: 20.5, len: 1 }
+  - { st: 0, start: 21.5, len: 1 }
+  - { st: -7, start: 22.5, len: 0.5 }
+  - { st: -5, start: 23, len: 0.5 }
+  - { st: 0, start: 23.5, len: 3 }
+  - { st: -12, start: 26.5, len: 0.5 }
+  - { st: -12, start: 27, len: 0.5 }
+  - { st: -8, start: 27.5, len: 1.5 }
+  - { st: -10, start: 29, len: 0.5 }
+  - { st: -12, start: 29.5, len: 0.5 }
+  - { st: -10, start: 30, len: 0.5 }
+  - { st: -15, start: 30.5, len: 0.5 }
+  - { st: -12, start: 31, len: 1 }
+chords:
+  - { root_st: 9, quality: "m", start: 0, len: 1.5 }
+  - { root_st: 0, quality: "", start: 1.5, len: 2 }
+  - { root_st: 7, quality: "", start: 3.5, len: 2 }
+  - { root_st: 5, quality: "", start: 5.5, len: 2.5 }
+  - { root_st: 9, quality: "m", start: 8, len: 1.5 }
+  - { root_st: 0, quality: "", start: 9.5, len: 2 }
+  - { root_st: 7, quality: "", start: 11.5, len: 2 }
+  - { root_st: 5, quality: "", start: 13.5, len: 2.5 }
+  - { root_st: 9, quality: "m", start: 16, len: 1.5 }
+  - { root_st: 0, quality: "", start: 17.5, len: 2 }
+  - { root_st: 7, quality: "", start: 19.5, len: 2 }
+  - { root_st: 5, quality: "", start: 21.5, len: 2.5 }
+  - { root_st: 9, quality: "m", start: 24, len: 1.5 }
+  - { root_st: 0, quality: "", start: 25.5, len: 2 }
+  - { root_st: 5, quality: "maj9", start: 27.5, len: 4.5 }
+remarks: "Long held tonic, then a 7-7-1 turn and a leap down a 5th; the two-bar call repeats, the last two bars drop an octave. Source window: bars 1-8 of the tab's 'Chorus' section (start = its 1-based beat 1)."

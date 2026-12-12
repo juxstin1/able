@@ -1,0 +1,54 @@
+id: daft-punk-da-funk-drop-hook
+artist: "Daft Punk"
+title: "Da Funk"
+section: drop
+role: hook
+genre: [french-house]
+key: "G minor"
+bpm: 111
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/daft-punk/da-funk"
+  revision: "rev 4, 2026-07-16, section instrumental hash ANmpJQYzOxy"
+  retrieved: 2026-12-12
+  sha256: "5ea85ebf91ab77c6b9248edc4fe66a03f7453be1ec146db5437eeb45ceb4ded9"
+confidence: community-transcription
+notes:
+  - { st: 0, start: 0, len: 2 }
+  - { st: -2, start: 2, len: 0.5 }
+  - { st: 0, start: 2.5, len: 0.5 }
+  - { st: 3, start: 3, len: 0.5 }
+  - { st: -5, start: 3.5, len: 2.5 }
+  - { st: -7, start: 6, len: 0.5 }
+  - { st: -5, start: 6.5, len: 0.5 }
+  - { st: -2, start: 7, len: 0.5 }
+  - { st: -9, start: 7.5, len: 2.5 }
+  - { st: -10, start: 10, len: 0.5 }
+  - { st: -9, start: 10.5, len: 0.5 }
+  - { st: -5, start: 11, len: 0.5 }
+  - { st: -12, start: 11.5, len: 2.5 }
+  - { st: -10, start: 14, len: 1 }
+  - { st: -9, start: 15, len: 1 }
+chords:
+  - { root_st: 0, quality: "m", start: 0, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 0.5, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 1.25, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 2, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 3, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 4, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 4.5, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 5.25, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 6, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 7, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 8, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 8.5, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 9.25, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 10, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 11, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 12, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 12.5, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 13.25, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 14, len: 0.5 }
+  - { root_st: 0, quality: "m", start: 15, len: 0.5 }
+remarks: "Tab section is 'Instrumental' (filed as drop). Each bar: short pickup notes into a long held note that ties across the barline; the held target falls each bar (5, b3, tonic, all below the tonic). Chords are entered as rhythmic stabs on i. Source window: bars 1-4 of the tab's 'Instrumental' section (start = its 1-based beat 1)."

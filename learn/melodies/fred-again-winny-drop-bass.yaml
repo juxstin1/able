@@ -1,0 +1,25 @@
+id: fred-again-winny-drop-bass
+artist: "Fred again.., Sammy Virji & Winny"
+title: "Winny"
+section: drop
+role: bass
+genre: [uk-garage, bass]
+key: "C# phrygian"
+bpm: 140
+bars: 4
+source:
+  kind: piano-roll
+  url: "https://www.youtube.com/watch?v=WL1r_fif0pA&t=582"
+  revision: "Modul8 video uploaded 2026-01-12, frame 09:42 (MAIN BASS clip)"
+  retrieved: 2026-12-12
+  sha256: "94ce3693b519777d047063d93f4be2b424e7c607effd7dfb1edf8cad47bf6bc4"
+confidence: visual-estimate
+notes:
+  - { st: 1, start: 0, len: 2 }
+  - { st: 0, start: 2, len: 4 }
+  - { st: -2, start: 6, len: 2 }
+  - { st: 1, start: 8, len: 2 }
+  - { st: 0, start: 10, len: 4 }
+  - { st: -2, start: 14, len: 1 }
+  - { st: 5, start: 15, len: 1 }
+remarks: "Modul8's recreation of the main drop bass (their 'MAIN BASS' clip), not the artists' session. The narration describes the same line: 2nd degree to the root, down to the b7, repeating, then up to the F# (the 4th) at the end. Long notes (2-4 beats) leaning on the phrygian b2-1 semitone. Key C# phrygian is the video's reading; bpm 140 is the Hooktheory tab's verse/chorus tempo, not shown in the frame. Read from a screenshot of a third-party remake's piano roll (https://www.youtube.com/watch?v=WL1r_fif0pA&t=582), 16th grid calibrated from bar 1 x=153.0 and bar 2 x=581.0; box lengths rounded to 16ths, so short gaps between notes are not measured."

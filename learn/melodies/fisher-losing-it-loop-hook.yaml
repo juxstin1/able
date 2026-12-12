@@ -1,0 +1,51 @@
+id: fisher-losing-it-loop-hook
+artist: "FISHER"
+title: "Losing It"
+section: loop
+role: hook
+genre: [tech-house]
+key: "G phrygian"
+bpm: 125
+bars: 4
+source:
+  kind: piano-roll
+  url: "https://topmusicarts.com/blogs/news/fisher-losing-it-deconstructed-and-hot-to-make-in-ableton"
+  revision: "article image 'Main Lead' clip, cached 2026-12-02 by the 12-02 study"
+  retrieved: 2026-12-02
+  sha256: "4c5c7bbb32b79039340e55e17ca1f2dde8cb028434cbb55ae41b51effc708131"
+confidence: visual-estimate
+notes:
+  - { st: 1, start: 0, len: 0.5 }
+  - { st: 0, start: 0.75, len: 0.5 }
+  - { st: 0, start: 1.5, len: 0.25 }
+  - { st: 1, start: 1.75, len: 0.25 }
+  - { st: 0, start: 2, len: 0.5 }
+  - { st: 0, start: 2.75, len: 0.5 }
+  - { st: 0, start: 3.5, len: 0.25 }
+  - { st: 1, start: 3.75, len: 0.25 }
+  - { st: 0, start: 4, len: 0.5 }
+  - { st: 0, start: 4.75, len: 0.5 }
+  - { st: 0, start: 5.5, len: 0.25 }
+  - { st: 1, start: 5.75, len: 0.25 }
+  - { st: 0, start: 6, len: 0.5 }
+  - { st: 0, start: 6.75, len: 0.5 }
+  - { st: 0, start: 7.5, len: 0.25 }
+  - { st: 1, start: 7.75, len: 0.25 }
+  - { st: 0, start: 8, len: 0.5 }
+  - { st: 0, start: 8.5, len: 0.5 }
+  - { st: 1, start: 9, len: 0.25 }
+  - { st: 1, start: 9.25, len: 0.25 }
+  - { st: 1, start: 9.5, len: 0.25 }
+  - { st: 0, start: 10, len: 0.5 }
+  - { st: 0, start: 10.75, len: 0.5 }
+  - { st: 0, start: 11.5, len: 0.25 }
+  - { st: 1, start: 11.75, len: 0.25 }
+  - { st: 0, start: 12, len: 0.5 }
+  - { st: 0, start: 12.75, len: 0.5 }
+  - { st: 0, start: 13.5, len: 0.25 }
+  - { st: 1, start: 13.75, len: 0.25 }
+  - { st: 0, start: 14, len: 0.5 }
+  - { st: 0, start: 14.75, len: 0.5 }
+  - { st: 0, start: 15.5, len: 0.25 }
+  - { st: 1, start: 15.75, len: 0.25 }
+remarks: "The remake's 'Main Lead' clip. Key labelling as for the bass. The clip has a Swing groove applied in Live (name truncated in the image), so real onsets are later than this straight grid. Its G# accents fall where the bass plays G and vice versa: the two parts interlock rather than double. Read from a screenshot of a third-party remake's piano roll (https://topmusicarts.com/blogs/news/fisher-losing-it-deconstructed-and-hot-to-make-in-ableton), 16th grid calibrated from bar 1 x=283.0 and bar 2 x=548.0; box lengths rounded to 16ths, so short gaps between notes are not measured."

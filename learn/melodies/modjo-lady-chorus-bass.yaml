@@ -1,0 +1,47 @@
+id: modjo-lady-chorus-bass
+artist: "Modjo"
+title: "Lady (Hear Me Tonight)"
+section: chorus
+role: bass
+genre: [french-house]
+key: "Bb minor"
+bpm: 127
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/modjo/lady"
+  revision: "rev 2, 2023-12-28, section chorus hash kygzBnkbgKB"
+  retrieved: 2026-12-12
+  sha256: "367d02c3affeed98bda0120520b15b95b5433a1dfcfbfe68be9c293f650588bb"
+confidence: community-transcription
+notes:
+  - { st: -24, start: 0, len: 0.75 }
+  - { st: -17, start: 0.75, len: 0.25 }
+  - { st: -10, start: 1.5, len: 1 }
+  - { st: -12, start: 2.5, len: 0.5 }
+  - { st: -17, start: 3.5, len: 0.5 }
+  - { st: -24, start: 4, len: 0.75 }
+  - { st: -17, start: 4.75, len: 0.25 }
+  - { st: -10, start: 5.5, len: 1 }
+  - { st: -12, start: 6.5, len: 0.5 }
+  - { st: -17, start: 7.5, len: 0.5 }
+  - { st: -28, start: 8, len: 0.75 }
+  - { st: -21, start: 8.75, len: 0.25 }
+  - { st: -14, start: 9.5, len: 1 }
+  - { st: -16, start: 10.5, len: 0.5 }
+  - { st: -21, start: 11.5, len: 0.5 }
+  - { st: -28, start: 12, len: 0.75 }
+  - { st: -21, start: 12.75, len: 0.25 }
+  - { st: -14, start: 13.5, len: 0.5 }
+  - { st: -16, start: 14, len: 1 }
+  - { st: -17, start: 15, len: 1 }
+chords:
+  - { root_st: 0, quality: "m9", start: 0, len: 1.5 }
+  - { root_st: 0, quality: "m7", start: 1.5, len: 2.5 }
+  - { root_st: 0, quality: "m9", start: 4, len: 1.5 }
+  - { root_st: 0, quality: "m7", start: 5.5, len: 2.5 }
+  - { root_st: 10, quality: "7", start: 8, len: 1.5 }
+  - { root_st: 8, quality: "add9", start: 9.5, len: 2.5 }
+  - { root_st: 10, quality: "7", start: 12, len: 1.5 }
+  - { root_st: 8, quality: "add9", start: 13.5, len: 2.5 }
+remarks: "Role is inferred: the tab does not label the part. It is entered two to three octaves below the tonic, starts every bar on the chord root and outlines root-5-9-octave-5, which is a bass shape, not the sung line. Treat it as the riff's lowest voice. Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1). Inversions: root st 10 (7) over st 8 at 8; root st 10 (7) over st 8 at 12."

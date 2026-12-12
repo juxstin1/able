@@ -1,0 +1,36 @@
+id: avicii-levels-drop-hook
+artist: "Avicii"
+title: "Levels"
+section: drop
+role: hook
+genre: [progressive-house, edm]
+key: "C# minor"
+bpm: 127
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/avicii/levels"
+  revision: "rev 1, 2023-08-01, section instrumental hash ROmNKNKBgNw"
+  retrieved: 2026-12-12
+  sha256: "1ad39133ecfdc065b9df3d75c4c01ad273bf94061683f7dccc21b6a2cc51cf96"
+confidence: community-transcription
+notes:
+  - { st: 3, start: 0, len: 2 }
+  - { st: 3, start: 2, len: 2 }
+  - { st: 2, start: 4, len: 1.5 }
+  - { st: 3, start: 5.5, len: 2.5 }
+  - { st: 10, start: 8, len: 2 }
+  - { st: 7, start: 10, len: 2 }
+  - { st: 5, start: 12, len: 1 }
+  - { st: 7, start: 13, len: 0.5 }
+  - { st: 3, start: 13.5, len: 2.5 }
+chords:
+  - { root_st: 0, quality: "m", start: 0, len: 2 }
+  - { root_st: 3, quality: "", start: 2, len: 2 }
+  - { root_st: 10, quality: "", start: 4, len: 1.5 }
+  - { root_st: 8, quality: "add9", start: 5.5, len: 2.5 }
+  - { root_st: 0, quality: "m7", start: 8, len: 2 }
+  - { root_st: 3, quality: "", start: 10, len: 2 }
+  - { root_st: 10, quality: "", start: 12, len: 1.5 }
+  - { root_st: 8, quality: "sus2", start: 13.5, len: 2.5 }
+remarks: "Tab section is 'Instrumental' (filed as drop); the tab does not say which part it transcribes. Long notes (half and dotted-quarter) moving by step and small leaps over i - III - VII - VI. Source window: bars 1-4 of the tab's 'Instrumental' section (start = its 1-based beat 1)."

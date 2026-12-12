@@ -1,0 +1,55 @@
+id: swedish-house-mafia-greyhound-verse-lead
+artist: "Swedish House Mafia"
+title: "Greyhound"
+section: verse
+role: lead
+genre: [progressive-house, edm]
+key: "G minor"
+bpm: 128
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/swedish-house-mafia/greyhound"
+  revision: "rev 1, 2015-06-19, section verse hash veoYpY-axdn"
+  retrieved: 2026-12-12
+  sha256: "86021d99086f41cf52d7bf50d29c75865cae1d9949fd2395e10ebcff5efdcde8"
+confidence: community-transcription
+notes:
+  - { st: -12, start: 0, len: 0.25 }
+  - { st: 0, start: 0.25, len: 0.25 }
+  - { st: -12, start: 0.75, len: 0.25 }
+  - { st: 0, start: 1.25, len: 0.25 }
+  - { st: -12, start: 1.75, len: 0.25 }
+  - { st: 2, start: 2.25, len: 0.25 }
+  - { st: -10, start: 2.5, len: 0.25 }
+  - { st: 3, start: 3, len: 0.25 }
+  - { st: 3, start: 3.5, len: 0.25 }
+  - { st: -12, start: 4, len: 0.25 }
+  - { st: 0, start: 4.25, len: 0.25 }
+  - { st: -12, start: 4.75, len: 0.25 }
+  - { st: 0, start: 5.25, len: 0.25 }
+  - { st: -12, start: 5.75, len: 0.25 }
+  - { st: 0, start: 6.25, len: 0.25 }
+  - { st: 2, start: 6.5, len: 0.25 }
+  - { st: -2, start: 7, len: 0.25 }
+  - { st: -2, start: 7.5, len: 0.25 }
+  - { st: -2, start: 8, len: 0.25 }
+  - { st: 0, start: 8.25, len: 0.25 }
+  - { st: -12, start: 8.75, len: 0.25 }
+  - { st: 0, start: 9.25, len: 0.25 }
+  - { st: -12, start: 9.75, len: 0.25 }
+  - { st: 2, start: 10.25, len: 0.25 }
+  - { st: -10, start: 10.5, len: 0.25 }
+  - { st: 2, start: 10.75, len: 0.25 }
+  - { st: 3, start: 11, len: 0.25 }
+  - { st: 3, start: 11.5, len: 0.25 }
+  - { st: -12, start: 12, len: 0.25 }
+  - { st: 0, start: 12.25, len: 0.25 }
+  - { st: -12, start: 12.75, len: 0.25 }
+  - { st: 0, start: 13.25, len: 0.25 }
+  - { st: -12, start: 13.75, len: 0.25 }
+  - { st: 0, start: 14.25, len: 0.25 }
+  - { st: 2, start: 14.5, len: 0.25 }
+  - { st: -2, start: 15, len: 0.25 }
+  - { st: -2, start: 15.5, len: 0.25 }
+remarks: "Sixteenth octave-pump riff: the low tonic on 0, 0.75 and 1.75 with an upper tone a sixteenth after each, then a short climb. No chords entered. Source window: bars 1-4 of the tab's 'Verse' section (start = its 1-based beat 1)."

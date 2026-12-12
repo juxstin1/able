@@ -1,0 +1,81 @@
+id: mk-17-verse-vocal
+artist: "MK"
+title: "17"
+section: verse
+role: vocal
+genre: [house]
+key: "C minor"
+bpm: 122
+bars: 8
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/mk/17"
+  revision: "rev 2, 2023-10-26, section verse hash yvmraJQzoOW"
+  retrieved: 2026-12-12
+  sha256: "6acf6e53f7e018c30a814c218c2a2628bcfce115049fc6ffa9748471cf4198d0"
+confidence: community-transcription
+notes:
+  - { st: 12, start: 0, len: 1 }
+  - { st: 10, start: 1, len: 1 }
+  - { st: 7, start: 2, len: 0.5 }
+  - { st: 3, start: 2.5, len: 1 }
+  - { st: 12, start: 3.5, len: 1 }
+  - { st: 10, start: 4.5, len: 1 }
+  - { st: 10, start: 5.5, len: 0.5 }
+  - { st: 7, start: 6, len: 1 }
+  - { st: 3, start: 7, len: 1 }
+  - { st: 12, start: 8, len: 1 }
+  - { st: 10, start: 9, len: 1 }
+  - { st: 7, start: 10, len: 0.5 }
+  - { st: 3, start: 10.5, len: 1 }
+  - { st: 12, start: 11.5, len: 1 }
+  - { st: 10, start: 12.5, len: 1 }
+  - { st: 10, start: 13.5, len: 0.5 }
+  - { st: 7, start: 14, len: 1 }
+  - { st: 3, start: 15, len: 1 }
+  - { st: 10, start: 16.5, len: 0.5 }
+  - { st: 10, start: 17, len: 0.5 }
+  - { st: 10, start: 17.5, len: 0.5 }
+  - { st: 7, start: 18, len: 1 }
+  - { st: 7, start: 19, len: 0.5 }
+  - { st: 7, start: 19.5, len: 0.5 }
+  - { st: 10, start: 20, len: 0.75 }
+  - { st: 10, start: 20.75, len: 0.75 }
+  - { st: 12, start: 21.5, len: 0.5 }
+  - { st: 7, start: 22, len: 0.5 }
+  - { st: 7, start: 22.5, len: 0.5 }
+  - { st: 7, start: 23, len: 0.5 }
+  - { st: 7, start: 23.5, len: 0.5 }
+  - { st: 10, start: 24, len: 0.75 }
+  - { st: 10, start: 24.75, len: 0.75 }
+  - { st: 12, start: 25.5, len: 1 }
+  - { st: 7, start: 26.5, len: 0.5 }
+  - { st: 7, start: 27, len: 0.5 }
+  - { st: 7, start: 27.5, len: 0.5 }
+  - { st: 10, start: 28, len: 0.75 }
+  - { st: 10, start: 28.75, len: 0.75 }
+  - { st: 12, start: 29.5, len: 0.5 }
+  - { st: 7, start: 30, len: 0.5 }
+  - { st: 7, start: 30.5, len: 0.5 }
+  - { st: 7, start: 31, len: 0.5 }
+  - { st: 7, start: 31.5, len: 0.5 }
+chords:
+  - { root_st: 5, quality: "m7", start: 0, len: 6.5 }
+  - { root_st: 5, quality: "sus4", start: 6.5, len: 0.75 }
+  - { root_st: 5, quality: "sus4", start: 7.25, len: 0.75 }
+  - { root_st: 8, quality: "", start: 8, len: 2.5 }
+  - { root_st: 8, quality: "maj7", start: 10.5, len: 0.75 }
+  - { root_st: 8, quality: "maj7", start: 11.25, len: 0.75 }
+  - { root_st: 10, quality: "", start: 12, len: 2.5 }
+  - { root_st: 10, quality: "sus4", start: 14.5, len: 0.75 }
+  - { root_st: 10, quality: "", start: 15.25, len: 0.75 }
+  - { root_st: 5, quality: "m7", start: 16, len: 6.5 }
+  - { root_st: 5, quality: "sus4", start: 22.5, len: 0.75 }
+  - { root_st: 5, quality: "sus4", start: 23.25, len: 0.75 }
+  - { root_st: 8, quality: "", start: 24, len: 2.5 }
+  - { root_st: 8, quality: "maj7", start: 26.5, len: 0.75 }
+  - { root_st: 8, quality: "maj7", start: 27.25, len: 0.75 }
+  - { root_st: 10, quality: "", start: 28, len: 2.5 }
+  - { root_st: 10, quality: "sus4", start: 30.5, len: 0.75 }
+  - { root_st: 10, quality: "", start: 31.25, len: 0.75 }
+remarks: "Falls from the octave through b7-5-b3 each bar; bars 5-8 narrow to the b7, octave and 5th with dotted-eighth pushes. Source window: bars 1-8 of the tab's 'Verse' section (start = its 1-based beat 1). Chord qualities approximated to the nearest lib/harmony.ts quality: root st 5 with intervals {0,5,7,9} stored as sus4; root st 5 with intervals {0,5,7,9} stored as sus4; root st 8 with intervals {0,4,7,9,11} stored as maj7; root st 8 with intervals {0,4,7,9,11} stored as maj7; root st 5 with intervals {0,5,7,9} stored as sus4; root st 5 with intervals {0,5,7,9} stored as sus4; root st 8 with intervals {0,4,7,9,11} stored as maj7; root st 8 with intervals {0,4,7,9,11} stored as maj7."

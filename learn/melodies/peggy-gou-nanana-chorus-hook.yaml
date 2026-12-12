@@ -1,0 +1,45 @@
+id: peggy-gou-nanana-chorus-hook
+artist: "Peggy Gou"
+title: "(It Goes Like) Nanana"
+section: chorus
+role: hook
+genre: [house]
+key: "C dorian"
+bpm: 130
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/peggy-gou/%28it-goes-like%29-nanana"
+  revision: "rev 2, 2024-04-02, section pre-chorus-and-chorus hash ROmNbpXQmNw"
+  retrieved: 2026-12-12
+  sha256: "0971db99a8724a9a06c05be8859f23b7d37cf2de5b571ddc6f8f785dab64be7a"
+confidence: community-transcription
+notes:
+  - { st: -5, start: 0, len: 0.5 }
+  - { st: -5, start: 1.5, len: 0.5 }
+  - { st: 0, start: 2, len: 0.75 }
+  - { st: -2, start: 2.75, len: 0.75 }
+  - { st: -3, start: 3.5, len: 0.5 }
+  - { st: -7, start: 4, len: 0.5 }
+  - { st: -7, start: 5.5, len: 0.5 }
+  - { st: -2, start: 6, len: 0.75 }
+  - { st: -3, start: 6.75, len: 0.75 }
+  - { st: -7, start: 7.5, len: 0.5 }
+  - { st: -5, start: 8, len: 0.5 }
+  - { st: -5, start: 9.5, len: 0.5 }
+  - { st: 0, start: 10, len: 0.75 }
+  - { st: -2, start: 10.75, len: 0.75 }
+  - { st: -3, start: 11.5, len: 0.5 }
+  - { st: -7, start: 12, len: 0.5 }
+  - { st: -7, start: 13.5, len: 0.5 }
+  - { st: -2, start: 14, len: 0.75 }
+  - { st: -3, start: 14.75, len: 0.75 }
+  - { st: -7, start: 15.5, len: 0.5 }
+chords:
+  - { root_st: 0, quality: "m", start: 0, len: 4 }
+  - { root_st: 3, quality: "", start: 4, len: 2 }
+  - { root_st: 5, quality: "", start: 6, len: 2 }
+  - { root_st: 0, quality: "m", start: 8, len: 4 }
+  - { root_st: 3, quality: "", start: 12, len: 2 }
+  - { root_st: 5, quality: "", start: 14, len: 2 }
+remarks: "Tab section is 'Pre-Chorus and Chorus'; this is bars 9-12, the chorus. Two-bar cell: repeated 5th (then 4th) below, up to the tonic or b7, falling through the dorian 6th. Source window: bars 9-12 of the tab's 'Pre-Chorus and Chorus' section (start = its 1-based beat 33)."

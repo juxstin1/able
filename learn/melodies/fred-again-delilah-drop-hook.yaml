@@ -1,0 +1,48 @@
+id: fred-again-delilah-drop-hook
+artist: "Fred again.."
+title: "Delilah (pull me out of this)"
+section: drop
+role: hook
+genre: [house, uk-garage]
+key: "Bb major"
+bpm: 134
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/fred-again/delilah-%28pull-me-out-of-this%29"
+  revision: "rev 1, 2024-12-29, section instrumental hash yvgPwDaKmYq"
+  retrieved: 2026-12-02
+  sha256: "49553b88da02a6c8b11c4e285b6ed840580565eafb8cfa1ceabfc858275787e9"
+confidence: community-transcription
+notes:
+  - { st: 0, start: 1, len: 0.5 }
+  - { st: 0, start: 1.5, len: 0.5 }
+  - { st: 2, start: 2, len: 0.5 }
+  - { st: 2, start: 2.5, len: 0.5 }
+  - { st: 4, start: 3, len: 0.5 }
+  - { st: 0, start: 3.75, len: 1.25 }
+  - { st: 0, start: 5, len: 0.5 }
+  - { st: 0, start: 5.5, len: 0.5 }
+  - { st: 2, start: 6, len: 0.5 }
+  - { st: 2, start: 6.5, len: 0.5 }
+  - { st: 4, start: 7, len: 0.5 }
+  - { st: 0, start: 7.75, len: 1.25 }
+  - { st: 0, start: 9, len: 0.5 }
+  - { st: 0, start: 9.5, len: 0.5 }
+  - { st: 2, start: 10, len: 0.5 }
+  - { st: 2, start: 10.5, len: 0.5 }
+  - { st: 4, start: 11, len: 0.5 }
+  - { st: -1, start: 11.75, len: 1.25 }
+  - { st: -1, start: 13, len: 0.5 }
+  - { st: -1, start: 13.5, len: 0.5 }
+  - { st: 2, start: 14, len: 0.5 }
+  - { st: 0, start: 14.5, len: 0.25 }
+  - { st: 2, start: 15, len: 0.5 }
+  - { st: 0, start: 15.5, len: 0.25 }
+chords:
+  - { root_st: 5, quality: "", start: 1, len: 2.75 }
+  - { root_st: 5, quality: "", start: 3.75, len: 4 }
+  - { root_st: 9, quality: "m", start: 7.75, len: 4 }
+  - { root_st: 7, quality: "", start: 11.75, len: 4 }
+  - { root_st: 5, quality: "", start: 15.75, len: 0.25 }
+remarks: "Tab section is 'Instrumental' (filed as drop). One-bar rising cell (1-1-2-2-3) whose return to the tonic anticipates the next downbeat by a sixteenth and ties over it; bar 4 varies the cell. 12-02 study excerpt. Source window: bars 1-4 of the tab's 'Instrumental' section (start = its 1-based beat 1). Inversions: root st 9 (m) over st 4 at 7.75; root st 7 (major) over st 2 at 11.75."

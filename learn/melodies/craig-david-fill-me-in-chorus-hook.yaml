@@ -1,0 +1,52 @@
+id: craig-david-fill-me-in-chorus-hook
+artist: "Craig David"
+title: "Fill Me In"
+section: chorus
+role: hook
+genre: [uk-garage, 2-step]
+key: "C minor"
+bpm: 132
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/craig-david/fill-me-in"
+  revision: "rev 2, 2025-11-23, section chorus hash RPxe-Z-jqxb"
+  retrieved: 2026-12-12
+  sha256: "b12dcfc153d5eeca78d3fe478fa1f779ea17a7fbdf40079950fbd4223f3f7389"
+confidence: community-transcription
+notes:
+  - { st: 7, start: 0, len: 1 }
+  - { st: 5, start: 1, len: 0.5 }
+  - { st: 3, start: 1.5, len: 0.5 }
+  - { st: 3, start: 2, len: 0.5 }
+  - { st: 3, start: 2.5, len: 0.5 }
+  - { st: 3, start: 3, len: 1 }
+  - { st: 3, start: 4, len: 1 }
+  - { st: 3, start: 5, len: 1 }
+  - { st: 0, start: 6, len: 0.5 }
+  - { st: 0, start: 6.5, len: 0.25 }
+  - { st: 0, start: 6.75, len: 0.25 }
+  - { st: 0, start: 7, len: 0.5 }
+  - { st: 3, start: 7.5, len: 0.5 }
+  - { st: 7, start: 8, len: 1 }
+  - { st: 5, start: 9, len: 0.5 }
+  - { st: 3, start: 9.5, len: 0.5 }
+  - { st: 3, start: 10, len: 0.5 }
+  - { st: 0, start: 10.5, len: 0.5 }
+  - { st: 3, start: 11, len: 0.5 }
+  - { st: 0, start: 11.5, len: 0.5 }
+  - { st: 3, start: 12, len: 1 }
+  - { st: 3, start: 13, len: 1 }
+  - { st: 0, start: 14, len: 0.5 }
+  - { st: 0, start: 15, len: 0.5 }
+  - { st: 3, start: 15.5, len: 0.5 }
+chords:
+  - { root_st: 0, quality: "m7", start: 0, len: 1.5 }
+  - { root_st: 7, quality: "m", start: 1.5, len: 4 }
+  - { root_st: 7, quality: "m7", start: 5.5, len: 0.5 }
+  - { root_st: 8, quality: "maj7", start: 6.5, len: 1.5 }
+  - { root_st: 0, quality: "m7", start: 8, len: 1.5 }
+  - { root_st: 7, quality: "m", start: 9.5, len: 4 }
+  - { root_st: 7, quality: "m7", start: 13.5, len: 0.5 }
+  - { root_st: 8, quality: "maj7", start: 14.5, len: 1.5 }
+remarks: "Two-bar cell: falls 5-4-b3 then sits on the b3 and tonic with sixteenth pickups. The tab's v(#5) chord is approximated (see below). Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1). Chord qualities approximated to the nearest lib/harmony.ts quality: root st 7 with intervals {0,3,8} stored as m; root st 7 with intervals {0,3,8} stored as m."

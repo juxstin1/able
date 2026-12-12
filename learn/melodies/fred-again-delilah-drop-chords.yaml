@@ -1,0 +1,39 @@
+id: fred-again-delilah-drop-chords
+artist: "Fred again.."
+title: "Delilah (pull me out of this)"
+section: drop
+role: chords
+genre: [house, uk-garage]
+key: "Bb major"
+bpm: 134
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/fred-again/delilah-%28pull-me-out-of-this%29"
+  revision: "rev 1, 2024-12-29, section instrumental hash yvgPwDaKmYq"
+  retrieved: 2026-12-02
+  sha256: "49553b88da02a6c8b11c4e285b6ed840580565eafb8cfa1ceabfc858275787e9"
+confidence: community-transcription
+notes:
+  - { st: 5, start: 1, len: 2.75 }
+  - { st: 9, start: 1, len: 2.75 }
+  - { st: 12, start: 1, len: 2.75 }
+  - { st: 5, start: 3.75, len: 4 }
+  - { st: 9, start: 3.75, len: 4 }
+  - { st: 12, start: 3.75, len: 4 }
+  - { st: 4, start: 7.75, len: 4 }
+  - { st: 9, start: 7.75, len: 4 }
+  - { st: 12, start: 7.75, len: 4 }
+  - { st: 2, start: 11.75, len: 4 }
+  - { st: 7, start: 11.75, len: 4 }
+  - { st: 11, start: 11.75, len: 4 }
+  - { st: 5, start: 15.75, len: 0.25 }
+  - { st: 9, start: 15.75, len: 0.25 }
+  - { st: 12, start: 15.75, len: 0.25 }
+chords:
+  - { root_st: 5, quality: "", start: 1, len: 2.75 }
+  - { root_st: 5, quality: "", start: 3.75, len: 4 }
+  - { root_st: 9, quality: "m", start: 7.75, len: 4 }
+  - { root_st: 7, quality: "", start: 11.75, len: 4 }
+  - { root_st: 5, quality: "", start: 15.75, len: 0.25 }
+remarks: "Eb - Gm/D - F/C: the inversions make the lowest voices descend Eb-D-C under a repeating top line. Chord changes land a sixteenth early (beat 3.75), like the melody. 12-02 study excerpt. Source window: bars 1-4 of the tab's 'Instrumental' section (start = its 1-based beat 1). notes = the tab's chord symbols spelled in close position from the entered bass note (inversions kept, omitted tones left out); the recording's actual voicing and register are not transcribed. Inversions: root st 9 (m) over st 4 at 7.75; root st 7 (major) over st 2 at 11.75."

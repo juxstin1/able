@@ -1,0 +1,55 @@
+id: pinkpantheress-pain-verse-vocal
+artist: "PinkPantheress"
+title: "Pain"
+section: verse
+role: vocal
+genre: [uk-garage, pop]
+key: "D major"
+bpm: 126
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/pinkpantheress/pain"
+  revision: "rev 1, 2026-10-12, section verse hash OmNOlywrAgN"
+  retrieved: 2026-12-12
+  sha256: "2eea6057bab53df20ea72d2c8db17bf9402d1d694a64edd66e977015041573e9"
+confidence: community-transcription
+notes:
+  - { st: 4, start: 0.5, len: 0.5 }
+  - { st: -1, start: 1, len: 0.5 }
+  - { st: -1, start: 1.5, len: 0.5 }
+  - { st: -1, start: 2, len: 0.5 }
+  - { st: -1, start: 2.5, len: 0.5 }
+  - { st: -1, start: 3, len: 0.5 }
+  - { st: -1, start: 3.5, len: 0.5 }
+  - { st: -3, start: 4, len: 0.5 }
+  - { st: -5, start: 5, len: 0.5 }
+  - { st: -5, start: 5.5, len: 0.5 }
+  - { st: 2, start: 6, len: 0.5 }
+  - { st: 4, start: 6.5, len: 0.5 }
+  - { st: 2, start: 7, len: 0.5 }
+  - { st: 0, start: 7.5, len: 0.5 }
+  - { st: -5, start: 8, len: 0.5 }
+  - { st: 2, start: 9, len: 0.5 }
+  - { st: 4, start: 9.5, len: 0.5 }
+  - { st: -1, start: 10, len: 0.5 }
+  - { st: -1, start: 10.5, len: 0.5 }
+  - { st: -1, start: 11, len: 0.5 }
+  - { st: -1, start: 11.5, len: 0.5 }
+  - { st: -3, start: 12, len: 0.5 }
+  - { st: -5, start: 13, len: 0.5 }
+  - { st: -3, start: 13.5, len: 0.5 }
+  - { st: 2, start: 14, len: 0.5 }
+  - { st: 4, start: 14.5, len: 0.5 }
+  - { st: -1, start: 15, len: 0.5 }
+  - { st: -1, start: 15.5, len: 0.5 }
+chords:
+  - { root_st: 9, quality: "m", start: 0, len: 1.5 }
+  - { root_st: 5, quality: "maj7", start: 1.5, len: 2.5 }
+  - { root_st: 4, quality: "m", start: 4, len: 1.5 }
+  - { root_st: 0, quality: "maj7", start: 5.5, len: 2.5 }
+  - { root_st: 9, quality: "m", start: 8, len: 1.5 }
+  - { root_st: 5, quality: "maj7", start: 9.5, len: 2.5 }
+  - { root_st: 4, quality: "m", start: 12, len: 1.5 }
+  - { root_st: 0, quality: "maj7", start: 13.5, len: 2.5 }
+remarks: "Even eighths almost throughout; long runs on one pitch (the 7th) then a 2-3-2-1 turn. Several chords are entered as bare roots (third and fifth omitted). Source window: bars 1-4 of the tab's 'Verse' section (start = its 1-based beat 1). 4 chord(s) are entered with the third omitted (power chords); `quality` gives the scale's triad there, so those thirds are inferred, not transcribed."

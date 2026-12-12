@@ -1,0 +1,47 @@
+id: stardust-music-sounds-better-with-you-chorus-hook
+artist: "Stardust"
+title: "Music Sounds Better With You"
+section: chorus
+role: hook
+genre: [french-house]
+key: "A minor"
+bpm: 124
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/stardust/music-sounds-better-with-you"
+  revision: "rev 3, 2026-06-29, section chorus hash d_gw_QzbMgG"
+  retrieved: 2026-12-12
+  sha256: "4e53083a5f68bf06104b5f03111dc3783393147d538cb2145007285432074980"
+confidence: community-transcription
+notes:
+  - { st: -5, start: 0, len: 0.5 }
+  - { st: -12, start: 0.5, len: 1 }
+  - { st: -9, start: 1.5, len: 1 }
+  - { st: -7, start: 2.5, len: 0.5 }
+  - { st: -14, start: 8.5, len: 0.5 }
+  - { st: -7, start: 9, len: 1 }
+  - { st: -7, start: 10, len: 0.5 }
+  - { st: -9, start: 11.5, len: 0.5 }
+  - { st: -5, start: 12, len: 0.5 }
+  - { st: -4, start: 12.5, len: 0.5 }
+  - { st: -6, start: 13, len: 0.5 }
+  - { st: -7, start: 13.5, len: 0.5 }
+  - { st: -7, start: 14, len: 0.5 }
+  - { st: -9, start: 14.5, len: 0.5 }
+  - { st: -7, start: 15, len: 0.5 }
+  - { st: -5, start: 15.5, len: 0.5 }
+chords:
+  - { root_st: 7, quality: "m7", start: 0, len: 0.75 }
+  - { root_st: 7, quality: "m7", start: 0.75, len: 0.75 }
+  - { root_st: 8, quality: "maj7", start: 1.5, len: 2.5 }
+  - { root_st: 7, quality: "m7", start: 4, len: 0.75 }
+  - { root_st: 7, quality: "m7", start: 4.75, len: 0.75 }
+  - { root_st: 8, quality: "maj7", start: 5.5, len: 2.5 }
+  - { root_st: 7, quality: "m7", start: 8, len: 0.75 }
+  - { root_st: 7, quality: "m7", start: 8.75, len: 0.75 }
+  - { root_st: 8, quality: "maj7", start: 9.5, len: 2.5 }
+  - { root_st: 7, quality: "m7", start: 12, len: 0.75 }
+  - { root_st: 7, quality: "m7", start: 12.75, len: 0.75 }
+  - { root_st: 0, quality: "m", start: 13.5, len: 2.5 }
+remarks: "Bar 2 is empty; bar 4 is a chromatic turn (5, b6, #4, 4) that sinks to the b3 and climbs back to the 5th. Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1). 1 note(s) shortened at the window end. Inversions: root st 7 (m7) over st 10 at 12; root st 7 (m7) over st 10 at 12.75."

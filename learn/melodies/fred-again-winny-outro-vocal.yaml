@@ -1,0 +1,56 @@
+id: fred-again-winny-outro-vocal
+artist: "Fred again.., Sammy Virji & Winny"
+title: "Winny"
+section: outro
+role: vocal
+genre: [uk-garage, bass]
+key: "C# minor"
+bpm: 93
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/fred-again/winny"
+  revision: "rev 1, 2025-11-28, section outro hash d_gw_XybrgG"
+  retrieved: 2026-12-02
+  sha256: "be6f68e74a2a0c5029dd7d65fab1d403d6232eca9e4b3d8d0c40290c73495a85"
+confidence: community-transcription
+notes:
+  - { st: 5, start: 0, len: 2 }
+  - { st: 5, start: 2, len: 0.25 }
+  - { st: 3, start: 2.25, len: 0.25 }
+  - { st: 5, start: 2.5, len: 0.25 }
+  - { st: 3, start: 2.75, len: 0.25 }
+  - { st: 5, start: 3, len: 0.25 }
+  - { st: 3, start: 3.25, len: 0.75 }
+  - { st: 7, start: 4, len: 0.5 }
+  - { st: 3, start: 4.5, len: 1.5 }
+  - { st: 5, start: 6, len: 0.25 }
+  - { st: 3, start: 6.25, len: 0.25 }
+  - { st: 5, start: 6.5, len: 0.25 }
+  - { st: 3, start: 6.75, len: 0.25 }
+  - { st: 5, start: 7, len: 0.25 }
+  - { st: 3, start: 7.25, len: 0.25 }
+  - { st: 5, start: 7.5, len: 0.25 }
+  - { st: 3, start: 7.75, len: 0.25 }
+  - { st: 5, start: 8, len: 0.25 }
+  - { st: 3, start: 8.25, len: 0.25 }
+  - { st: 0, start: 8.5, len: 1.5 }
+  - { st: 5, start: 10, len: 0.25 }
+  - { st: 3, start: 10.25, len: 0.25 }
+  - { st: 5, start: 10.5, len: 0.25 }
+  - { st: 3, start: 10.75, len: 0.25 }
+  - { st: 5, start: 11, len: 0.25 }
+  - { st: 3, start: 11.25, len: 0.75 }
+  - { st: 7, start: 12, len: 0.25 }
+  - { st: 5, start: 12.25, len: 0.25 }
+  - { st: 3, start: 12.5, len: 0.5 }
+  - { st: 0, start: 13, len: 0.5 }
+  - { st: 3, start: 13.5, len: 1 }
+  - { st: 5, start: 14.5, len: 0.75 }
+  - { st: 7, start: 15.25, len: 0.25 }
+  - { st: 7, start: 15.5, len: 0.25 }
+  - { st: 7, start: 15.75, len: 0.25 }
+chords:
+  - { root_st: 0, quality: "m", start: 0, len: 8 }
+  - { root_st: 5, quality: "m", start: 8, len: 8 }
+remarks: "Outro is entered at 93 bpm, not the 140 of verse/chorus. Rapid 16th oscillation between the 4th and minor 3rd. Source window: bars 1-4 of the tab's 'Outro' section (start = its 1-based beat 1)."

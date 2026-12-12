@@ -1,0 +1,68 @@
+id: sammy-virji-if-u-need-it-chorus-hook
+artist: "Sammy Virji"
+title: "If U Need It"
+section: chorus
+role: hook
+genre: [uk-garage]
+key: "Bb minor"
+bpm: 130
+bars: 8
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/sammy-virji/if-u-need-it"
+  revision: "rev 1, 2025-05-05, section chorus hash WeglYPkAxrY"
+  retrieved: 2026-12-12
+  sha256: "6924235219556e61283db23f4da0d41560dd02d95d4fc29ed54f66ae977b8690"
+confidence: community-transcription
+notes:
+  - { st: 3, start: 3.5, len: 0.5 }
+  - { st: 7, start: 4, len: 0.5 }
+  - { st: 3, start: 4.5, len: 0.5 }
+  - { st: 3, start: 5, len: 0.5 }
+  - { st: 5, start: 5.5, len: 0.5 }
+  - { st: 5, start: 6, len: 0.5 }
+  - { st: 0, start: 6.5, len: 0.5 }
+  - { st: 0, start: 7, len: 0.5 }
+  - { st: 0, start: 7.5, len: 0.5 }
+  - { st: 3, start: 8, len: 0.5 }
+  - { st: 3, start: 8.5, len: 0.5 }
+  - { st: 5, start: 9, len: 1 }
+  - { st: 7, start: 10, len: 1 }
+  - { st: 7, start: 12, len: 0.5 }
+  - { st: 3, start: 12.5, len: 0.5 }
+  - { st: 3, start: 13, len: 0.5 }
+  - { st: 5, start: 13.5, len: 0.5 }
+  - { st: 5, start: 14, len: 0.5 }
+  - { st: 0, start: 14.5, len: 0.5 }
+  - { st: 0, start: 15, len: 0.5 }
+  - { st: 0, start: 15.5, len: 0.5 }
+  - { st: 3, start: 16, len: 0.5 }
+  - { st: 3, start: 16.5, len: 0.5 }
+  - { st: 5, start: 17, len: 1 }
+  - { st: 5, start: 18, len: 0.5 }
+  - { st: 3, start: 19, len: 0.5 }
+  - { st: 5, start: 19.5, len: 0.5 }
+  - { st: 7, start: 20, len: 0.5 }
+  - { st: 3, start: 20.5, len: 0.5 }
+  - { st: 3, start: 21, len: 0.5 }
+  - { st: 5, start: 21.5, len: 0.5 }
+  - { st: 5, start: 22, len: 1 }
+  - { st: 3, start: 23, len: 1 }
+  - { st: 0, start: 26.5, len: 0.5 }
+  - { st: 3, start: 27, len: 0.5 }
+  - { st: 5, start: 27.5, len: 0.5 }
+  - { st: 7, start: 28, len: 0.5 }
+  - { st: 3, start: 28.5, len: 0.5 }
+  - { st: 3, start: 29, len: 0.5 }
+  - { st: 5, start: 29.5, len: 0.5 }
+  - { st: 5, start: 30, len: 1 }
+  - { st: 3, start: 31, len: 1 }
+chords:
+  - { root_st: 0, quality: "m", start: 4, len: 4 }
+  - { root_st: 10, quality: "", start: 8, len: 4 }
+  - { root_st: 8, quality: "", start: 12, len: 4 }
+  - { root_st: 5, quality: "m", start: 16, len: 4 }
+  - { root_st: 0, quality: "m", start: 20, len: 4 }
+  - { root_st: 10, quality: "", start: 24, len: 4 }
+  - { root_st: 8, quality: "", start: 28, len: 4 }
+remarks: "Pickup on the last eighth of bar 1. One-bar cell (5, b3 b3, 4 4, then the tonic three times) alternating with an answering bar; only 1, b3, 4 and 5 are used. Source window: bars 1-8 of the tab's 'Chorus' section (start = its 1-based beat 1)."

@@ -1,0 +1,37 @@
+id: daft-punk-one-more-time-chorus-chords
+artist: "Daft Punk"
+title: "One More Time"
+section: chorus
+role: chords
+genre: [french-house]
+key: "B minor"
+bpm: 123
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/daft-punk/one-more-time"
+  revision: "rev 10, 2026-08-15, section chorus hash d_gw_BOANgG"
+  retrieved: 2026-12-12
+  sha256: "0197c15209f8662fada651befaeb7aed1a1974fdde524fd1f32aee9ff3604fe8"
+confidence: community-transcription
+notes:
+  - { st: 8, start: 0, len: 6.5 }
+  - { st: 12, start: 0, len: 6.5 }
+  - { st: 15, start: 0, len: 6.5 }
+  - { st: 19, start: 0, len: 6.5 }
+  - { st: 10, start: 6.5, len: 1.5 }
+  - { st: 14, start: 6.5, len: 1.5 }
+  - { st: 17, start: 6.5, len: 1.5 }
+  - { st: 8, start: 8, len: 6.5 }
+  - { st: 12, start: 8, len: 6.5 }
+  - { st: 15, start: 8, len: 6.5 }
+  - { st: 19, start: 8, len: 6.5 }
+  - { st: 10, start: 14.5, len: 1.5 }
+  - { st: 14, start: 14.5, len: 1.5 }
+  - { st: 17, start: 14.5, len: 1.5 }
+chords:
+  - { root_st: 8, quality: "maj7", start: 0, len: 6.5 }
+  - { root_st: 10, quality: "", start: 6.5, len: 1.5 }
+  - { root_st: 8, quality: "maj7", start: 8, len: 6.5 }
+  - { root_st: 10, quality: "", start: 14.5, len: 1.5 }
+remarks: "Two-chord loop VI(maj7) - VII, the second arriving on the 'and' of beat 3 of the second bar. Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1). notes = the tab's chord symbols spelled in close position from the entered bass note (inversions kept, omitted tones left out); the recording's actual voicing and register are not transcribed."

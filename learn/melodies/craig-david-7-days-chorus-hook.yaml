@@ -1,0 +1,74 @@
+id: craig-david-7-days-chorus-hook
+artist: "Craig David"
+title: "7 Days"
+section: chorus
+role: hook
+genre: [uk-garage, 2-step, r-and-b]
+key: "E minor"
+bpm: 83
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/craig-david/7-days"
+  revision: "rev 1, 2025-01-27, section chorus hash nLganrOzxYp"
+  retrieved: 2026-12-12
+  sha256: "e1535c30eeefc6410e429370438c009d1942dfb9f0ffaf05ac924552eb305294"
+confidence: community-transcription
+notes:
+  - { st: 3, start: 0, len: 0.75 }
+  - { st: 5, start: 0.75, len: 0.25 }
+  - { st: 0, start: 2, len: 0.25 }
+  - { st: -2, start: 2.25, len: 0.25 }
+  - { st: 0, start: 2.5, len: 0.25 }
+  - { st: -2, start: 2.75, len: 0.25 }
+  - { st: 0, start: 3, len: 0.25 }
+  - { st: -2, start: 3.25, len: 0.25 }
+  - { st: 0, start: 3.5, len: 0.5 }
+  - { st: 5, start: 4, len: 0.75 }
+  - { st: 7, start: 4.75, len: 0.25 }
+  - { st: 5, start: 5, len: 0.5 }
+  - { st: 7, start: 6, len: 0.25 }
+  - { st: 10, start: 6.25, len: 0.25 }
+  - { st: 7, start: 6.5, len: 0.25 }
+  - { st: 5, start: 6.75, len: 0.25 }
+  - { st: 7, start: 7, len: 0.25 }
+  - { st: 10, start: 7.25, len: 0.25 }
+  - { st: 7, start: 7.5, len: 0.25 }
+  - { st: 5, start: 7.75, len: 0.25 }
+  - { st: 7, start: 8, len: 0.25 }
+  - { st: 5, start: 8.25, len: 0.25 }
+  - { st: 5, start: 8.5, len: 0.5 }
+  - { st: 3, start: 9.25, len: 0.25 }
+  - { st: 7, start: 9.5, len: 0.25 }
+  - { st: 5, start: 9.75, len: 0.25 }
+  - { st: 7, start: 10, len: 0.25 }
+  - { st: 5, start: 10.25, len: 0.25 }
+  - { st: 7, start: 10.5, len: 0.25 }
+  - { st: 5, start: 10.75, len: 0.25 }
+  - { st: 7, start: 11, len: 0.25 }
+  - { st: 5, start: 11.25, len: 0.25 }
+  - { st: 7, start: 11.5, len: 0.25 }
+  - { st: 5, start: 11.75, len: 0.25 }
+  - { st: 7, start: 12, len: 0.25 }
+  - { st: 5, start: 12.25, len: 0.25 }
+  - { st: 3, start: 12.5, len: 0.25 }
+  - { st: 0, start: 12.75, len: 0.25 }
+  - { st: 3, start: 13, len: 0.25 }
+  - { st: 5, start: 13.25, len: 0.25 }
+  - { st: 7, start: 13.5, len: 0.5 }
+  - { st: 5, start: 14, len: 0.25 }
+  - { st: 3, start: 14.25, len: 0.25 }
+  - { st: 3, start: 14.5, len: 0.25 }
+  - { st: -2, start: 14.75, len: 0.25 }
+  - { st: 0, start: 15, len: 0.25 }
+  - { st: -2, start: 15.25, len: 0.25 }
+  - { st: 0, start: 15.5, len: 0.25 }
+  - { st: -2, start: 15.75, len: 0.25 }
+chords:
+  - { root_st: 0, quality: "m", start: 0, len: 4 }
+  - { root_st: 5, quality: "m7", start: 4, len: 2 }
+  - { root_st: 7, quality: "m7", start: 6, len: 2 }
+  - { root_st: 0, quality: "m", start: 8, len: 4 }
+  - { root_st: 5, quality: "m7", start: 12, len: 2 }
+  - { root_st: 7, quality: "m7", start: 14, len: 2 }
+remarks: "Tab tempo 83 bpm (half-time feel). Dense sixteenth figures oscillating between neighbouring scale tones - a melismatic, rhythm-led vocal hook. Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1). 1 note(s) shortened at the window end."

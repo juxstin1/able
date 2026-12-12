@@ -1,0 +1,46 @@
+id: fred-again-winny-chorus-hook
+artist: "Fred again.., Sammy Virji & Winny"
+title: "Winny"
+section: chorus
+role: hook
+genre: [uk-garage, bass]
+key: "C# minor"
+bpm: 140
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/fred-again/winny"
+  revision: "rev 3, 2025-11-28, section chorus hash nLgawb_-loY"
+  retrieved: 2026-12-02
+  sha256: "fcee7eb861075c7d8967e766d7b7c49783648c0a313159429084b4c38089aff5"
+confidence: community-transcription
+notes:
+  - { st: 0, start: 1, len: 0.5 }
+  - { st: 0, start: 1.5, len: 0.5 }
+  - { st: 0, start: 3, len: 0.5 }
+  - { st: 0, start: 3.5, len: 0.5 }
+  - { st: 0, start: 4.5, len: 0.5 }
+  - { st: 0, start: 5, len: 0.5 }
+  - { st: 0, start: 5.5, len: 0.5 }
+  - { st: 5, start: 6, len: 0.5 }
+  - { st: 0, start: 6.5, len: 0.5 }
+  - { st: 0, start: 7, len: 1 }
+  - { st: 0, start: 9, len: 0.5 }
+  - { st: 0, start: 9.5, len: 0.5 }
+  - { st: 0, start: 11, len: 0.5 }
+  - { st: 0, start: 11.5, len: 0.5 }
+  - { st: 0, start: 12.5, len: 0.5 }
+  - { st: 0, start: 13, len: 0.5 }
+  - { st: 0, start: 13.5, len: 0.5 }
+  - { st: 0, start: 14, len: 0.5 }
+  - { st: 0, start: 14.5, len: 0.5 }
+  - { st: 0, start: 15, len: 1 }
+chords:
+  - { root_st: 1, quality: "", start: 0, len: 2 }
+  - { root_st: 0, quality: "m", start: 2, len: 4 }
+  - { root_st: 10, quality: "m", start: 6, len: 2 }
+  - { root_st: 1, quality: "", start: 8, len: 2 }
+  - { root_st: 0, quality: "m", start: 10, len: 4 }
+  - { root_st: 10, quality: "m", start: 14, len: 1 }
+  - { root_st: 5, quality: "m", start: 15, len: 1 }
+remarks: "Almost one pitch (the tonic; a single 4th in bar 2) in a fixed rhythm while the harmony moves under it (bII to i): the same note changes meaning. 12-02 study excerpt. Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1). 7 chord(s) are entered with the third omitted (power chords); `quality` gives the scale's triad there, so those thirds are inferred, not transcribed."

@@ -1,0 +1,87 @@
+id: eric-prydz-opus-chorus-lead
+artist: "Eric Prydz"
+title: "Opus"
+section: chorus
+role: lead
+genre: [progressive-house]
+key: "F# minor"
+bpm: 126
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/eric-prydz/opus"
+  revision: "rev 2, 2024-07-15, section chorus hash ZOxVRMG_xdq"
+  retrieved: 2026-12-12
+  sha256: "364e19d38a640daaa0c8d1eb0f7fed010a1878b45460d1a8069b1252f3461356"
+confidence: community-transcription
+notes:
+  - { st: -4, start: 0, len: 0.25 }
+  - { st: 15, start: 0.25, len: 0.25 }
+  - { st: 8, start: 0.5, len: 0.25 }
+  - { st: 10, start: 0.75, len: 0.25 }
+  - { st: -4, start: 1, len: 0.25 }
+  - { st: 15, start: 1.25, len: 0.25 }
+  - { st: 8, start: 1.5, len: 0.25 }
+  - { st: 10, start: 1.75, len: 0.25 }
+  - { st: -4, start: 2, len: 0.25 }
+  - { st: 15, start: 2.25, len: 0.25 }
+  - { st: 8, start: 2.5, len: 0.25 }
+  - { st: 10, start: 2.75, len: 0.25 }
+  - { st: -4, start: 3, len: 0.25 }
+  - { st: 15, start: 3.25, len: 0.25 }
+  - { st: 8, start: 3.5, len: 0.25 }
+  - { st: 10, start: 3.75, len: 0.25 }
+  - { st: -2, start: 4, len: 0.25 }
+  - { st: 14, start: 4.25, len: 0.25 }
+  - { st: 5, start: 4.5, len: 0.25 }
+  - { st: 10, start: 4.75, len: 0.25 }
+  - { st: -2, start: 5, len: 0.25 }
+  - { st: 14, start: 5.25, len: 0.25 }
+  - { st: 5, start: 5.5, len: 0.25 }
+  - { st: 10, start: 5.75, len: 0.25 }
+  - { st: -2, start: 6, len: 0.25 }
+  - { st: 14, start: 6.25, len: 0.25 }
+  - { st: 5, start: 6.5, len: 0.25 }
+  - { st: 10, start: 6.75, len: 0.25 }
+  - { st: -2, start: 7, len: 0.25 }
+  - { st: 14, start: 7.25, len: 0.25 }
+  - { st: 5, start: 7.5, len: 0.25 }
+  - { st: 10, start: 7.75, len: 0.25 }
+  - { st: 0, start: 8, len: 0.25 }
+  - { st: 12, start: 8.25, len: 0.25 }
+  - { st: 3, start: 8.5, len: 0.25 }
+  - { st: 7, start: 8.75, len: 0.25 }
+  - { st: 0, start: 9, len: 0.25 }
+  - { st: 12, start: 9.25, len: 0.25 }
+  - { st: 3, start: 9.5, len: 0.25 }
+  - { st: 7, start: 9.75, len: 0.25 }
+  - { st: 0, start: 10, len: 0.25 }
+  - { st: 12, start: 10.25, len: 0.25 }
+  - { st: 3, start: 10.5, len: 0.25 }
+  - { st: 7, start: 10.75, len: 0.25 }
+  - { st: 0, start: 11, len: 0.25 }
+  - { st: 12, start: 11.25, len: 0.25 }
+  - { st: 3, start: 11.5, len: 0.25 }
+  - { st: 7, start: 11.75, len: 0.25 }
+  - { st: -2, start: 12, len: 0.25 }
+  - { st: 14, start: 12.25, len: 0.25 }
+  - { st: 3, start: 12.5, len: 0.25 }
+  - { st: 7, start: 12.75, len: 0.25 }
+  - { st: -2, start: 13, len: 0.25 }
+  - { st: 14, start: 13.25, len: 0.25 }
+  - { st: 3, start: 13.5, len: 0.25 }
+  - { st: 7, start: 13.75, len: 0.25 }
+  - { st: -2, start: 14, len: 0.25 }
+  - { st: 14, start: 14.25, len: 0.25 }
+  - { st: 3, start: 14.5, len: 0.25 }
+  - { st: 7, start: 14.75, len: 0.25 }
+  - { st: -2, start: 15, len: 0.25 }
+  - { st: 14, start: 15.25, len: 0.25 }
+  - { st: 3, start: 15.5, len: 0.25 }
+  - { st: 7, start: 15.75, len: 0.25 }
+chords:
+  - { root_st: 8, quality: "sus2", start: 0, len: 4 }
+  - { root_st: 10, quality: "", start: 4, len: 4 }
+  - { root_st: 0, quality: "m", start: 8, len: 4 }
+  - { root_st: 3, quality: "maj7", start: 12, len: 4 }
+remarks: "Opus's main motif, filed as lead because it is an arpeggiated chord figure (four-note sixteenth pattern, wide register) rather than a melodic cell. Chords are only entered from bar 3. Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1). Inversions: root st 3 (maj7) over st 10 at 12."

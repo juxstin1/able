@@ -1,0 +1,86 @@
+id: duke-dumont-need-u-100-verse-hook
+artist: "Duke Dumont (feat. A*M*E)"
+title: "Need U (100%)"
+section: verse
+role: hook
+genre: [house, uk-house]
+key: "C minor"
+bpm: 120
+bars: 8
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/duke-dumont/need-you-100"
+  revision: "rev 1, 2023-11-05, section intro-and-verse hash ZwxK_Ynbxed"
+  retrieved: 2026-12-12
+  sha256: "9005aa71903880dc4f4daf220b871581125e0fe86622aed41b25d3a8500fa9c1"
+confidence: community-transcription
+notes:
+  - { st: 7, start: 0.5, len: 0.5 }
+  - { st: 7, start: 1, len: 0.25 }
+  - { st: 7, start: 1.25, len: 0.25 }
+  - { st: 5, start: 1.5, len: 0.5 }
+  - { st: 5, start: 2, len: 0.25 }
+  - { st: 5, start: 2.25, len: 0.5 }
+  - { st: 3, start: 2.75, len: 0.25 }
+  - { st: 3, start: 3, len: 1 }
+  - { st: 3, start: 4, len: 0.5 }
+  - { st: 0, start: 4.5, len: 0.5 }
+  - { st: 3, start: 5, len: 0.5 }
+  - { st: 3, start: 5.5, len: 0.25 }
+  - { st: 0, start: 5.75, len: 0.75 }
+  - { st: 7, start: 8.5, len: 0.25 }
+  - { st: 7, start: 8.75, len: 0.25 }
+  - { st: 7, start: 9, len: 0.25 }
+  - { st: 7, start: 9.25, len: 0.25 }
+  - { st: 5, start: 9.5, len: 0.5 }
+  - { st: 5, start: 10, len: 0.25 }
+  - { st: 5, start: 10.25, len: 0.5 }
+  - { st: 0, start: 10.75, len: 0.25 }
+  - { st: 3, start: 11, len: 0.75 }
+  - { st: 0, start: 11.75, len: 0.25 }
+  - { st: 3, start: 12, len: 0.5 }
+  - { st: 0, start: 12.5, len: 0.5 }
+  - { st: 10, start: 13, len: 0.5 }
+  - { st: 10, start: 13.5, len: 0.25 }
+  - { st: 7, start: 13.75, len: 0.75 }
+  - { st: 7, start: 16.5, len: 0.5 }
+  - { st: 7, start: 17, len: 0.5 }
+  - { st: 5, start: 17.5, len: 0.25 }
+  - { st: 5, start: 17.75, len: 0.5 }
+  - { st: 2, start: 18.25, len: 0.5 }
+  - { st: 3, start: 18.75, len: 0.75 }
+  - { st: 0, start: 19.5, len: 0.5 }
+  - { st: 3, start: 20, len: 0.5 }
+  - { st: 0, start: 20.5, len: 0.5 }
+  - { st: 3, start: 21, len: 0.5 }
+  - { st: 3, start: 21.5, len: 0.25 }
+  - { st: 0, start: 21.75, len: 0.75 }
+  - { st: 0, start: 22.5, len: 0.5 }
+  - { st: 3, start: 23, len: 0.5 }
+  - { st: 5, start: 23.5, len: 0.5 }
+  - { st: 5, start: 24, len: 0.75 }
+  - { st: 7, start: 24.75, len: 1.75 }
+  - { st: 0, start: 26.5, len: 0.5 }
+  - { st: 3, start: 27, len: 0.5 }
+  - { st: 5, start: 27.5, len: 0.5 }
+  - { st: 5, start: 28, len: 0.75 }
+  - { st: 7, start: 28.75, len: 0.75 }
+  - { st: 0, start: 29.5, len: 0.5 }
+  - { st: 3, start: 30, len: 1 }
+  - { st: 3, start: 31, len: 1 }
+chords:
+  - { root_st: 5, quality: "m", start: 0.25, len: 1.5 }
+  - { root_st: 7, quality: "m", start: 1.75, len: 1.25 }
+  - { root_st: 3, quality: "m", start: 4.25, len: 1.5 }
+  - { root_st: 0, quality: "m", start: 5.75, len: 1.25 }
+  - { root_st: 5, quality: "m", start: 8.25, len: 1.5 }
+  - { root_st: 7, quality: "m", start: 9.75, len: 1.25 }
+  - { root_st: 3, quality: "m", start: 12.25, len: 1.5 }
+  - { root_st: 0, quality: "m", start: 13.75, len: 1.25 }
+  - { root_st: 5, quality: "m", start: 16.25, len: 1.5 }
+  - { root_st: 7, quality: "m", start: 17.75, len: 1.25 }
+  - { root_st: 3, quality: "m", start: 20.25, len: 1.5 }
+  - { root_st: 0, quality: "m", start: 21.75, len: 1.25 }
+  - { root_st: 5, quality: "m", start: 24.25, len: 3.75 }
+  - { root_st: 7, quality: "m", start: 28.25, len: 3.75 }
+remarks: "Tab section is 'Intro and Verse'; bars 1-8 are melody-free intro, so this takes bars 9-16 where the line enters. Falling 5-4-b3 sixteenth figures over the tab's iv-v-iii-i loop. Source window: bars 9-16 of the tab's 'Intro and Verse' section (start = its 1-based beat 33)."

@@ -1,0 +1,50 @@
+id: disclosure-white-noise-intro-lead
+artist: "Disclosure (feat. AlunaGeorge)"
+title: "White Noise"
+section: intro
+role: lead
+genre: [house, uk-garage]
+key: "F minor"
+bpm: 120
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/disclosure/white-noise"
+  revision: "rev 1, 2025-08-16, section intro hash ZbgObRe-mnY"
+  retrieved: 2026-12-12
+  sha256: "a8037c88bf4433096b3473213bd916a13c7a245079a1aace5dd3bff61bd68fb0"
+confidence: community-transcription
+notes:
+  - { st: 0, start: 0.5, len: 0.5 }
+  - { st: 0, start: 1, len: 0.75 }
+  - { st: 0, start: 1.75, len: 1 }
+  - { st: 0, start: 2.75, len: 0.25 }
+  - { st: 2, start: 3, len: 0.25 }
+  - { st: 3, start: 3.25, len: 0.25 }
+  - { st: 5, start: 3.5, len: 0.5 }
+  - { st: 7, start: 4, len: 0.5 }
+  - { st: -5, start: 4.5, len: 0.5 }
+  - { st: -5, start: 5, len: 0.75 }
+  - { st: 2, start: 5.75, len: 0.5 }
+  - { st: 2, start: 6.25, len: 0.5 }
+  - { st: -2, start: 6.75, len: 0.5 }
+  - { st: -2, start: 7.25, len: 0.5 }
+  - { st: -2, start: 7.75, len: 0.5 }
+  - { st: 0, start: 8.5, len: 0.5 }
+  - { st: 0, start: 9, len: 0.75 }
+  - { st: 0, start: 9.75, len: 1 }
+  - { st: 0, start: 10.75, len: 0.25 }
+  - { st: 2, start: 11, len: 0.25 }
+  - { st: 3, start: 11.25, len: 0.25 }
+  - { st: 5, start: 11.5, len: 0.5 }
+  - { st: 7, start: 12, len: 0.5 }
+  - { st: -5, start: 12.5, len: 0.5 }
+  - { st: -5, start: 13, len: 0.75 }
+  - { st: 2, start: 13.75, len: 0.5 }
+  - { st: 2, start: 14.25, len: 0.25 }
+  - { st: -2, start: 14.5, len: 0.25 }
+  - { st: 7, start: 14.75, len: 0.5 }
+  - { st: 0, start: 15.25, len: 0.25 }
+  - { st: 10, start: 15.5, len: 0.25 }
+  - { st: 12, start: 15.75, len: 0.25 }
+remarks: "Intro line with no chords entered. Repeated tonic then a quick 2-b3-4 run up to the 5th, answered by a drop to the 5th below. Source window: bars 1-4 of the tab's 'Intro' section (start = its 1-based beat 1)."

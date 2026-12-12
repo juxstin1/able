@@ -1,0 +1,44 @@
+id: john-summit-go-back-chorus-hook
+artist: "John Summit & Sub Focus (feat. Julia Church)"
+title: "Go Back"
+section: chorus
+role: hook
+genre: [house]
+key: "G minor"
+bpm: 136
+bars: 5
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/john-summit-and-sub-focus-(feat-julia-church)/go-back"
+  revision: "rev 1, 2024-09-14, section chorus hash veoYVBZzmdn"
+  retrieved: 2026-12-12
+  sha256: "353f9a3bbb30d4e2b2ff09bbec34128ce64cf9e78a4e480cf7aeebd4127c986b"
+confidence: community-transcription
+notes:
+  - { st: -7, start: 3, len: 0.5 }
+  - { st: 3, start: 3.5, len: 0.5 }
+  - { st: 2, start: 4, len: 1 }
+  - { st: -2, start: 5, len: 1 }
+  - { st: -5, start: 6, len: 0.5 }
+  - { st: -5, start: 7, len: 0.5 }
+  - { st: 3, start: 7.5, len: 0.5 }
+  - { st: 2, start: 8, len: 1 }
+  - { st: -2, start: 9, len: 1 }
+  - { st: 0, start: 10, len: 1 }
+  - { st: 5, start: 11, len: 1 }
+  - { st: 5, start: 12, len: 0.5 }
+  - { st: 3, start: 12.5, len: 0.5 }
+  - { st: 0, start: 13, len: 0.5 }
+  - { st: 0, start: 14, len: 1 }
+  - { st: 5, start: 15, len: 1 }
+  - { st: 5, start: 16, len: 0.5 }
+  - { st: 3, start: 16.5, len: 0.5 }
+  - { st: 0, start: 17, len: 0.5 }
+  - { st: 0, start: 18, len: 1 }
+  - { st: -7, start: 19, len: 0.5 }
+  - { st: 3, start: 19.5, len: 0.5 }
+chords:
+  - { root_st: 3, quality: "", start: 0, len: 4 }
+  - { root_st: 8, quality: "", start: 4, len: 8 }
+  - { root_st: 0, quality: "m", start: 12, len: 8 }
+remarks: "Five bars so the pickup (bar 1, beats 3-3.5) and the whole four-bar phrase both fit. Opens with a leap up a minor 7th (5th below to b3), falls 2-b7-5 by thirds, then repeats a 4-b3-1 descent. Source window: bars 1-5 of the tab's 'Chorus' section (start = its 1-based beat 1)."

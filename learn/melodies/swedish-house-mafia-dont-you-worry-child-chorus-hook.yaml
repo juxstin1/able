@@ -1,0 +1,49 @@
+id: swedish-house-mafia-dont-you-worry-child-chorus-hook
+artist: "Swedish House Mafia (feat. John Martin)"
+title: "Don't You Worry Child"
+section: chorus
+role: hook
+genre: [progressive-house, edm]
+key: "D major"
+bpm: 130
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/swedish-house-mafia/dont-you-worry-child"
+  revision: "rev 4, 2014-02-07, section chorus hash BAaoGpKRmeQ"
+  retrieved: 2026-12-12
+  sha256: "09b27eb54d2863d09047eb9670f26b2a4b2718eaea014013c686ff2439edd935"
+confidence: community-transcription
+notes:
+  - { st: 11, start: 0, len: 0.75 }
+  - { st: 11, start: 0.75, len: 0.75 }
+  - { st: 11, start: 1.5, len: 1 }
+  - { st: 9, start: 2.5, len: 0.75 }
+  - { st: 11, start: 3.25, len: 0.75 }
+  - { st: 12, start: 4, len: 0.75 }
+  - { st: 12, start: 4.75, len: 0.75 }
+  - { st: 12, start: 5.5, len: 1 }
+  - { st: 7, start: 6.5, len: 0.75 }
+  - { st: 4, start: 7.25, len: 0.75 }
+  - { st: 9, start: 8, len: 0.75 }
+  - { st: 9, start: 8.75, len: 0.75 }
+  - { st: 9, start: 9.5, len: 1 }
+  - { st: 7, start: 10.5, len: 0.75 }
+  - { st: 4, start: 11.25, len: 0.75 }
+  - { st: 9, start: 12, len: 0.75 }
+  - { st: 9, start: 12.75, len: 0.75 }
+  - { st: 9, start: 13.5, len: 1 }
+  - { st: 7, start: 14.5, len: 0.75 }
+  - { st: 12, start: 15.25, len: 0.75 }
+chords:
+  - { root_st: 7, quality: "", start: 0, len: 2.5 }
+  - { root_st: 9, quality: "m", start: 2.5, len: 0.75 }
+  - { root_st: 7, quality: "", start: 3.25, len: 0.75 }
+  - { root_st: 9, quality: "m", start: 4, len: 2.5 }
+  - { root_st: 0, quality: "", start: 6.5, len: 1.5 }
+  - { root_st: 5, quality: "", start: 8, len: 2.5 }
+  - { root_st: 0, quality: "", start: 10.5, len: 1.5 }
+  - { root_st: 5, quality: "", start: 12, len: 2.5 }
+  - { root_st: 0, quality: "", start: 14.5, len: 0.75 }
+  - { root_st: 0, quality: "", start: 15.25, len: 0.75 }
+remarks: "Each bar: one pitch struck three times (dotted-eighth, dotted-eighth, quarter) then two notes that mostly fall away; the 3-3-2 rhythm carries the hook. Source window: bars 1-4 of the tab's 'Chorus' section (start = its 1-based beat 1). Inversions: root st 9 (m) over st 4 at 2.5; root st 0 (major) over st 4 at 6.5; root st 0 (major) over st 4 at 10.5; root st 0 (major) over st 4 at 14.5."

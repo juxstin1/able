@@ -1,0 +1,44 @@
+id: calvin-harris-one-kiss-verse-vocal
+artist: "Calvin Harris & Dua Lipa"
+title: "One Kiss"
+section: verse
+role: vocal
+genre: [house, pop]
+key: "A phrygian"
+bpm: 124
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/calvin-harris/one-kiss"
+  revision: "rev 8, 2026-12-01, section verse-and-pre-chorus hash wxAAbBlOrxK"
+  retrieved: 2026-12-12
+  sha256: "fef2d5a772a5f59e4d37e7abf8f46b110fc10f1b1791506c1af3de839d132407"
+confidence: community-transcription
+notes:
+  - { st: -12, start: 3.5, len: 0.25 }
+  - { st: -12, start: 3.75, len: 0.25 }
+  - { st: -5, start: 4, len: 0.5 }
+  - { st: -7, start: 4.5, len: 0.25 }
+  - { st: -5, start: 4.75, len: 0.5 }
+  - { st: -2, start: 5.25, len: 0.5 }
+  - { st: -4, start: 5.75, len: 0.5 }
+  - { st: -5, start: 6.25, len: 0.5 }
+  - { st: -7, start: 6.75, len: 0.75 }
+  - { st: -5, start: 7.5, len: 1 }
+  - { st: -12, start: 11.5, len: 0.25 }
+  - { st: -12, start: 11.75, len: 0.25 }
+  - { st: -5, start: 12, len: 0.5 }
+  - { st: -7, start: 12.5, len: 0.25 }
+  - { st: -5, start: 12.75, len: 0.5 }
+  - { st: -2, start: 13.25, len: 0.5 }
+  - { st: -4, start: 13.75, len: 0.5 }
+  - { st: -5, start: 14.25, len: 0.5 }
+  - { st: -7, start: 14.75, len: 0.75 }
+  - { st: -9, start: 15.5, len: 0.5 }
+chords:
+  - { root_st: 8, quality: "maj7", start: 0, len: 2 }
+  - { root_st: 10, quality: "sus2", start: 2, len: 2 }
+  - { root_st: 0, quality: "m", start: 4, len: 4 }
+  - { root_st: 1, quality: "maj7", start: 8, len: 4 }
+  - { root_st: 8, quality: "maj7", start: 12, len: 4 }
+remarks: "Hookpad 2 tab. Tab section 'Verse and Pre-Chorus'. Two-sixteenth tonic pickups, then a phrase circling the 5th. Source window: bars 1-4 of the tab's 'Verse and Pre-Chorus' section (start = its 1-based beat 1). 1 note(s) shortened at the window end. Chord qualities approximated to the nearest lib/harmony.ts quality: root st 10 with intervals {0,2,7,10} stored as sus2."

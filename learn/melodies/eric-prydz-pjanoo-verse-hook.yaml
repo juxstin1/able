@@ -1,0 +1,56 @@
+id: eric-prydz-pjanoo-verse-hook
+artist: "Eric Prydz"
+title: "Pjanoo"
+section: verse
+role: hook
+genre: [progressive-house]
+key: "G minor"
+bpm: 127
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/eric-prydz/pjanoo"
+  revision: "rev 2, 2026-06-12, section verse hash KexEXNVAXg_"
+  retrieved: 2026-12-12
+  sha256: "f5120ced6df26c568ab1d19c44e43b7718607c3f67a8b99ea8955e256b3c02fa"
+confidence: community-transcription
+notes:
+  - { st: 3, start: 0, len: 0.5 }
+  - { st: 3, start: 0.5, len: 0.5 }
+  - { st: 2, start: 1, len: 0.5 }
+  - { st: 2, start: 1.5, len: 0.5 }
+  - { st: 0, start: 2, len: 0.75 }
+  - { st: 0, start: 2.75, len: 0.5 }
+  - { st: 0, start: 3.25, len: 0.75 }
+  - { st: 3, start: 4, len: 0.5 }
+  - { st: 3, start: 4.5, len: 0.5 }
+  - { st: 2, start: 5, len: 0.5 }
+  - { st: 2, start: 5.5, len: 0.5 }
+  - { st: 0, start: 6, len: 0.75 }
+  - { st: 0, start: 6.75, len: 0.5 }
+  - { st: 0, start: 7.25, len: 0.75 }
+  - { st: 3, start: 8, len: 0.5 }
+  - { st: 3, start: 8.5, len: 0.5 }
+  - { st: 2, start: 9, len: 0.5 }
+  - { st: 2, start: 9.5, len: 0.5 }
+  - { st: 0, start: 10, len: 0.75 }
+  - { st: 0, start: 10.75, len: 0.5 }
+  - { st: 0, start: 11.25, len: 0.75 }
+  - { st: 3, start: 12, len: 0.5 }
+  - { st: 3, start: 12.5, len: 0.5 }
+  - { st: 2, start: 13, len: 0.5 }
+  - { st: 2, start: 13.5, len: 0.5 }
+  - { st: 0, start: 14, len: 0.75 }
+  - { st: 0, start: 14.75, len: 0.5 }
+  - { st: 0, start: 15.25, len: 0.75 }
+chords:
+  - { root_st: 0, quality: "m", start: 0, len: 1 }
+  - { root_st: 10, quality: "", start: 1, len: 1 }
+  - { root_st: 8, quality: "maj7", start: 2, len: 3 }
+  - { root_st: 10, quality: "", start: 5, len: 1 }
+  - { root_st: 5, quality: "sus2", start: 6, len: 3 }
+  - { root_st: 7, quality: "m", start: 9, len: 1 }
+  - { root_st: 8, quality: "maj7", start: 10, len: 3 }
+  - { root_st: 10, quality: "", start: 13, len: 1 }
+  - { root_st: 0, quality: "m", start: 14, len: 2 }
+remarks: "Instrumental track; the tab names the section 'Verse'. One-bar piano cell (b3 b3 2 2 1 1 1) repeated unchanged while the chords move under it. Source window: bars 1-4 of the tab's 'Verse' section (start = its 1-based beat 1)."

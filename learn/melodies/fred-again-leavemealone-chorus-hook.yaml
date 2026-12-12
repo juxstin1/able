@@ -1,0 +1,79 @@
+id: fred-again-leavemealone-chorus-hook
+artist: "Fred again.."
+title: "leavemealone (feat. Baby Keem)"
+section: chorus
+role: hook
+genre: [drum-and-bass]
+key: "A minor"
+bpm: 174
+bars: 8
+source:
+  kind: hooktheory
+  url: "https://www.hooktheory.com/theorytab/view/fred-again/leavemealone-feat-baby-keem"
+  revision: "rev 1, 2025-09-09, section chorus hash LAgQ-zLEgyO"
+  retrieved: 2026-12-02
+  sha256: "06999abe04049c6b165bbc68d4dea2e4ce2881e09a3d978b1988a803310920a2"
+confidence: community-transcription
+notes:
+  - { st: -5, start: 0, len: 0.5 }
+  - { st: -5, start: 0.5, len: 0.5 }
+  - { st: -5, start: 1, len: 0.5 }
+  - { st: -5, start: 1.5, len: 0.5 }
+  - { st: -5, start: 2, len: 0.5 }
+  - { st: -5, start: 2.5, len: 0.5 }
+  - { st: -5, start: 3, len: 0.5 }
+  - { st: -5, start: 3.5, len: 0.5 }
+  - { st: -5, start: 4, len: 0.5 }
+  - { st: -5, start: 4.5, len: 0.5 }
+  - { st: -5, start: 5, len: 0.5 }
+  - { st: -5, start: 5.5, len: 0.5 }
+  - { st: -5, start: 6, len: 0.5 }
+  - { st: -5, start: 6.5, len: 0.5 }
+  - { st: -5, start: 7, len: 0.5 }
+  - { st: -5, start: 7.5, len: 0.5 }
+  - { st: -5, start: 8, len: 0.5 }
+  - { st: -5, start: 8.5, len: 0.5 }
+  - { st: -5, start: 9, len: 0.5 }
+  - { st: -5, start: 9.5, len: 0.5 }
+  - { st: -5, start: 10, len: 0.5 }
+  - { st: -5, start: 10.5, len: 0.5 }
+  - { st: -5, start: 11, len: 0.5 }
+  - { st: -5, start: 11.5, len: 0.5 }
+  - { st: -5, start: 12, len: 0.5 }
+  - { st: -5, start: 12.5, len: 0.5 }
+  - { st: -5, start: 13, len: 0.5 }
+  - { st: -5, start: 13.5, len: 0.5 }
+  - { st: -4, start: 14, len: 0.5 }
+  - { st: -4, start: 14.5, len: 0.5 }
+  - { st: -4, start: 15, len: 0.5 }
+  - { st: -5, start: 15.5, len: 0.5 }
+  - { st: -5, start: 16, len: 0.5 }
+  - { st: -9, start: 16.5, len: 0.5 }
+  - { st: -7, start: 17.5, len: 0.5 }
+  - { st: -5, start: 18, len: 0.5 }
+  - { st: -9, start: 18.5, len: 0.5 }
+  - { st: -7, start: 19.5, len: 0.5 }
+  - { st: -5, start: 20, len: 0.5 }
+  - { st: -9, start: 20.5, len: 0.5 }
+  - { st: -7, start: 21.5, len: 0.5 }
+  - { st: -4, start: 22, len: 0.5 }
+  - { st: -4, start: 22.5, len: 0.5 }
+  - { st: -4, start: 23, len: 0.5 }
+  - { st: -5, start: 23.5, len: 0.5 }
+  - { st: -5, start: 24, len: 0.5 }
+  - { st: -9, start: 24.5, len: 0.5 }
+  - { st: -7, start: 25.5, len: 0.5 }
+  - { st: -5, start: 26, len: 0.5 }
+  - { st: -9, start: 26.5, len: 0.5 }
+  - { st: -7, start: 27.5, len: 0.5 }
+  - { st: -5, start: 28, len: 0.5 }
+  - { st: -9, start: 28.5, len: 0.5 }
+  - { st: -7, start: 29.5, len: 0.5 }
+  - { st: -4, start: 30, len: 0.5 }
+  - { st: -4, start: 30.5, len: 0.5 }
+  - { st: -4, start: 31, len: 0.5 }
+  - { st: -5, start: 31.5, len: 0.5 }
+chords:
+  - { root_st: 5, quality: "m", start: 16, len: 8 }
+  - { root_st: 8, quality: "", start: 24, len: 8 }
+remarks: "174 bpm. Bars 1-4 hammer one pitch (the 5th) in eighths; bars 5-8 turn it into a 5-3-4 cell. The tab's harmony lane starts with a 16-beat rest - an omission in the tab, not silence on the record. 12-02 study excerpt. Source window: bars 1-8 of the tab's 'Chorus' section (start = its 1-based beat 1)."
