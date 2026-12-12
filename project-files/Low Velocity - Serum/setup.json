@@ -1,0 +1,147 @@
+{
+  "trackId": "live_754773936",
+  "devices": [
+    {
+      "name": "Arpeggiator",
+      "params": [
+        {
+          "name": "Device On",
+          "min": 0,
+          "max": 1,
+          "value": 1
+        },
+        {
+          "name": "Style",
+          "min": 0,
+          "max": 17,
+          "value": 0
+        },
+        {
+          "name": "Offset",
+          "min": -8,
+          "max": 8,
+          "value": 0
+        },
+        {
+          "name": "Repeats",
+          "min": 0,
+          "max": 16,
+          "value": 0
+        },
+        {
+          "name": "Sync On",
+          "min": 0,
+          "max": 1,
+          "value": 1
+        },
+        {
+          "name": "Synced Rate",
+          "min": 0,
+          "max": 13,
+          "value": 8
+        },
+        {
+          "name": "Groove",
+          "min": 0,
+          "max": 3,
+          "value": 0
+        },
+        {
+          "name": "Free Rate",
+          "min": 0,
+          "max": 1,
+          "value": 0.15051500499248505
+        },
+        {
+          "name": "Gate",
+          "min": 1,
+          "max": 200,
+          "value": 50
+        },
+        {
+          "name": "Retrigger Mode",
+          "min": 0,
+          "max": 2,
+          "value": 0
+        },
+        {
+          "name": "Ret. Interval",
+          "min": 0,
+          "max": 14,
+          "value": 8
+        },
+        {
+          "name": "Hold On",
+          "min": 0,
+          "max": 1,
+          "value": 0
+        },
+        {
+          "name": "Tranpose Mode",
+          "min": 0,
+          "max": 35,
+          "value": 0
+        },
+        {
+          "name": "Tranpose Key",
+          "min": 0,
+          "max": 11,
+          "value": 0
+        },
+        {
+          "name": "Transp. Steps",
+          "min": 0,
+          "max": 8,
+          "value": 0
+        },
+        {
+          "name": "Transp. Dist.",
+          "min": -24,
+          "max": 24,
+          "value": 12
+        },
+        {
+          "name": "Velocity On",
+          "min": 0,
+          "max": 1,
+          "value": 0
+        },
+        {
+          "name": "Vel. Retrigger",
+          "min": 0,
+          "max": 1,
+          "value": 0
+        },
+        {
+          "name": "Velocity Decay",
+          "min": 0,
+          "max": 1,
+          "value": 0.5293594598770142
+        },
+        {
+          "name": "Velocity Target",
+          "min": 0,
+          "max": 127,
+          "value": 64
+        },
+        {
+          "name": "Use Current Scale",
+          "min": 0,
+          "max": 1,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "name": "Serum 2",
+      "params": [
+        {
+          "name": "Device On",
+          "min": 0,
+          "max": 1,
+          "value": 1
+        }
+      ]
+    }
+  ]
+}
