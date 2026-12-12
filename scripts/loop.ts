@@ -12,9 +12,9 @@
 // leaves the set's tempo alone (it is probably in use) and reports the mismatch; pass --set-tempo
 // to change it.
 import { withLive, print } from "../lib/live.js";
-import { loadOnTrack } from "../lib/browser.js";
+import { loadOnTrack, loadAndConfirm } from "../lib/browser.js";
 import { pushClip, replaceArrangementClip, clearArrangementRange, writeMidi, seed } from "../lib/midi.js";
-import { getOrCreateTrack, setParams, fireScene, ensureScenes } from "../lib/song.js";
+import { getOrCreateTrack, setParams, fireScene, ensureScenes, showArrangement } from "../lib/song.js";
 import { padsFor } from "../lib/kits.js";
 import { recordLoop } from "../lib/taste.js";
 import { STYLES, OP_808, OP_PULSE } from "../lib/styles.js";
@@ -49,7 +49,8 @@ print(
     const all = await live.song.get("tracks"); // one read for all three lookups
     const tDrums = await getOrCreateTrack(live, `${p}Drums`, (t) => loadOnTrack(live, t, "drums", [KIT]), all);
     const tBass = await getOrCreateTrack(live, `${p}Bass`, async (t) => {
-      await loadOnTrack(live, t, "instruments", ["Operator"]);
+      // Confirmed, not fire-and-forget: setParams right after throws "no device" if the load lags.
+      await loadAndConfirm(live, t, "instruments", ["Operator"]);
       await setParams(t, "Operator", style.bassInstrument === "operator-808" ? OP_808 : OP_PULSE);
     }, all);
     const tKeys = await getOrCreateTrack(live, `${p}Keys`, (t) => loadOnTrack(live, t, "instruments", style.keysDevice), all);
@@ -64,8 +65,7 @@ print(
       else await clearArrangementRange(tBass, startBeat, len, { skipForeign: true });
       if (ONLY.has("keys")) await replaceArrangementClip(tKeys, startBeat, len, keys, `${tag} keys`);
       else await clearArrangementRange(tKeys, startBeat, len, { skipForeign: true });
-      await live.application.view.showView("Arranger");
-      await live.song.set("current_song_time", startBeat);
+      await showArrangement(live, startBeat); // skipped while the transport runs
 
       recordLoop({
         id: tag, style: args[0], bpm: style.bpm, root: ROOT, kit: KIT, scene: 0,

@@ -2,18 +2,18 @@
 
 One YAML per genre (`genres/<id>.yaml`). A profile turns "make a UKG track" into concrete picks:
 which kits, which drum characters, which bass/keys sounds, which FX chains, at what tempo and swing.
-It is read by `able genre <id>`, `able find --genre <id>` and `able kit-pick <id>`.
+Nothing reads these files yet. `able genre`, `able find --genre` and `able kit-pick` are planned, not built (`docs/specs/07-later.md`); read the yaml directly for now.
 
 Three layers feed it, in order of authority:
 
 1. **Justin's ears** - `graph/verdicts.yaml`, `graph/chains.yaml`, `docs/profile.md`. A keep/bin
    outranks everything below. When a profile disagrees with a verdict, the profile is wrong.
-2. **Measured sound** - `out/sound-features.json` (scripts/sound-analyze.py): brightness, decay,
+2. **Measured sound** (planned: `scripts/sound-analyze.py` -> `out/sound-features.json`, not built yet): brightness, decay,
    punch, sub weight per sample and per kit pad. Facts about files, not opinions.
 3. **The web** - claims in the profile, each with its sources. Opinions about genres, so they are
    gated exactly like `learn/claims.yaml`: atomic, sourced, counted by independent publication.
 
-## The trait words (shared with sound-analyze.py - use only these)
+## The trait words (for the planned sound-analyze.py - use only these)
 
 Per-sample traits are terciles **within the drum role** (a "bright" kick is bright for a kick):
 

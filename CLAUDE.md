@@ -25,7 +25,7 @@ and starts itself on first use. Output is JSON; errors go to stderr with exit 1.
 - `able daemon status|stop|restart`. Own checkout = own daemon (pipe name hashes the repo root). Log: `out/able-daemon.log`.
 
 Path grammar for `get`/`set` (`able help paths`): `step.step...`, a step is `name` or `name[ref]`; a ref is
-an exact name (trimmed) else a 0-based index. Children: `song -> track[] return[] scene[] master`,
+an exact name (trimmed, own-clip mark ignored) else a 0-based index. Children: `song -> track[] return[] scene[] master`,
 `track -> device[] slot[N] arr[] mixer`, `scene -> slot[N]`, `slot -> clip`, `device -> param[]`,
 `mixer -> volume panning send[N]`. A last step that is not a child is a property:
 `song.tempo`, `track[Bass].mute`, `track[0].device[Operator].param[Filter Freq].value`,
@@ -212,6 +212,22 @@ Each of these was checked; don't spend time working around them:
   (e.g. scene count after adding a scene) - that loop spams real scenes into a real set.
 
 ## Rules
+
+**In a music session** (each rule answers a real complaint; `docs/specs/06-working-with-justin.md`):
+
+- **Arrangement is the default destination.** Use Session scenes only when he asks.
+- **Read the set before writing a pitched part** (`able harmony`), or have him name the key. Never
+  take a key from a filename or a genre default.
+- **One new layer per pass.** Offer the next layer in one line instead of building it.
+- **Audition, don't decide.** For pitched parts, `able audition` puts 3-4 variants of one dimension
+  in front of him. Log his words with `able verdict A keep "..."`.
+- **Never play, fire or solo unless he asks.** Stop the transport before handing back.
+- **Read his words with `docs/glossary.md`.** "bass drum" is the kick. If a word could name two
+  parts and a wrong guess would overwrite his work, ask one short question.
+- **Reports are 5 lines with no number tables.** Never turn measurements into sound words.
+  "Look / don't touch" means read-only.
+
+**Tools and stores:**
 
 - Check `catalog/` before choosing a device; add tags/notes there when you learn something.
 - Before pairing devices, run `chain.ts with <id>`. After building a chain in Live, log it with

@@ -2,7 +2,8 @@
 //
 //   path   := step ("." step)*
 //   step   := name | name "[" ref "]"          ref ends at the first unescaped "]"; write \] or \\ for literals
-//   ref    := a name (exact, trimmed) or a 0-based index; "name wins, else integer index"
+//   ref    := a name (exact, trimmed, ownership mark ignored) or a 0-based index; "name wins, else integer index"
+//   Setting a clip's .name keeps the ownership mark on a clip the tools made, so renaming never disowns it.
 //
 //   song                                   root (optional - "track[0]" means "song.track[0]")
 //   song.track[ref]  return[ref]  scene[ref]  master
@@ -17,7 +18,8 @@
 // A path ending on an object (track, device, param...) returns a summary instead of a property.
 // For set, a param's .value accepts "40%" = 40% of its min..max.
 import type { Ableton } from "ableton-js";
-import { pick, parseNumeric } from "./refs.js";
+import { isOurClip, OWN_MARK, tagOwned } from "../midi.js";
+import { pick, parseNumeric, visible } from "./refs.js";
 
 export interface Step {
   name: string;
@@ -163,11 +165,20 @@ export async function setPath(live: Ableton, src: string, rawValue: string): Pro
   const { node, prop } = await resolve(live, parsePath(src));
   if (!prop) throw new Error(`"${src}" ends on a ${node.kind}, not a property; add e.g. .name or .value`);
   let value = parseValue(rawValue, prop);
+  let owned = false;
+  if (node.kind === "clip" && prop === "name") {
+    // Renaming must not disown: a clip of ours keeps the mark, or every later write refuses it as foreign.
+    const old = typeof node.raw?.name === "string" ? node.raw.name : ((await call(live, node, "name")) as string);
+    owned = isOurClip(old ?? "");
+    const text = (value as string).split(OWN_MARK).join("");
+    value = owned ? tagOwned(text) : text;
+  }
   if (node.kind === "param" && prop === "value") {
     const [min, max] = await Promise.all([call(live, node, "min"), call(live, node, "max")]);
     value = parseNumeric(rawValue, min, max);
     if ((value as number) < min || (value as number) > max) throw new Error(`${value} is outside ${node.raw.name?.trim()}'s range ${min}..${max}`);
   } else if (/^-?\d+(\.\d+)?%$/.test(rawValue)) throw new Error("percent values only apply to a parameter's .value");
   await live.sendCommand({ ns: NS[node.kind], nsid: node.nsid, name: "set_prop", args: { prop, value } });
+  if (owned) return { set: src, value: visible(value as string), ours: true };
   return { set: src, value };
 }

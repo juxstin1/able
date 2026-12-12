@@ -145,6 +145,13 @@ export class FakeTrack implements Lom {
     this.arrangement.push(c);
     return c;
   }
+  /** Like Track.duplicateClipToArrangement: a copy of a (Session) clip - name, notes, length - at `time`. */
+  async duplicateClipToArrangement(clip: FakeClip, time: number) {
+    const c = new FakeClip(clip.raw.name, time, clip.raw.end_time - clip.raw.start_time);
+    c.notes = clip.notes.map((n) => ({ ...n }));
+    this.arrangement.push(c);
+    return c;
+  }
 }
 
 export class FakeScene implements Lom {
@@ -178,6 +185,15 @@ export class FakeLive {
   /** When true, the "batch" namespace answers like an unpatched Remote Script. */
   noBatch = false;
   batchCalls = 0;
+  /** song.beginUndoStep / endUndoStep, in order: "begin" / "end". */
+  undoSteps: string[] = [];
+  /** The focused document view (application.view.showView) and the playhead (song current_song_time).
+   *  Kept out of `calls` too. Delete `application` on an instance to fake a Live without the view API. */
+  view: string = "Session";
+  songTime = 0;
+  application: { view: { showView(v: string): Promise<void> } } = {
+    view: { showView: async (v: string) => void (this.view = v) },
+  };
 
   constructor(init: { tracks?: FakeTrack[]; scenes?: number | string[]; tempo?: number } = {}) {
     this.tracks = init.tracks ?? [];
@@ -195,10 +211,12 @@ export class FakeLive {
       if (prop === "master_track") return this.master;
       if (prop === "tempo") return this.tempo;
       if (prop === "is_playing") return this.playing;
+      if (prop === "current_song_time") return this.songTime;
       throw new Error(`fake song has no ${prop}`);
     },
     set: async (prop: string, value: any) => {
       if (prop === "tempo") this.tempo = value;
+      else if (prop === "current_song_time") this.songTime = value;
       else throw new Error(`fake song cannot set ${prop}`);
     },
     createMidiTrack: async () => this.addTrack(true),
@@ -219,6 +237,9 @@ export class FakeLive {
       this.calls.push("startPlaying");
       this.playing = true;
     },
+    // Kept out of `calls` so tests that compare the transport call list are unaffected.
+    beginUndoStep: async () => void this.undoSteps.push("begin"),
+    endUndoStep: async () => void this.undoSteps.push("end"),
   };
 
   private addTrack(midi: boolean) {

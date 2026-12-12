@@ -1,14 +1,21 @@
 // Resolving "which track / device / param did you mean" the same way everywhere.
-// Rule: exact name (trimmed) wins; otherwise a plain integer is a 0-based index. Never fuzzy.
+// Rule: exact name wins; otherwise a plain integer is a 0-based index. Never fuzzy.
+// Names compare with surrounding whitespace AND the ownership mark stripped on both sides: every clip
+// the tools make ends in OWN_MARK (a zero-width space, lib/midi.ts), which .trim() does not remove, so
+// without this `arr[ukg-7 drums]` could never address the clip it names.
 import type { Ableton } from "ableton-js";
 import type { Track } from "ableton-js/ns/track";
 import type { Device } from "ableton-js/ns/device";
+import { OWN_MARK } from "../midi.js";
+
+/** A name as the user sees it: no ownership mark, no surrounding whitespace. */
+export const visible = (s: string | undefined) => (s ?? "").split(OWN_MARK).join("").trim();
 
 /** Pick one item by name or index. `indexOnly` skips the name step (clip slots have no names). */
 export function pick<T>(items: T[], ref: string, nameOf: (x: T) => string | undefined, what: string, indexOnly = false): { item: T; index: number } {
-  const want = ref.trim();
+  const want = visible(ref);
   if (!indexOnly) {
-    const hits = items.map((x, i) => ({ x, i })).filter(({ x }) => nameOf(x)?.trim() === want);
+    const hits = items.map((x, i) => ({ x, i })).filter(({ x }) => nameOf(x) !== undefined && visible(nameOf(x)) === want);
     if (hits.length === 1) return { item: hits[0].x, index: hits[0].i };
     if (hits.length > 1) throw new Error(`${what} "${want}" is ambiguous (indexes ${hits.map((h) => h.i).join(", ")}); use an index`);
   }
@@ -17,8 +24,30 @@ export function pick<T>(items: T[], ref: string, nameOf: (x: T) => string | unde
     if (i < items.length) return { item: items[i], index: i };
     throw new Error(`no ${what} ${i} (there are ${items.length}, indexes 0-${items.length - 1})`);
   }
-  const names = indexOnly ? "" : ` Have: ${items.map((x) => nameOf(x)?.trim()).filter(Boolean).slice(0, 40).join(" | ")}`;
+  const names = indexOnly ? "" : ` Have: ${items.map((x) => visible(nameOf(x))).filter(Boolean).slice(0, 40).join(" | ")}`;
   throw new Error(`no ${what} "${want}".${names}`);
+}
+
+/** Edit distance, case-insensitive. For "did you mean" lists only - resolution itself is never fuzzy. */
+function distance(a: string, b: string): number {
+  a = a.toLowerCase();
+  b = b.toLowerCase();
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+/** The `n` names closest to `want`, nearest first (ties keep the list's order). */
+export function closest(want: string, names: string[], n = 3): string[] {
+  return [...new Set(names)]
+    .map((name, i) => ({ name, i, d: distance(want.trim(), name) }))
+    .sort((x, y) => x.d - y.d || x.i - y.i)
+    .slice(0, n)
+    .map((x) => x.name);
 }
 
 /** Track by name, index, or "master". Names come free with the list (.raw), so this is one round trip. */

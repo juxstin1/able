@@ -187,12 +187,13 @@ const opLive = () =>
     tempo: 124,
   });
 
-test("tune: several params in one batch, clamped, unknown and disabled reported", async () => {
+test("tune: several params in one batch, clamped values applied and reported, disabled reported", async () => {
   const live = opLive();
   const [ff, decay, trem] = live.tracks[0].devices[0].params;
-  const r = await run(live, ["tune", "Bass", "Operator", "Filter Freq=50%", "Ae Decay=7", "Nope=1", "Tremolo Shape=1"]);
+  const r = await run(live, ["tune", "Bass", "Operator", "Filter Freq=50%", "Ae Decay=7", "Tremolo Shape=1"]);
   assert.deepEqual(r.set, { "Filter Freq": 10010, "Ae Decay": 1 });
-  assert.deepEqual(r.unknown, ["Nope"]);
+  assert.deepEqual(r.clamped, [{ name: "Ae Decay", asked: 7, set: 1 }]);
+  assert.equal(r.unknown, undefined);
   assert.equal(r.disabled.length, 1);
   assert.match(r.disabled[0], /^Tremolo Shape \(/);
   assert.equal(ff.value, 10010);
@@ -201,6 +202,23 @@ test("tune: several params in one batch, clamped, unknown and disabled reported"
   await assert.rejects(run(live, ["tune", "Bass", "Operator", "FilterFreq"]), /is not Name=value/);
   await assert.rejects(run(live, ["tune", "Bass", "Operator", "Filter Freq="]), /is not a number/, "a blank value is an error, not 0");
   await assert.rejects(run(live, ["tune", "Bass"]), /able tune/);
+  assert.equal((await run(live, ["tune", "Bass", "Operator", "Filter Freq=20%"])).clamped, undefined, "nothing clamped, no key");
+});
+
+test("tune: a typo'd param name exits with an error, lists the closest names, and changes NO param", async () => {
+  const live = opLive();
+  const [ff, decay] = live.tracks[0].devices[0].params;
+  const batches = live.batchCalls;
+  await assert.rejects(run(live, ["tune", "Bass", "Operator", "Filter Freq=50%", "Ae Decy=0.2", "Nope=1"]), (e: Error) => {
+    assert.match(e.message, /unknown params on "Operator": "Ae Decy" \(closest: Ae Decay, /);
+    assert.match(e.message, /"Nope" \(closest: [^)]+\)/);
+    assert.match(e.message, /Nothing was set\.$/);
+    return true;
+  });
+  assert.equal(ff.value, 100, "the valid pair before the typo was not applied");
+  assert.equal(decay.value, 0.5);
+  // Reads (the param list) only: no set_prop batch was sent.
+  assert.ok(live.batchCalls - batches <= 2);
 });
 
 test("get / set go through the path grammar", async () => {
@@ -319,8 +337,8 @@ test("levels: peaks per track and master, flags hot tracks, always stops the tra
 
 test("new-track: creates once, then finds it; a bad --load fails before any track exists", async () => {
   const live = new FakeLive({ tracks: [new FakeTrack("Drums")] });
-  assert.deepEqual(await run(live, ["new-track", "Pad"]), { track: "Pad", index: 1, created: true, type: "midi (or as found)" });
-  assert.deepEqual(await run(live, ["new-track", "Pad"]), { track: "Pad", index: 1, created: false, type: "midi (or as found)" });
+  assert.deepEqual(await run(live, ["new-track", "Pad"]), { track: "Pad", index: 1, created: true, type: "midi" });
+  assert.deepEqual(await run(live, ["new-track", "Pad"]), { track: "Pad", index: 1, created: false, type: "midi" });
   assert.equal(live.tracks.length, 2);
   assert.equal((await run(live, ["new-track", "Vox", "--audio"])).type, "audio");
   assert.equal(live.tracks[2].midi, false);
@@ -331,6 +349,14 @@ test("new-track: creates once, then finds it; a bad --load fails before any trac
   assert.match(r.note, /already has devices/);
   await assert.rejects(run(live, ["new-track"]), /able new-track <name>/);
   await assert.rejects(run(live, ["load", "sounds:Bass/x.adv"]), /able load/);
+});
+
+test("new-track: an existing track of the other kind is an error, not a silent wrong answer", async () => {
+  const live = new FakeLive({ tracks: [new FakeTrack("Keys"), new FakeTrack("Vox", [], 0, false)] });
+  await assert.rejects(run(live, ["new-track", "Keys", "--audio"]), /track "Keys" exists and is MIDI/);
+  await assert.rejects(run(live, ["new-track", "Vox"]), /track "Vox" exists and is audio/);
+  assert.equal(live.tracks.length, 2, "nothing created");
+  assert.equal((await run(live, ["new-track", "Vox", "--audio"])).type, "audio");
 });
 
 // ---- batch
@@ -357,4 +383,25 @@ test("batch: stops at the first failure with the partial results attached; --kee
   assert.deepEqual(r, [{ tempo: 124 }, { error: 'tempo must be 20-999, got "nope"' }, { tempo: 100 }]);
   await assert.rejects(run(live, ["batch"], "   "), /able batch/);
   await assert.rejects(run(live, ["batch"], '{"a":1}'), /batch input must be a JSON array/);
+});
+
+test("batch: one undo step around the whole batch, closed even when a step fails", async () => {
+  const live = new FakeLive({ tracks: [new FakeTrack("Bass", [], 1)], tempo: 124 });
+  await run(live, ["batch"], JSON.stringify([["tempo", "130"], ["set", "track[Bass].mute", "true"]]));
+  assert.deepEqual(live.undoSteps, ["begin", "end"]);
+  await assert.rejects(run(live, ["batch"], JSON.stringify([["tempo", "131"], ["tempo", "nope"]])), /step 1/);
+  assert.deepEqual(live.undoSteps, ["begin", "end", "begin", "end"], "finally closes the step");
+  await run(live, ["batch"], JSON.stringify([["get", "song.tempo"], ["status"]]));
+  assert.deepEqual(live.undoSteps.length, 4, "a read-only batch opens no undo step");
+});
+
+test("batch: no undo step API means no undo step, silently; a gen/help batch never needs Live", async () => {
+  const live = new FakeLive({ tempo: 124 });
+  (live.song as any).beginUndoStep = undefined;
+  assert.deepEqual(await run(live, ["batch"], JSON.stringify([["tempo", "128"]])), [{ tempo: 128 }]);
+  assert.deepEqual(live.undoSteps, []);
+  const ctx = ctxFor(null, JSON.stringify([["gen", "ukg", "bass", "--bars", "1"], ["help", "paths"]]));
+  const r = (await cli.lookup("batch")!.run([], ctx)) as unknown[];
+  assert.equal(r.length, 2);
+  assert.equal(ctx.liveCalls, 0);
 });

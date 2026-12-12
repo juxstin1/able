@@ -9,7 +9,7 @@
 // doesn't play in this section). These are starting-point densities, not rules - judge each
 // section by ear and log it: tsx scripts/verdict.ts "part:<tag>/<section>" keep|bin|meh
 import { withLive, print } from "../lib/live.js";
-import { loadOnTrack } from "../lib/browser.js";
+import { loadOnTrack, loadAndConfirm } from "../lib/browser.js";
 import { pushClip, writeMidi, seed, type Note } from "../lib/midi.js";
 import { getOrCreateTrack, setParams, ensureScenes } from "../lib/song.js";
 import { padsFor } from "../lib/kits.js";
@@ -62,7 +62,8 @@ print(
     }
     if (bass) {
       const t = await getOrCreateTrack(live, `${p}Bass`, async (tr) => {
-        await loadOnTrack(live, tr, "instruments", ["Operator"]);
+        // Confirmed, not fire-and-forget: setParams right after throws "no device" if the load lags.
+        await loadAndConfirm(live, tr, "instruments", ["Operator"]);
         await setParams(tr, "Operator", style.bassInstrument === "operator-808" ? OP_808 : OP_PULSE);
       });
       await pushClip(live, t, SCENE, bass as Note[], BARS * 4, `${tag} bass ${ROOT}`);

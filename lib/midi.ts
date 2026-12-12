@@ -68,6 +68,22 @@ export function hit(pitch: number, time: number, velocity = 100, duration = 0.25
   return { pitch, time, duration, velocity };
 }
 
+/**
+ * `copies` exact copies of a `loopBeats`-long loop, back to back: copy k is copy 0 shifted by
+ * k * loopBeats, with no fresh humanise, so the result is "the loop you heard, k times". Each copy
+ * is cut at the loop end the way a looping clip plays it: notes starting at or after `loopBeats` are
+ * dropped and a note running past it is shortened to end there. copies = 1 returns the notes as given.
+ */
+export function tileNotes(notes: Note[], loopBeats: number, copies: number): Note[] {
+  if (!(loopBeats > 0)) throw new Error(`tileNotes: loop length must be > 0 beats, got ${loopBeats}`);
+  if (!Number.isInteger(copies) || copies < 1) throw new Error(`tileNotes: copies must be a whole number >= 1, got ${copies}`);
+  if (copies === 1) return notes.map((n) => ({ ...n }));
+  const cell = notes.filter((n) => n.time < loopBeats).map((n) => ({ ...n, duration: Math.min(n.duration, loopBeats - n.time) }));
+  const out: Note[] = [];
+  for (let k = 0; k < copies; k++) for (const n of cell) out.push({ ...n, time: n.time + k * loopBeats });
+  return out;
+}
+
 // ---- Standard MIDI File writer (type 0, one track). No dependency.
 export function writeMidi(file: string, notes: Note[], bpm = 120, ppq = 480) {
   const events: { tick: number; bytes: number[] }[] = [];

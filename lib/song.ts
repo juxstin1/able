@@ -80,6 +80,23 @@ export async function fireScene(live: Ableton, index: number, name?: string) {
 }
 
 /**
+ * Show what an Arrangement writer just made: switch Live to the Arranger view and put the playhead
+ * on `beat`. Only while the transport is stopped - a moving playhead is someone listening, and it is
+ * left alone. Never starts playback. A convenience, not a requirement: any failure (no view API, an
+ * older Remote Script) is swallowed. Returns whether it moved anything.
+ */
+export async function showArrangement(live: Ableton, beat: number): Promise<boolean> {
+  try {
+    if (await live.song.get("is_playing")) return false;
+    await live.application.view.showView("Arranger");
+    await live.song.set("current_song_time", Math.max(0, beat));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Make sure at least n scenes exist and return the full scene list. Adds exactly (n - current)
  * scenes, computed once - does NOT loop on a re-read of scene count. Live applies createScene on
  * its own thread tick, a beat after our socket read returns, so re-checking scenes.length per

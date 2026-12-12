@@ -39,12 +39,17 @@ export const newTrack: Command = {
     const tracks = await live.song.get("tracks");
     let t = tracks.find((x) => x.raw.name === name);
     const created = !t;
-    if (!t) {
+    const want = p.flags.audio ? "audio" : "midi";
+    if (t) {
+      // Idempotent only for the same kind: handing back a MIDI track to an --audio caller (or the reverse) is a silent wrong answer.
+      const have = (await t.get("has_midi_input")) ? "midi" : "audio";
+      if (have !== want) throw new Error(`track "${name}" exists and is ${have === "midi" ? "MIDI" : "audio"}; ${want === "audio" ? "drop --audio" : "pass --audio"} or pick another name`);
+    } else {
       // No re-read loop after creating: Live applies this a tick after it answers (see lib/song.ts ensureScenes).
       t = p.flags.audio ? await live.song.createAudioTrack(-1) : await live.song.createMidiTrack(-1);
       await t.set("name", name);
     }
-    const out: Record<string, unknown> = { track: name, index: created ? tracks.length : tracks.indexOf(t), created, type: p.flags.audio ? "audio" : "midi (or as found)" };
+    const out: Record<string, unknown> = { track: name, index: created ? tracks.length : tracks.indexOf(t), created, type: want };
     // An existing track that already has devices is left alone; a first load that failed halfway leaves an empty track and gets retried.
     if (what && (created || (await t.get("devices")).length === 0)) Object.assign(out, await loadInto(live, t, what));
     else if (what) out.note = "track already has devices; use `able load` to add another";

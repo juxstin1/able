@@ -1,12 +1,14 @@
 // Offbeat 8th bassline - plays between four-on-the-floor kicks, never on them.
 // usage: node_modules/.bin/tsx scripts/offbeat-bass.ts [--start 9] [--bars 32] [--root F1]
-//        [--prog "0,-4,3,-2"] [--track "Bass"]
+//        [--prog "0,-4,3,-2"] [--track "Bass"] [--force]
 // Sets no tempo. Offbeat placement means it already rests where the kick lands, so it needs no
 // sidechain - the Audio From chooser is not exposed to the API anyway.
+// A clip of ours (ownership mark) overlapping the range is replaced; one these tools did not make is
+// refused, before any clip is touched, unless --force. The written clip carries the mark.
 import { withLive, print } from "../lib/live.js";
-import { loadOnTrack } from "../lib/browser.js";
-import { getOrCreateTrack, setParams } from "../lib/song.js";
-import { writeMidi, pitch, humanise, type Note } from "../lib/midi.js";
+import { loadAndConfirm } from "../lib/browser.js";
+import { getOrCreateTrack, setParams, showArrangement } from "../lib/song.js";
+import { writeMidi, pitch, humanise, partitionOverlap, replaceArrangementClip, FORCE, type Note } from "../lib/midi.js";
 import { OP_PULSE } from "../lib/styles.js";
 
 const args = process.argv.slice(2);
@@ -34,20 +36,17 @@ print(
   await withLive(async (live) => {
     const bpm = (await live.song.get("tempo")) as number;
     writeMidi(`offbeat-bass-${START}.mid`, notes, bpm);
-    const t = await getOrCreateTrack(live, TRACK, (tr) => loadOnTrack(live, tr, "instruments", ["Operator"]));
+    // loadAndConfirm, not loadOnTrack: setParams below throws "no device" if the load is still landing.
+    const t = await getOrCreateTrack(live, TRACK, (tr) => loadAndConfirm(live, tr, "instruments", ["Operator"]));
     const s0 = (START - 1) * 4, s1 = s0 + BARS * 4;
-    for (const c of await t.get("arrangement_clips")) {
-      const s = (await c.get("start_time" as never)) as number;
-      const e = s + ((await c.get("length" as never)) as number);
-      if (s < s1 && e > s0) throw new Error(`"${TRACK}" already has a clip over bars ${START}-${START + BARS - 1}`);
-    }
-    const clip = await t.createMidiClip(s0, BARS * 4);
-    await clip.setNotes(notes.map((n) => ({ pitch: n.pitch, time: n.time, duration: n.duration, velocity: n.velocity, muted: false })));
-    await clip.set("name", `offbeat-bass-${ROOT}`);
+    // Overlap on the timeline span (start_time..end_time), not `length` (the loop length). Only for the
+    // report: replaceArrangementClip does the ownership check and the deleting.
+    const { ours, foreign } = partitionOverlap((await t.get("arrangement_clips")).map((c) => c.raw), s0, s1);
+    await replaceArrangementClip(t, s0, BARS * 4, notes, `offbeat-bass-${ROOT}`);
     const miss = await setParams(t, "Operator", OP_PULSE);
-    await live.application.view.showView("Arranger");
-    await live.song.set("current_song_time", s0);
+    await showArrangement(live, s0); // skipped while the transport runs
     return { bpm, track: TRACK, root: ROOT, bars: `${START}-${START + BARS - 1}`, notes: notes.length,
+             replacedClips: ours.length + (FORCE ? foreign.length : 0),
              rootsPerBar: PROG.map((s) => s === 0 ? "F" : s === -4 ? "Db" : s === 3 ? "Ab" : "Eb").join(" "),
              unsetParams: miss };
   }),

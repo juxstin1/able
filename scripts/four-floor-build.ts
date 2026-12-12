@@ -1,14 +1,16 @@
 // A four-on-the-floor buildup that enters with the kick alone and adds a layer every two bars.
 // usage: node_modules/.bin/tsx scripts/four-floor-build.ts [--start 9] [--bars 8]
-//        [--kit "Garage Kit.adg"] [--track "4OTF Build"]
+//        [--kit "Garage Kit.adg"] [--track "4OTF Build"] [--force]
 // Never sets the tempo - drums.ts/section.ts retempo the set to their style's bpm, which would drag
-// this set off 132. Creates its own track and refuses to write over clips it did not make.
+// this set off 132. Creates its own track. A clip of ours (ownership mark) overlapping the range is
+// replaced; one these tools did not make is refused, before any clip is touched, unless --force. The
+// written clip carries the mark.
 import { withLive, print } from "../lib/live.js";
 import { loadOnTrack } from "../lib/browser.js";
-import { getOrCreateTrack } from "../lib/song.js";
+import { getOrCreateTrack, showArrangement } from "../lib/song.js";
 import { padsFor } from "../lib/kits.js";
 import { straightHats } from "../lib/patterns.js";
-import { writeMidi, humanise, type Note } from "../lib/midi.js";
+import { writeMidi, humanise, partitionOverlap, replaceArrangementClip, FORCE, type Note } from "../lib/midi.js";
 
 const args = process.argv.slice(2);
 const flag = (n: string, d: string) => (args.includes(`--${n}`) ? args[args.indexOf(`--${n}`) + 1] : d);
@@ -49,20 +51,14 @@ print(
     writeMidi(`four-floor-build-${START}.mid`, notes, bpm);
     const t = await getOrCreateTrack(live, TRACK, (tr) => loadOnTrack(live, tr, "drums", [KIT]));
     const startBeat = (START - 1) * 4;
-    const endBeat = startBeat + BARS * 4;
-    for (const c of await t.get("arrangement_clips")) {
-      const s = (await c.get("start_time" as never)) as number;
-      const e = s + ((await c.get("length" as never)) as number);
-      if (s < endBeat && e > startBeat) throw new Error(`"${TRACK}" already has a clip over bars ${START}-${START + BARS - 1}`);
-    }
-    const clip = await t.createMidiClip(startBeat, BARS * 4);
-    await clip.setNotes(notes.map((n) => ({ pitch: n.pitch, time: n.time, duration: n.duration, velocity: n.velocity, muted: false })));
-    await clip.set("name", `4otf-build-${START}`);
-    await live.application.view.showView("Arranger");
-    await live.song.set("current_song_time", startBeat);
+    // Overlap on the timeline span (start_time..end_time), not `length` (the loop length). Only for the
+    // report: replaceArrangementClip does the ownership check and the deleting.
+    const { ours, foreign } = partitionOverlap((await t.get("arrangement_clips")).map((c) => c.raw), startBeat, startBeat + BARS * 4);
+    await replaceArrangementClip(t, startBeat, BARS * 4, notes, `4otf-build-${START}`);
+    await showArrangement(live, startBeat); // skipped while the transport runs
     return {
       bpm, track: TRACK, kit: KIT, kitFile: file, padsMissingByName: missing,
-      bars: `${START}-${START + BARS - 1}`, notes: notes.length,
+      bars: `${START}-${START + BARS - 1}`, notes: notes.length, replacedClips: ours.length + (FORCE ? foreign.length : 0),
       layers: stages.map((s, i) => ({ bars: `${START + s.after}-${START + s.after + 1}`, now: stages.slice(0, i + 1).map((x) => x.add).join(" ") })),
     };
   }),

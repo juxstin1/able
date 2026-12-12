@@ -68,6 +68,22 @@ const isConnectionError = (e: unknown) => e instanceof TimeoutError || e instanc
 
 // ---- Commands. cli/ is imported after the pipe is listening so a cold start accepts connections at once.
 const cliReady = import("./cli/index.js");
+const houseReady = import("./cli/house.js"); // the journal; same module instance cli/index.js loads
+
+/**
+ * Journal: one line in out/able-journal.jsonl per top-level command that may write to Live (`able log`
+ * reads it). Which commands are skipped is an allowlist of read-only names (READ_ONLY in cli/house.ts),
+ * so a command added later is journaled by default. Written before the reply goes out; never throws.
+ */
+async function journal(req: { argv: string[]; stdin?: string | null }, done: { ok: boolean; result?: unknown; error?: string }, ms: number) {
+  try {
+    const [cli, house] = await Promise.all([cliReady, houseReady]);
+    if (!cli.lookup(req.argv[0]) || !house.mayWrite(req.argv, req.stdin ?? null)) return;
+    house.appendJournal(house.journalEntry(req.argv, req.stdin ?? null, done, ms));
+  } catch (e) {
+    log(`journal write failed: ${(e as Error).message}`);
+  }
+}
 
 interface ReqState {
   registered: boolean;
@@ -134,7 +150,15 @@ async function handle(req: { id: number; argv: string[]; cwd?: string; stdin?: s
       send({ id, ok: true, result: { stopped: true } });
       setTimeout(() => shutdown("stop requested"), 20);
     } else {
-      const result = await execOne(req.argv, { cwd: req.cwd ?? process.cwd(), stdin: req.stdin ?? null, log: emit }, { registered: false });
+      const t0 = Date.now();
+      let result: unknown;
+      try {
+        result = await execOne(req.argv, { cwd: req.cwd ?? process.cwd(), stdin: req.stdin ?? null, log: emit }, { registered: false });
+      } catch (e) {
+        await journal(req, { ok: false, error: (e as Error).message }, Date.now() - t0);
+        throw e;
+      }
+      await journal(req, { ok: true, result }, Date.now() - t0);
       send({ id, ok: true, result: result === undefined ? null : result });
     }
   } catch (e) {

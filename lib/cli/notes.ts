@@ -2,11 +2,12 @@
 // Pipeable: able gen ukg drums --seed 3 | able notes "UKG Drums" --slot 1
 import fs from "node:fs";
 import path from "node:path";
-import { pitch, pushClip, readMidi, replaceArrangementClip, seed, type Note } from "../midi.js";
+import { pitch, pushClip, readMidi, replaceArrangementClip, seed, tileNotes, type Note } from "../midi.js";
 import { padsFor } from "../kits.js";
 import { STYLES } from "../styles.js";
 import * as P from "../patterns.js";
-import { ensureScenes } from "../song.js";
+import { ensureScenes, showArrangement } from "../song.js";
+import { nextFreeBar } from "../arrange.js";
 import { parseArgs, num, str } from "./args.js";
 import { resolveTrack } from "./refs.js";
 import type { Command } from "./types.js";
@@ -52,10 +53,11 @@ export const gen: Command = {
 
 // ---- notes
 
-/** Accepts [Note...] or {notes: [...], beats?} (what `gen` prints). Pitch may be a name like "F1". */
+/** Accepts [Note...] or any object with a `notes` array ({notes, beats?, bars?, key, plan...} - what `gen`
+ *  prints; other fields are ignored). `beats`, else `bars` * 4, is the loop length. Pitch may be a name like "F1". */
 function normalise(data: unknown): { notes: Note[]; beats?: number } {
-  const obj = Array.isArray(data) ? { notes: data } : (data as { notes?: unknown[]; beats?: number });
-  if (!obj || !Array.isArray(obj.notes)) throw new Error("notes JSON must be an array of notes or {notes: [...], beats?}");
+  const obj = Array.isArray(data) ? { notes: data } : (data as { notes?: unknown[]; beats?: number; bars?: number } | null);
+  if (!obj || typeof obj !== "object" || !Array.isArray(obj.notes)) throw new Error('notes JSON must be an array of notes or an object with a "notes" array ({notes, beats?, bars?, ...} as gen prints)');
   const notes = (obj.notes as any[]).map((n, i): Note => {
     const pt = typeof n.pitch === "string" ? pitch(n.pitch) : n.pitch;
     const out: Note = { pitch: pt, time: n.time, duration: n.duration ?? 0.25, velocity: n.velocity ?? 100, ...(n.muted ? { muted: true } : {}) };
@@ -63,19 +65,52 @@ function normalise(data: unknown): { notes: Note[]; beats?: number } {
       throw new Error(`note ${i} is out of range: ${JSON.stringify(n)}`);
     return out;
   });
-  return { notes, beats: (obj as { beats?: number }).beats };
+  const pos = (x: unknown) => (typeof x === "number" && x > 0 && Number.isFinite(x) ? x : undefined);
+  const { beats, bars } = obj as { beats?: unknown; bars?: unknown };
+  return { notes, beats: pos(beats) ?? (pos(bars) !== undefined ? pos(bars)! * 4 : undefined) };
 }
 
 export const notes: Command = {
-  summary: "put notes (JSON file, .mid file, or stdin JSON) into a Session slot or an Arrangement bar",
-  usage: "able notes <track> (--slot N | --bar B) [--len beats] [--name s] [--force] [file.json|file.mid]\n       slot is 0-based (as in paths); --scene N is 1-based like scripts/; bar is 1-based",
+  summary: "put notes (JSON file, .mid file, or stdin JSON) into an Arrangement bar (tiled) or a Session slot",
+  usage:
+    "able notes <track> (--slot N | --bar B) [--bars L | --len beats] [--repeat K | --to-bar E] [--name s] [--force] [file.json|file.mid]\n" +
+    "       --bar is 1-based (or auto); --slot is 0-based as in paths, --scene N is 1-based like scripts/",
+  help: [
+    "  --bar B      Arrangement, 1-based bar. --bar auto = the first whole bar after the last Arrangement clip",
+    "               on ANY track (foreign ones included), plus one empty bar; never overwrites. Output has the bar.",
+    "  --bars L     loop length in bars (--len: in beats). Default: the input's beats (or bars), else the",
+    "               notes' end rounded up to a whole bar, min 1.",
+    "  --repeat K   ONE clip of L*K bars holding K exact copies - the loop you heard, K times, no re-humanise.",
+    "               Each copy is cut at the loop end. --to-bar E = repeat up to bar E (exclusive); E - B must be",
+    "               a whole number of loops. Without either, one copy.",
+    "  --slot N     Session instead (--scene N: 1-based). Missing scenes are created. Loops by itself: no --repeat.",
+    "  Input: a notes array, or an object with a notes field (what gen prints; other fields are ignored).",
+    "  Clips carry OWN_MARK. A clip these tools did not make in the range is refused unless --force.",
+    "  After an Arrangement write, Live shows the Arranger with the playhead on the clip - only if stopped.",
+    "  Output (--bar): {track, bar, bars, clip, copies, notes}. Bars are 1-based.",
+    "  e.g. able gen ukg drums --seed 3 | able notes \"UKG Drums\" --bar auto --repeat 4",
+  ].join("\n"),
   async run(args, ctx) {
     const p = parseArgs(args, ["force"]);
     const [ref, file] = p.pos;
     const slotArg = num(p, "slot");
     const sceneArg = num(p, "scene");
-    const bar = num(p, "bar");
-    if (!ref || [slotArg, sceneArg, bar].filter((x) => x !== undefined).length !== 1) throw new Error(this.usage);
+    const barArg = str(p, "bar");
+    if (!ref || [slotArg, sceneArg, barArg].filter((x) => x !== undefined).length !== 1) throw new Error(this.usage);
+    const auto = barArg === "auto";
+    let bar = barArg === undefined || auto ? undefined : Number(barArg);
+    if (bar !== undefined && !Number.isFinite(bar)) throw new Error(`--bar must be a bar number or "auto", got "${barArg}"`);
+    if (bar !== undefined && bar < 1) throw new Error("--bar is 1-based");
+    const repeat = num(p, "repeat");
+    const toBar = num(p, "to-bar");
+    if (repeat !== undefined && toBar !== undefined) throw new Error("--repeat and --to-bar are alternatives; give one");
+    if ((repeat ?? toBar) !== undefined && barArg === undefined) throw new Error("--repeat / --to-bar need --bar (a Session clip loops by itself)");
+    if (repeat !== undefined && (!Number.isInteger(repeat) || repeat < 1)) throw new Error(`--repeat must be a whole number >= 1, got ${repeat}`);
+    const barsArg = num(p, "bars");
+    const lenArg = num(p, "len");
+    if (barsArg !== undefined && lenArg !== undefined) throw new Error("--bars and --len both set the loop length; give one");
+    if (barsArg !== undefined && !(barsArg > 0)) throw new Error(`--bars must be > 0, got ${barsArg}`);
+    if (lenArg !== undefined && !(lenArg > 0)) throw new Error(`--len must be > 0 beats, got ${lenArg}`);
     let data: unknown;
     let fileBeats: number | undefined;
     if (file) {
@@ -90,16 +125,31 @@ export const notes: Command = {
     fileBeats = beats;
     if (!ns.length) throw new Error("no notes to write");
     const end = Math.max(...ns.map((n) => n.time + n.duration));
-    const len = num(p, "len") ?? fileBeats ?? Math.max(4, Math.ceil(end / 4) * 4);
+    const len = barsArg !== undefined ? barsArg * 4 : lenArg ?? fileBeats ?? Math.max(4, Math.ceil(end / 4) * 4); // the loop, in beats
     const name = str(p, "name");
     const force = !!p.flags.force;
 
     const live = await ctx.live();
     const { track, name: tn } = await resolveTrack(live, ref);
-    if (bar !== undefined) {
-      if (bar < 1) throw new Error("--bar is 1-based");
-      await replaceArrangementClip(track, (bar - 1) * 4, len, ns, name, { force });
-      return { track: tn, where: `arrangement bar ${bar}`, notes: ns.length, beats: len };
+    if (barArg !== undefined) {
+      if (auto) bar = await nextFreeBar(live);
+      let copies = repeat ?? 1;
+      if (toBar !== undefined) {
+        const span = (toBar - bar!) * 4;
+        if (!(span > 0)) throw new Error(`--to-bar ${toBar} must be after the start bar ${bar}`);
+        const k = span / len;
+        if (Math.abs(k - Math.round(k)) > 1e-6 || Math.round(k) < 1) {
+          const fits = [Math.floor(k), Math.ceil(k)].filter((x) => x >= 1).map((x) => bar! + (x * len) / 4);
+          throw new Error(`bars ${bar}-${toBar} (exclusive) are ${span / 4} bars, not a whole number of ${len / 4}-bar loops; try --to-bar ${[...new Set(fits)].join(" or ")}`);
+        }
+        copies = Math.round(k);
+      }
+      const total = len * copies;
+      const tiled = tileNotes(ns, len, copies);
+      const start = (bar! - 1) * 4;
+      await replaceArrangementClip(track, start, total, tiled, name, { force });
+      await showArrangement(live, start);
+      return { track: tn, bar, bars: total / 4, clip: name ?? "", copies, notes: tiled.length, where: `arrangement bar ${bar}`, beats: total };
     }
     const slot = slotArg ?? sceneArg! - 1;
     if (slot < 0) throw new Error("--slot is 0-based, --scene is 1-based");

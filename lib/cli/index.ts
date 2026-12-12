@@ -4,8 +4,11 @@ import { status, track, params, clips } from "./inspect.js";
 import { get, set, tune, raw } from "./edit.js";
 import { newTrack, load } from "./tracks.js";
 import { gen, notes } from "./notes.js";
+import { arrange } from "./arrange.js";
+import { verdict, liked } from "./taste.js";
 import { fire, play, stop, tempo, levels } from "./transport.js";
 import { find, tags } from "./find.js";
+import { clearCmd, muteCmd, logCmd, mayWrite, openUndoStep } from "./house.js";
 import type { Command } from "./types.js";
 
 const batchCmd: Command = {
@@ -16,15 +19,22 @@ const batchCmd: Command = {
     if (!ctx.stdin?.trim()) throw new Error(this.usage);
     const list = JSON.parse(ctx.stdin) as unknown[];
     if (!Array.isArray(list)) throw new Error("batch input must be a JSON array");
+    // One Ctrl+Z undoes the whole batch. Opened only when a step may write (a gen/help-only batch must
+    // not need Live), skipped silently where the API has no undo steps, and always closed.
+    const closeUndo = mayWrite(["batch"], ctx.stdin) ? await openUndoStep(ctx) : null;
     const out: unknown[] = [];
-    for (const item of list) {
-      const { argv, stdin } = Array.isArray(item) ? { argv: item as string[], stdin: null } : (item as { argv: string[]; stdin?: unknown });
-      try {
-        out.push(await ctx.exec(argv.map(String), stdin === undefined || stdin === null ? null : typeof stdin === "string" ? stdin : JSON.stringify(stdin)));
-      } catch (e) {
-        out.push({ error: (e as Error).message });
-        if (!p.flags["keep-going"]) throw Object.assign(new Error(`step ${out.length - 1} ("${argv.join(" ")}") failed: ${(e as Error).message}`), { partial: out });
+    try {
+      for (const item of list) {
+        const { argv, stdin } = Array.isArray(item) ? { argv: item as string[], stdin: null } : (item as { argv: string[]; stdin?: unknown });
+        try {
+          out.push(await ctx.exec(argv.map(String), stdin === undefined || stdin === null ? null : typeof stdin === "string" ? stdin : JSON.stringify(stdin)));
+        } catch (e) {
+          out.push({ error: (e as Error).message });
+          if (!p.flags["keep-going"]) throw Object.assign(new Error(`step ${out.length - 1} ("${argv.join(" ")}") failed: ${(e as Error).message}`), { partial: out });
+        }
       }
+    } finally {
+      await closeUndo?.();
     }
     return out;
   },
@@ -32,7 +42,7 @@ const batchCmd: Command = {
 
 const GRAMMAR = `Paths (for get / set)
   path  = step ("." step)*        step = name | name[ref]
-  ref   = exact name (trimmed), else a 0-based index. Escape ] and \\ with a backslash.
+  ref   = exact name (trimmed; the invisible own-clip mark is ignored), else a 0-based index. Escape ] and \\ with a backslash.
   root  = song (optional: "track[0]" means "song.track[0]")
   song     -> track[ref] return[ref] scene[ref] master
   track    -> device[ref] slot[N] arr[ref] mixer          (arr = Arrangement clip)
@@ -47,7 +57,8 @@ const GRAMMAR = `Paths (for get / set)
 Numbers: paths and --slot are 0-based. fire / --scene / --bar are 1-based, as in scripts/.`;
 
 const COMMANDS: Record<string, Command> = {
-  status, track, params, find, tags, get, set, tune, "new-track": newTrack, load, notes, gen, clips, fire, play, stop, tempo, levels, batch: batchCmd, raw,
+  status, track, params, find, tags, get, set, tune, "new-track": newTrack, load, notes, gen, clips, fire, play, stop, tempo, levels, batch: batchCmd, raw, clear: clearCmd, mute: muteCmd, log: logCmd,
+  arrange, verdict, liked,
   help: {
     summary: "this list; `able help <command>`; `able help paths`",
     usage: "able help [command|paths]",

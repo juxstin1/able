@@ -241,3 +241,35 @@ test("a connection that times out is dropped, reconnected and the command retrie
   assert.equal(e.code, 1);
   assert.equal(fakeC.log().match(/reconnecting and retrying/g)?.length, 1);
 });
+
+test("journal: a write command gets a line (before its reply), a read-only one does not; log reads it back", async () => {
+  const file = fake.p("out", "able-journal.jsonl");
+  const lines = () => (fs.existsSync(file) ? fs.readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
+  const n0 = lines().length;
+  for (const ro of [["status"], ["get", "song.tempo"], ["track", "Bass"], ["help"]]) assert.equal((await fakeC.able(ro)).code, 0, ro.join(" "));
+  assert.equal((await fakeC.able(["batch"], JSON.stringify([["get", "song.tempo"], ["status"]]))).code, 0);
+  assert.equal(lines().length, n0, "read-only commands, and a read-only batch, are not journaled");
+
+  assert.equal((await fakeC.able(["set", "song.tempo", "125"])).code, 0);
+  let got = lines();
+  assert.equal(got.length, n0 + 1);
+  assert.deepEqual([got.at(-1).argv, got.at(-1).ok, got.at(-1).result], [["set", "song.tempo", "125"], true, '{"set":"song.tempo","value":125}']);
+  assert.ok(!Number.isNaN(Date.parse(got.at(-1).t)));
+
+  const bad = await fakeC.able(["tune", "Bass", "Operator", "Filtr Freq=1"]);
+  assert.equal(bad.code, 1);
+  assert.match(bad.err, /closest: Filter Freq/);
+  const b = await fakeC.able(["batch"], JSON.stringify([["tempo", "126"], ["get", "song.tempo"]]));
+  assert.equal(b.code, 0, b.err);
+  got = lines();
+  assert.equal(got.length, n0 + 3);
+  assert.deepEqual([got.at(-2).argv, got.at(-2).ok], [["tune", "Bass", "Operator", "Filtr Freq=1"], false]);
+  assert.match(got.at(-2).error, /unknown param/);
+  assert.deepEqual(got.at(-1).steps, [["tempo", "126"], ["get", "song.tempo"]], "a batch is one line with its steps");
+
+  const log = await fakeC.able(["log", "--last", "2"]);
+  assert.equal(log.code, 0, log.err);
+  assert.deepEqual(log.json.map((e: any) => e.argv[0]), ["tune", "batch"]);
+  assert.equal(lines().length, n0 + 3, "log itself is not journaled");
+  assert.ok(!fs.existsSync(path.join(REPO, "out", "able-journal.jsonl")) || !fs.readFileSync(path.join(REPO, "out", "able-journal.jsonl"), "utf8").includes("Filtr Freq"), "the real journal was not touched");
+});
