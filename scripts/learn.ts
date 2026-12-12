@@ -99,6 +99,22 @@ const canCorroborate = (c: Claim) => channels(c) >= 2 && hasSolid(c);
 const args = process.argv.slice(2);
 const cmd = args[0];
 const flag = (n: string) => (args.includes(`--${n}`) ? args[args.indexOf(`--${n}`) + 1] : undefined);
+
+// Writers take a lock around load -> modify -> save, so parallel research agents can't drop each
+// other's claims (A loads, B loads, A saves, B saves = A's claim gone). mkdir is atomic on every OS.
+// A lock older than 30 s is a crashed writer and gets broken.
+if (["add", "corroborate", "tried", "prune"].includes(cmd)) {
+  const lock = FILE + ".lock";
+  const until = Date.now() + 60_000;
+  for (;;) {
+    try { fs.mkdirSync(lock); break; } catch {
+      try { if (Date.now() - fs.statSync(lock).mtimeMs > 30_000) { fs.rmSync(lock, { recursive: true, force: true }); continue; } } catch { continue; }
+      if (Date.now() > until) throw new Error(`claims store is locked (${lock}); another learn.ts is writing`);
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+    }
+  }
+  process.on("exit", () => { try { fs.rmSync(lock, { recursive: true, force: true }); } catch {} });
+}
 const claims = load();
 
 if (cmd === "add") {

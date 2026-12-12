@@ -5,6 +5,9 @@ Makes Electronic Dance Music. Grew up in 2001. Loves vocal chops, UK Garage, hou
 Artists: Fisher, John Summit, Bicep, Fred again.., Sammy Virji.
 Sound design inspiration above all: Space Laces.
 
+2026-12-12, his words: wants "proper sounds" like FISHER, Chris Lake, Fred again.., Sammy Virji, Overmono, Burial.
+No Serum any more (subscription ended); the synths to use are Drift, Meld, Operator and Wavetable.
+
 ## What that implies for defaults (Claude's reading, correct me)
 
 - Home tempos: house 122-126, tech house 126-130, UKG / 2-step 130-136. Trap at 140 is a visitor.

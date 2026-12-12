@@ -158,21 +158,63 @@ loops:
       drums: drum-rack:AG Techno Kit.adg
       bass: operator-pulse
       keys: Electric (default)
-  - date: 2026-09-08
+  - date: 2026-12-12
     id: ukg-7
     style: ukg
     bpm: 132
-    root: F1
-    kit: 909 Core Kit.adg
+    root: E minor
+    kit: Garage Kit.adg
     scene: 0
     parts:
+      engine: phrase
       seed: 7
-      bars: 2
-      drums: kickSnare ukg 2-step (kick 1 + and-of-2, clap+snare 2/4, rim fill bar 4)
-        + straightHats 16ths swing .62
-      bass: bassline fullclip (one held note per bar, 4-bar cycle, glide-tied)
-      keys: chords i-i-iv-v seventh skank (offbeat 8ths)
+      bars: 36
+      plan:
+        - est
+        - turn
+        - est
+        - ans
+        - est
+        - turn
+        - est
+        - end
+        - est
+        - turn
+        - est
+        - ans
+        - est
+        - turn
+        - est
+        - end
+        - est
+        - turn
+        - est
+        - ans
+        - est
+        - turn
+        - est
+        - end
+        - est
+        - turn
+        - est
+        - ans
+        - est
+        - turn
+        - est
+        - end
+        - est
+        - turn
+        - est
+        - end
+      key: E minor
+      chords: Em9:2 Cmaj9:2 Am11:2 Bm7:2
+      kick: null
+      only:
+        - drums
+        - bass
+        - keys
+      bar: 1
     sounds:
-      drums: drum-rack:909 Core Kit.adg
+      drums: drum-rack:Garage Kit.adg
       bass: operator-808
       keys: Electric (default)
