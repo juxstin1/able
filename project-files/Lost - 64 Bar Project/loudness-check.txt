@@ -1,0 +1,29 @@
+[aist#0:0/pcm_s24le @ 0000022fd5ac9300] Guessed Channel Layout: stereo
+Input #0, wav, from 'project-files\Lost - 64 Bar Project\Lost - 64 Bars.wav':
+  Duration: 00:01:53.78, bitrate: 2116 kb/s
+  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 44100 Hz, stereo, s32 (24 bit), 2116 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_s24le (native) -> pcm_s16le (native))
+Press [q] to stop, [?] for help
+Output #0, null, to 'NUL':
+  Metadata:
+    encoder         : Lavf62.12.100
+  Stream #0:0: Audio: pcm_s16le, 44100 Hz, stereo, s16, 1411 kb/s
+    Metadata:
+      encoder         : Lavc62.28.100 pcm_s16le
+[Parsed_ebur128_0 @ 0000022fd42b9c40] Summary:
+
+  Integrated loudness:
+    I:         -16.6 LUFS
+    Threshold: -26.9 LUFS
+
+  Loudness range:
+    LRA:         8.0 LU
+    Threshold: -36.8 LUFS
+    LRA low:   -22.6 LUFS
+    LRA high:  -14.7 LUFS
+
+  True peak:
+    Peak:       -1.3 dBFS
+[out#0/null @ 0000022fd5ad9ac0] video:0KiB audio:19600KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:01:53.77 bitrate=N/A speed= 621x elapsed=0:00:00.18    

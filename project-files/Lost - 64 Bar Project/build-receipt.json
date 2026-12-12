@@ -1,0 +1,14 @@
+{
+  "set": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Lost - 64 Bars.als",
+  "tracks": 7,
+  "clips": 61,
+  "bars": 64,
+  "tempo": 135,
+  "all_sample_references_exist": true,
+  "all_clips_inside_64_bars": true,
+  "wav_duration_seconds": 113.77777777777777,
+  "max_sample_difference_stems_vs_wav": 5.960464477539062e-7,
+  "sample_peak_dbfs": -1.3055278396712828,
+  "native_live_open_verified": true,
+  "human_listening_accepted": false
+}

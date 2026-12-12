@@ -1,0 +1,188 @@
+{
+  "bpm": 135,
+  "bars": 64,
+  "clips": 61,
+  "tracks": [
+    {
+      "name": "Chords - Lost",
+      "clips": 16
+    },
+    {
+      "name": "Bass - Deeper",
+      "clips": 11
+    },
+    {
+      "name": "Drums - Good Time",
+      "clips": 10
+    },
+    {
+      "name": "Shuffle - Buddy",
+      "clips": 11
+    },
+    {
+      "name": "Whiskey Fills",
+      "clips": 4
+    },
+    {
+      "name": "Riser",
+      "clips": 2
+    },
+    {
+      "name": "Chord Echoes",
+      "clips": 7
+    }
+  ],
+  "native_live_open_verified": true,
+  "all_samples_resolve": true,
+  "meters": [
+    {
+      "bar": 9,
+      "levels": [
+        {
+          "name": "Chords - Lost",
+          "peak": 0.6695967316627502
+        },
+        {
+          "name": "Bass - Deeper",
+          "peak": 0
+        },
+        {
+          "name": "Drums - Good Time",
+          "peak": 0
+        },
+        {
+          "name": "Shuffle - Buddy",
+          "peak": 0
+        },
+        {
+          "name": "Whiskey Fills",
+          "peak": 0
+        },
+        {
+          "name": "Riser",
+          "peak": 0
+        },
+        {
+          "name": "Chord Echoes",
+          "peak": 0
+        },
+        {
+          "name": "Master",
+          "peak": 0.6695967316627502
+        }
+      ]
+    },
+    {
+      "bar": 25,
+      "levels": [
+        {
+          "name": "Chords - Lost",
+          "peak": 0.6749383807182312
+        },
+        {
+          "name": "Bass - Deeper",
+          "peak": 0
+        },
+        {
+          "name": "Drums - Good Time",
+          "peak": 0
+        },
+        {
+          "name": "Shuffle - Buddy",
+          "peak": 0
+        },
+        {
+          "name": "Whiskey Fills",
+          "peak": 0
+        },
+        {
+          "name": "Riser",
+          "peak": 0
+        },
+        {
+          "name": "Chord Echoes",
+          "peak": 0
+        },
+        {
+          "name": "Master",
+          "peak": 0.6749383807182312
+        }
+      ]
+    },
+    {
+      "bar": 41,
+      "levels": [
+        {
+          "name": "Chords - Lost",
+          "peak": 0.6695967316627502
+        },
+        {
+          "name": "Bass - Deeper",
+          "peak": 0
+        },
+        {
+          "name": "Drums - Good Time",
+          "peak": 0
+        },
+        {
+          "name": "Shuffle - Buddy",
+          "peak": 0
+        },
+        {
+          "name": "Whiskey Fills",
+          "peak": 0
+        },
+        {
+          "name": "Riser",
+          "peak": 0
+        },
+        {
+          "name": "Chord Echoes",
+          "peak": 0
+        },
+        {
+          "name": "Master",
+          "peak": 0.6695967316627502
+        }
+      ]
+    },
+    {
+      "bar": 61,
+      "levels": [
+        {
+          "name": "Chords - Lost",
+          "peak": 0.6695967316627502
+        },
+        {
+          "name": "Bass - Deeper",
+          "peak": 0
+        },
+        {
+          "name": "Drums - Good Time",
+          "peak": 0
+        },
+        {
+          "name": "Shuffle - Buddy",
+          "peak": 0
+        },
+        {
+          "name": "Whiskey Fills",
+          "peak": 0
+        },
+        {
+          "name": "Riser",
+          "peak": 0
+        },
+        {
+          "name": "Chord Echoes",
+          "peak": 0
+        },
+        {
+          "name": "Master",
+          "peak": 0.6695967316627502
+        }
+      ]
+    }
+  ],
+  "playback_left_as": "stopped at bar 1"
+}

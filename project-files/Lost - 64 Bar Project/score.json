@@ -1,0 +1,487 @@
+{
+  "title": "Lost",
+  "bpm": 135,
+  "key": "Bb minor (sample label)",
+  "bars": 64,
+  "beats": 256,
+  "sample_rate": 44100,
+  "frames": 5017600,
+  "seconds": 113.77777777777777,
+  "master_gain_db": -0.42815089141133,
+  "sources": {
+    "chords": {
+      "original": "C:\\Users\\juxxs\\Downloads\\DS_DARBY_138_synth_chords_lost_alt_Bbmin (3).wav",
+      "copy": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Imported\\DS_DARBY_138_synth_chords_lost_alt_Bbmin (3).wav",
+      "sha256": "d6e020baf1126e3024c7b88eb6394baa27a85694fcd825e3b7e68a81a56b82de"
+    },
+    "bass": {
+      "original": "C:\\Users\\juxxs\\Downloads\\STCR2_SG3_137_Synth_Bass_Deeper_A#min.wav",
+      "copy": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Imported\\STCR2_SG3_137_Synth_Bass_Deeper_A#min.wav",
+      "sha256": "8b05fbd69cd8f1bfd76bd083ef39f988827b2c17f1580f346a2e6f3a99a4eb33"
+    },
+    "drums": {
+      "original": "C:\\Users\\juxxs\\Downloads\\DS_SG_140_drum_full_good_time.wav",
+      "copy": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Imported\\DS_SG_140_drum_full_good_time.wav",
+      "sha256": "dd7cee67b529d034e1afe5d9e301b6e8cf202911970c3ffc02e34d5b2ec4c1ed"
+    },
+    "tops": {
+      "original": "C:\\Users\\juxxs\\Downloads\\DS_DARBY_136_drum_top_buddy_tight.wav",
+      "copy": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Imported\\DS_DARBY_136_drum_top_buddy_tight.wav",
+      "sha256": "6c0eb1a51de6cbe961839708f05d6fca1e331c83ee51636b9e421a173591042c"
+    },
+    "fill": {
+      "original": "C:\\Users\\juxxs\\Downloads\\DS_SG_138_drum_fill_whiskey.wav",
+      "copy": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Imported\\DS_SG_138_drum_fill_whiskey.wav",
+      "sha256": "6666a54fdcf72f6ce9caeaf922e82cc143ce4d0d398e2469a3bbe7a81e0ee13b"
+    },
+    "riser": {
+      "original": "C:\\Users\\juxxs\\Downloads\\ESM_Reverse_Thin_Riser_Build_Up_Building_Fat_Heavy_Cinematic_Trailer_Movie_Transition.wav",
+      "copy": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Imported\\ESM_Reverse_Thin_Riser_Build_Up_Building_Fat_Heavy_Cinematic_Trailer_Movie_Transition.wav",
+      "sha256": "15178411596f2551677a0bd490e13dee92fcc87240c50a346fbb689f46660646"
+    }
+  },
+  "sections": [
+    [
+      1,
+      8,
+      "INTRO"
+    ],
+    [
+      9,
+      24,
+      "DROP 1"
+    ],
+    [
+      25,
+      32,
+      "BREAKDOWN"
+    ],
+    [
+      33,
+      40,
+      "BUILD"
+    ],
+    [
+      41,
+      56,
+      "DROP 2"
+    ],
+    [
+      57,
+      64,
+      "OUTRO"
+    ]
+  ],
+  "lanes": [
+    {
+      "name": "Chords - Lost",
+      "clips": [
+        {
+          "bar": 1,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar01.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 5,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar05.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 9,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar09.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 13,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar13.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 17,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar17.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 21,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar21.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 25,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar25.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 29,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar29.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 33,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar33.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 37,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar37.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 41,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar41.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 45,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar45.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 49,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar49.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 53,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar53.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 57,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar57.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 61,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\01-Chords_-_Lost-bar61.wav",
+          "frames": 313600
+        }
+      ],
+      "peak_dbfs": -9.94100570678711
+    },
+    {
+      "name": "Bass - Deeper",
+      "clips": [
+        {
+          "bar": 5,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\02-Bass_-_Deeper-bar05.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 9,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\02-Bass_-_Deeper-bar09.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 13,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\02-Bass_-_Deeper-bar13.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 17,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\02-Bass_-_Deeper-bar17.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 21,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\02-Bass_-_Deeper-bar21.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 37,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\02-Bass_-_Deeper-bar37.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 41,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\02-Bass_-_Deeper-bar41.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 45,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\02-Bass_-_Deeper-bar45.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 49,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\02-Bass_-_Deeper-bar49.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 53,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\02-Bass_-_Deeper-bar53.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 57,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\02-Bass_-_Deeper-bar57.wav",
+          "frames": 313600
+        }
+      ],
+      "peak_dbfs": -7.392717361450195
+    },
+    {
+      "name": "Drums - Good Time",
+      "clips": [
+        {
+          "bar": 9,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\03-Drums_-_Good_Time-bar09.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 13,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\03-Drums_-_Good_Time-bar13.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 17,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\03-Drums_-_Good_Time-bar17.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 21,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\03-Drums_-_Good_Time-bar21.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 37,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\03-Drums_-_Good_Time-bar37.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 41,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\03-Drums_-_Good_Time-bar41.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 45,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\03-Drums_-_Good_Time-bar45.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 49,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\03-Drums_-_Good_Time-bar49.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 53,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\03-Drums_-_Good_Time-bar53.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 57,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\03-Drums_-_Good_Time-bar57.wav",
+          "frames": 313600
+        }
+      ],
+      "peak_dbfs": -6.489301681518555
+    },
+    {
+      "name": "Shuffle - Buddy",
+      "clips": [
+        {
+          "bar": 5,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\04-Shuffle_-_Buddy-bar05.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 17,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\04-Shuffle_-_Buddy-bar17.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 21,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\04-Shuffle_-_Buddy-bar21.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 33,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\04-Shuffle_-_Buddy-bar33.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 37,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\04-Shuffle_-_Buddy-bar37.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 41,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\04-Shuffle_-_Buddy-bar41.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 45,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\04-Shuffle_-_Buddy-bar45.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 49,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\04-Shuffle_-_Buddy-bar49.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 53,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\04-Shuffle_-_Buddy-bar53.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 57,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\04-Shuffle_-_Buddy-bar57.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 61,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\04-Shuffle_-_Buddy-bar61.wav",
+          "frames": 313600
+        }
+      ],
+      "peak_dbfs": -17.428152084350586
+    },
+    {
+      "name": "Whiskey Fills",
+      "clips": [
+        {
+          "bar": 5,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\05-Whiskey_Fills-bar05.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 21,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\05-Whiskey_Fills-bar21.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 37,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\05-Whiskey_Fills-bar37.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 53,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\05-Whiskey_Fills-bar53.wav",
+          "frames": 313600
+        }
+      ],
+      "peak_dbfs": -10.428152084350586
+    },
+    {
+      "name": "Riser",
+      "clips": [
+        {
+          "bar": 5,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\06-Riser-bar05.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 37,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\06-Riser-bar37.wav",
+          "frames": 313600
+        }
+      ],
+      "peak_dbfs": -18.428152084350586
+    },
+    {
+      "name": "Chord Echoes",
+      "clips": [
+        {
+          "bar": 21,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\07-Chord_Echoes-bar21.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 25,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\07-Chord_Echoes-bar25.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 37,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\07-Chord_Echoes-bar37.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 41,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\07-Chord_Echoes-bar41.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 53,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\07-Chord_Echoes-bar53.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 57,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\07-Chord_Echoes-bar57.wav",
+          "frames": 313600
+        },
+        {
+          "bar": 61,
+          "beats": 16,
+          "path": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Lost - 64 Bar Project\\Samples\\Arranged\\07-Chord_Echoes-bar61.wav",
+          "frames": 313600
+        }
+      ],
+      "peak_dbfs": -24.81650161743164
+    }
+  ],
+  "sample_peak_dbfs": -1.3055278062820435,
+  "true_peak_4x_dbtp": -1.3000000715255737
+}

@@ -1,0 +1,323 @@
+{
+  "tracks": [
+    {
+      "name": "1-DS_DARBY_138_synth_chords_lost_alt_Bbmin (3)",
+      "mute": false,
+      "volume": 0.8500000238418579,
+      "devices": []
+    },
+    {
+      "name": "2-DS_DARBY_138_synth_chords_lost_alt_Bbmin (3)",
+      "mute": false,
+      "volume": 0.6649424433708191,
+      "devices": [
+        {
+          "name": "Auto Filter",
+          "parameters": [
+            {
+              "name": "Device On",
+              "value": 1
+            },
+            {
+              "name": "Frequency",
+              "value": 0.47624078392982483
+            },
+            {
+              "name": "Resonance",
+              "value": 0
+            },
+            {
+              "name": "Filter Morph",
+              "value": 0
+            },
+            {
+              "name": "Filter Type",
+              "value": 0
+            },
+            {
+              "name": "Filter Slope",
+              "value": 1
+            },
+            {
+              "name": "Morph Slope",
+              "value": 2
+            },
+            {
+              "name": "Circuit",
+              "value": 0
+            },
+            {
+              "name": "Drive",
+              "value": 0
+            },
+            {
+              "name": "Control",
+              "value": 0.5
+            },
+            {
+              "name": "Pitch",
+              "value": 0
+            },
+            {
+              "name": "Formant",
+              "value": 0
+            },
+            {
+              "name": "LFO Amount",
+              "value": 0
+            },
+            {
+              "name": "LFO Wave",
+              "value": 0
+            },
+            {
+              "name": "LFO Mode",
+              "value": 0
+            },
+            {
+              "name": "LFO Freq",
+              "value": 0.35995158553123474
+            },
+            {
+              "name": "LFO Time",
+              "value": 0.1973896026611328
+            },
+            {
+              "name": "LFO Synced",
+              "value": 4
+            },
+            {
+              "name": "LFO 16th",
+              "value": 16
+            },
+            {
+              "name": "LFO Phase",
+              "value": 0.011111111380159855
+            },
+            {
+              "name": "LFO Offset",
+              "value": 0
+            },
+            {
+              "name": "LFO Stereo Mode",
+              "value": 0
+            },
+            {
+              "name": "LFO Spin",
+              "value": 0
+            },
+            {
+              "name": "LFO Morph",
+              "value": 0.5
+            },
+            {
+              "name": "LFO Smooth",
+              "value": 0
+            },
+            {
+              "name": "LFO Q Mode",
+              "value": 0
+            },
+            {
+              "name": "LFO Steps",
+              "value": 8
+            },
+            {
+              "name": "LFO S&H",
+              "value": -4
+            },
+            {
+              "name": "Env Amount",
+              "value": 0.5
+            },
+            {
+              "name": "Env Attack",
+              "value": 0.25084149837493896
+            },
+            {
+              "name": "Env Hold On",
+              "value": 1
+            },
+            {
+              "name": "Env Release",
+              "value": 0.47415632009506226
+            },
+            {
+              "name": "Env S&H On",
+              "value": 0
+            },
+            {
+              "name": "Env S&H",
+              "value": -4
+            },
+            {
+              "name": "Output",
+              "value": 1
+            },
+            {
+              "name": "Soft Clip On",
+              "value": 0
+            },
+            {
+              "name": "Dry/Wet",
+              "value": 1
+            },
+            {
+              "name": "S/C EQ On",
+              "value": 0
+            },
+            {
+              "name": "S/C EQ Type",
+              "value": 5
+            },
+            {
+              "name": "S/C EQ Freq",
+              "value": 0.3052678406238556
+            },
+            {
+              "name": "S/C EQ Q",
+              "value": 0.40856707096099854
+            },
+            {
+              "name": "S/C EQ Gain",
+              "value": 0.5
+            },
+            {
+              "name": "S/C On",
+              "value": 0
+            },
+            {
+              "name": "S/C Gain",
+              "value": 0.4000000059604645
+            },
+            {
+              "name": "S/C Mix",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "name": "Utility",
+          "parameters": [
+            {
+              "name": "Device On",
+              "value": 1
+            },
+            {
+              "name": "Left Inv",
+              "value": 0
+            },
+            {
+              "name": "Right Inv",
+              "value": 0
+            },
+            {
+              "name": "Channel Mode",
+              "value": 1
+            },
+            {
+              "name": "Stereo Width",
+              "value": 1.5079364776611328
+            },
+            {
+              "name": "Mono",
+              "value": 0
+            },
+            {
+              "name": "Bass Mono",
+              "value": 0
+            },
+            {
+              "name": "Bass Freq",
+              "value": 0.3802112340927124
+            },
+            {
+              "name": "Balance",
+              "value": 0
+            },
+            {
+              "name": "Output",
+              "value": 0
+            },
+            {
+              "name": "Mute",
+              "value": 0
+            },
+            {
+              "name": "DC Filter",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "riser",
+      "mute": false,
+      "volume": 0.4249422550201416,
+      "devices": [
+        {
+          "name": "Utility",
+          "parameters": [
+            {
+              "name": "Device On",
+              "value": 1
+            },
+            {
+              "name": "Left Inv",
+              "value": 0
+            },
+            {
+              "name": "Right Inv",
+              "value": 0
+            },
+            {
+              "name": "Channel Mode",
+              "value": 1
+            },
+            {
+              "name": "Stereo Width",
+              "value": 1.476190447807312
+            },
+            {
+              "name": "Mono",
+              "value": 0
+            },
+            {
+              "name": "Bass Mono",
+              "value": 0
+            },
+            {
+              "name": "Bass Freq",
+              "value": 0.3802112340927124
+            },
+            {
+              "name": "Balance",
+              "value": 0
+            },
+            {
+              "name": "Output",
+              "value": 0
+            },
+            {
+              "name": "Mute",
+              "value": 0
+            },
+            {
+              "name": "DC Filter",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4-DS_SG_138_drum_fill_whiskey",
+      "mute": false,
+      "volume": 0.6474566459655762,
+      "devices": []
+    }
+  ],
+  "tempo": 135,
+  "playing": false
+}

@@ -1,0 +1,106 @@
+{
+  "tempo": 135,
+  "playing": true,
+  "tracks": [
+    {
+      "name": "1-DS_DARBY_138_synth_chords_lost_alt_Bbmin (3)",
+      "clips": [
+        {
+          "name": "DS_DARBY_138_synth_chords_lost_alt_Bbmin (3)",
+          "file_path": "C:\\Users\\juxxs\\Downloads\\DS_DARBY_138_synth_chords_lost_alt_Bbmin (3).wav",
+          "start_time": 32,
+          "end_time": 64,
+          "length": 32,
+          "start_marker": 0,
+          "end_marker": 32,
+          "loop_start": 0,
+          "loop_end": 32,
+          "looping": true,
+          "warping": true,
+          "pitch_coarse": 0,
+          "pitch_fine": 0,
+          "gain": 0.4000000059604645
+        },
+        {
+          "name": "DS_DARBY_138_synth_chords_lost_alt_Bbmin (3)",
+          "file_path": "C:\\Users\\juxxs\\Downloads\\DS_DARBY_138_synth_chords_lost_alt_Bbmin (3).wav",
+          "start_time": 64,
+          "end_time": 96,
+          "length": 32,
+          "start_marker": 0,
+          "end_marker": 32,
+          "loop_start": 0,
+          "loop_end": 32,
+          "looping": true,
+          "warping": true,
+          "pitch_coarse": 0,
+          "pitch_fine": 0,
+          "gain": 0.4000000059604645
+        }
+      ]
+    },
+    {
+      "name": "2-DS_DARBY_138_synth_chords_lost_alt_Bbmin (3)",
+      "clips": [
+        {
+          "name": "DS_DARBY_138_synth_chords_lost_alt_Bbmin (3)",
+          "file_path": "C:\\Users\\juxxs\\Downloads\\DS_DARBY_138_synth_chords_lost_alt_Bbmin (3).wav",
+          "start_time": 0,
+          "end_time": 32,
+          "length": 32,
+          "start_marker": 0,
+          "end_marker": 32,
+          "loop_start": 0,
+          "loop_end": 32,
+          "looping": true,
+          "warping": true,
+          "pitch_coarse": 0,
+          "pitch_fine": 0,
+          "gain": 0.4000000059604645
+        }
+      ]
+    },
+    {
+      "name": "riser",
+      "clips": [
+        {
+          "name": "ESM_Reverse_Thin_Riser_Build_Up_Building_Fat_Heavy_Cinematic_Trailer_Movie_Transition",
+          "file_path": "C:\\Users\\juxxs\\Downloads\\ESM_Reverse_Thin_Riser_Build_Up_Building_Fat_Heavy_Cinematic_Trailer_Movie_Transition.wav",
+          "start_time": 24,
+          "end_time": 32,
+          "length": 8,
+          "start_marker": 0,
+          "end_marker": 8,
+          "loop_start": 0,
+          "loop_end": 8,
+          "looping": true,
+          "warping": true,
+          "pitch_coarse": 0,
+          "pitch_fine": 0,
+          "gain": 0.4000000059604645
+        }
+      ]
+    },
+    {
+      "name": "4-DS_SG_138_drum_fill_whiskey",
+      "clips": [
+        {
+          "name": "DS_SG_138_drum_fill_whiskey",
+          "file_path": "C:\\Users\\juxxs\\Downloads\\DS_SG_138_drum_fill_whiskey.wav",
+          "start_time": 28,
+          "end_time": 32,
+          "length": 4,
+          "start_marker": 0,
+          "end_marker": 4,
+          "loop_start": 0,
+          "loop_end": 4,
+          "looping": true,
+          "warping": true,
+          "pitch_coarse": 0,
+          "pitch_fine": 0,
+          "gain": 0.4000000059604645
+        }
+      ]
+    }
+  ]
+}
