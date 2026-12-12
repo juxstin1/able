@@ -1,0 +1,1 @@
+Eight-bar low build, 128 BPM, provisional G. Low Pulse.wav + Sub Weight.wav are aligned stems; Preview.wav is their sum. MIDI is the editable pulse rhythm. Quarter notes > eighths > sixteenths > sixteenth triplets > thirty-seconds. Last half beat is silent. Original local synthesis, no samples. Root was not matched to the absent intro.
