@@ -80,7 +80,10 @@ test("gen <style> <part>: offline, deterministic per seed, routed through the st
   const bass = await run(null, ["gen", "house", "bass", "--root", "G1"]);
   assert.equal(bass.root, "G1");
   assert.equal(bass.kit, undefined);
-  assert.ok(bass.notes.every((n: any) => n.pitch === 43));
+  // house bass is the phrase engine now: it opens on the root and moves, it no longer drones one pitch
+  assert.equal(bass.notes[0].pitch, 43);
+  assert.ok(bass.notes.every((n: any) => n.pitch >= 28 && n.pitch <= 67), "stays in the bass register");
+  assert.ok(new Set(bass.notes.map((n: any) => n.pitch)).size > 1, "not one pitch for every note");
 });
 
 test("gen <pattern> '<json>': raw generator with opts, seed and kit", async () => {

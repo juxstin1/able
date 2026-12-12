@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DRUM, pitch, seed, type Note } from "../lib/midi.js";
 import { SCALES } from "../lib/scales.js";
-import { trapHats, straightHats, kickSnare, bassline, chords, ostinato, hatFill, drumFill } from "../lib/patterns.js";
-import { STYLES, OP_808, OP_PULSE } from "../lib/styles.js";
+import { trapHats, straightHats, kickSnare, bassline, chords, legacyChords, ostinato, hatFill, drumFill, UKG_KICKS } from "../lib/patterns.js";
+import { STYLES, LEGACY_STYLES, OP_808, OP_PULSE } from "../lib/styles.js";
 
 /** Every note is something Live will accept, and it lands inside the clip (humanise may nudge a hair). */
 function assertValid(notes: Note[], beats: number, what: string) {
@@ -56,7 +56,25 @@ test("every generator is deterministic under seed() and emits valid notes", () =
   assert.notDeepEqual(trapHats(), x, "different seeds, different hats");
 });
 
-test("bassline styles are pure functions of their options (no randomness)", () => {
+test("style parts: deterministic under seed(), and the seed changes the phrase-engine parts", () => {
+  // ukg/house bass, keys and drums are the phrase engine now (lib/phrase.ts): a seeded 2-bar cell, not a
+  // fixed pattern, so `loop.ts --seed` gives a different bassline. trap/boombap bass is still bassline().
+  for (const [name, st] of Object.entries(STYLES))
+    for (const part of ["drums", "hats", "bass", "keys", "keysCalm"] as const) {
+      const arg = part === "drums" || part === "hats" ? { ...DRUM } : "F1";
+      const call = (s: number) => {
+        seed(s);
+        return (st[part] as (bars: number, a: unknown) => Note[])(8, arg);
+      };
+      assert.deepEqual(call(3), call(3), `${name} ${part}`);
+      const distinct = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((s) => JSON.stringify(call(s)))).size;
+      const fixed = (name === "trap" || name === "boombap") && part === "bass";
+      if (fixed) assert.equal(distinct, 1, `${name} ${part} is still bassline(), a fixed pattern`);
+      else assert.ok(distinct >= 6, `${name} ${part}: ${distinct}/10 distinct across seeds`);
+    }
+});
+
+test("bassline() shapes: pure functions of their options", () => {
   for (const style of ["808", "walking", "pulse", "ukg", "rolling", "fullclip"] as const) {
     const a = bassline({ bars: 4, root: "F1", style });
     assert.deepEqual(bassline({ bars: 4, root: "F1", style }), a, style);
@@ -91,6 +109,20 @@ test("kickSnare: ukg 2-step kicks on 1 and the and-of-2, pickup every other bar"
   assert.equal(kicks.length, 4 * 2 + 2);
   assert.ok(near(kicks[0].time, 0) && near(kicks[1].time, 1.5));
   assert.equal(of(ns, DRUM.rim).length, 2, "rim fill only in bar 4");
+});
+
+test("kickSnare: the ukg kick option - and2 (default), classic, four", () => {
+  assert.deepEqual(UKG_KICKS, { and2: [0, 1.5], classic: [0, 2.5], four: [0, 1, 2, 3] });
+  for (const [kick, at] of Object.entries(UKG_KICKS)) {
+    seed(3);
+    const k = of(kickSnare({ bars: 1, style: "ukg", kick: kick as keyof typeof UKG_KICKS }), DRUM.kick).map((n) => n.time);
+    assert.equal(k.length, at.length, kick);
+    k.forEach((t, i) => assert.ok(near(t, at[i]), `${kick}: kick ${i} at ${t}`));
+  }
+  seed(3);
+  const dflt = kickSnare({ bars: 4, style: "ukg" });
+  seed(3);
+  assert.deepEqual(kickSnare({ bars: 4, style: "ukg", kick: "and2" }), dflt, "and2 is the default, note for note");
 });
 
 test("kickSnare: trap snare on 3 of every bar", () => {
@@ -147,6 +179,45 @@ test("chords: diatonic voicings from the key", () => {
   assert.ok(half.every((n) => n.time < 4 + 0.05 && n.duration <= 2 + 1e-9), "two chords per bar never overrun their half bar");
   seed(2);
   assert.equal(chords({ bars: 1, progression: [0], voicing: "triad", rhythm: "skank" }).length, 12, "4 offbeat 8ths x 3 tones");
+});
+
+test("chords: a progression shorter than the bars fills every bar; legacyChords keeps the old silent bars", () => {
+  // bug 4: chords() gave each chord bars/len bars but only played the rhythm in its first bar
+  const perBar = (ns: Note[], bars: number) => Array.from({ length: bars }, (_, b) => ns.filter((n) => Math.floor((n.time + 0.03) / 4) === b).length);
+  for (const rhythm of ["skank", "stab", "pad"] as const) {
+    seed(4);
+    const fixed = chords({ bars: 8, progression: [0, 0, 3, 4], rhythm });
+    assert.ok(!perBar(fixed, 8).includes(0), `${rhythm}: ${perBar(fixed, 8)}`);
+    assertValid(fixed, 32, rhythm);
+  }
+  seed(4);
+  assert.deepEqual(perBar(legacyChords({ bars: 8, progression: [0, 0, 3, 4], rhythm: "skank" }), 8), [16, 0, 16, 0, 16, 0, 16, 0]);
+  // the default is one chord a bar, so 8 bars play the 4-bar loop twice - the same harmonic rhythm as 4 bars
+  seed(4);
+  const pad = chords({ bars: 8, progression: [0, 5, 3, 4], voicing: "triad", rhythm: "pad" });
+  seed(4);
+  const four = chords({ bars: 4, progression: [0, 5, 3, 4], voicing: "triad", rhythm: "pad" });
+  assert.deepEqual(pad.slice(0, four.length).map((n) => [n.pitch, Math.round(n.time)]), four.map((n) => [n.pitch, Math.round(n.time)]));
+  assert.deepEqual(pad.slice(four.length).map((n) => [n.pitch, Math.round(n.time) - 16]), four.map((n) => [n.pitch, Math.round(n.time)]));
+  // chordsPerBar 0.5 holds each chord 2 bars: a pad sustains, a skank repeats its bar
+  seed(4);
+  const held = chords({ bars: 8, progression: [0, 5, 3, 4], chordsPerBar: 0.5, voicing: "triad", rhythm: "pad" });
+  assert.deepEqual([...new Set(held.map((n) => Math.round(n.time)))], [0, 8, 16, 24]);
+  assert.ok(held.every((n) => near(n.duration, 8, 0.1)));
+  seed(4);
+  assert.deepEqual(perBar(chords({ bars: 8, progression: [0, 5, 3, 4], chordsPerBar: 0.5, rhythm: "skank" }), 8), [16, 16, 16, 16, 16, 16, 16, 16]);
+  seed(4);
+  assert.equal(chords({ bars: 2, progression: [0, 3], chordsPerBar: 2, voicing: "triad", rhythm: "pad" }).length, 12, "chordsPerBar: 2 a bar, cycling");
+  for (const opts of [{ bars: 4 }, { bars: 2, progression: [0, 3, 4] }, { bars: 8, progression: [0, 0, 5, 3, 0, 0, 5, 4], rhythm: "stab" as const }, { bars: 1, progression: [0, 3] }]) {
+    seed(6);
+    const a = chords(opts);
+    seed(6);
+    assert.deepEqual(a, legacyChords(opts), `unchanged where the progression is at least as long as the bars: ${JSON.stringify(opts)}`);
+  }
+  seed(7);
+  const legacyUkg = LEGACY_STYLES.ukg.keys(8, "F1");
+  seed(7);
+  assert.deepEqual(legacyUkg, legacyChords({ bars: 8, key: "F3", progression: [0, 0, 3, 4], minor: true, voicing: "seventh", rhythm: "skank" }));
 });
 
 test("ostinato repeats the cell and never runs past the end", () => {

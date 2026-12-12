@@ -96,15 +96,9 @@ function groove(bars: number, swingAmt: number, D: Pads): Note[] {
   return [...kickSnare({ bars, style: "ukg", pads: D }), ...straightHats({ bars, base: 16, swingAmt, pads: D })];
 }
 
-/** Hat fill: a full locked groove for context, the last `fillBeats` beats of the hats replaced by the named fill technique. */
-export function hatFill(o: FillOpts = {}): Note[] {
-  const { bars = 2, fillBeats = 1, style = "roll32", pads: D = DRUM, swingAmt = 0.62 } = o;
-  const lastBar = (bars - 1) * 4;
-  const preFillEnd = 4 - fillBeats;
-  const context = groove(bars - 1, swingAmt, D);
-  const lastBarGroove = groove(1, swingAmt, D).map((n) => ({ ...n, time: n.time + lastBar }));
-  const preFill = lastBarGroove.filter((n) => n.time < lastBar + preFillEnd - CUT || n.pitch !== D.chat);
-  const t0 = lastBar + preFillEnd;
+/** The hat-fill notes alone, from beat `t0` for `fillBeats` beats, closed hat only (no landing hit). Pure -
+ *  no randomness - so hatFill and the phrase engine (lib/phrase.ts) share one definition of each technique. */
+export function hatFillNotes(style: NonNullable<FillOpts["style"]>, t0: number, fillBeats: number, D: Pads = DRUM): Note[] {
   const fill: Note[] = [];
   if (style === "roll32") {
     const n = Math.round(8 * fillBeats);
@@ -125,6 +119,19 @@ export function hatFill(o: FillOpts = {}): Note[] {
         fill.push(hit(D.chat, t0 + b + s + 0.0625, ramp(i, 4, 55, 95), 0.06));
       });
   }
+  return fill;
+}
+
+/** Hat fill: a full locked groove for context, the last `fillBeats` beats of the hats replaced by the named fill technique. */
+export function hatFill(o: FillOpts = {}): Note[] {
+  const { bars = 2, fillBeats = 1, style = "roll32", pads: D = DRUM, swingAmt = 0.62 } = o;
+  const lastBar = (bars - 1) * 4;
+  const preFillEnd = 4 - fillBeats;
+  const context = groove(bars - 1, swingAmt, D);
+  const lastBarGroove = groove(1, swingAmt, D).map((n) => ({ ...n, time: n.time + lastBar }));
+  const preFill = lastBarGroove.filter((n) => n.time < lastBar + preFillEnd - CUT || n.pitch !== D.chat);
+  const t0 = lastBar + preFillEnd;
+  const fill = hatFillNotes(style, t0, fillBeats, D);
   fill.push(hit(D.ohat, t0 + fillBeats, 100, 0.4)); // land on an open hat
   // Rolls read as tight in the real world - humanise the groove normally but keep the fill itself
   // close to the grid (a few ms, not the 8ms/6vel jitter that would blur 32nds spaced 15-30ms apart).
@@ -139,16 +146,8 @@ export interface DrumFillOpts {
   swingAmt?: number;
 }
 
-/** Full-kit fill: a full locked groove for context, the last `fillBeats` beats entirely replaced by the named fill technique. */
-export function drumFill(o: DrumFillOpts = {}): Note[] {
-  const { bars = 2, fillBeats = 1, style = "snare-buildup", pads: D = DRUM, swingAmt = 0.62 } = o;
-  const lastBar = (bars - 1) * 4;
-  const preFillEnd = 4 - fillBeats;
-  const context = groove(bars - 1, swingAmt, D);
-  const preFill = groove(1, swingAmt, D)
-    .filter((n) => n.time < preFillEnd - CUT)
-    .map((n) => ({ ...n, time: n.time + lastBar }));
-  const t0 = lastBar + preFillEnd;
+/** The drum-fill notes alone (they replace the whole kit), from beat `t0` for `fillBeats` beats. Pure. */
+export function drumFillNotes(style: NonNullable<DrumFillOpts["style"]>, t0: number, fillBeats: number, D: Pads = DRUM): Note[] {
   const fill: Note[] = [];
   if (style === "snare-buildup") {
     const n = Math.round(8 * fillBeats);
@@ -170,19 +169,40 @@ export function drumFill(o: DrumFillOpts = {}): Note[] {
     const n = Math.round(16 * fillBeats);
     for (let i = 0; i < n; i++) fill.push(hit(D.snare, t0 + i / 16, ramp(i, n, 50, 120), 1 / 16));
   }
+  return fill;
+}
+
+/** Full-kit fill: a full locked groove for context, the last `fillBeats` beats entirely replaced by the named fill technique. */
+export function drumFill(o: DrumFillOpts = {}): Note[] {
+  const { bars = 2, fillBeats = 1, style = "snare-buildup", pads: D = DRUM, swingAmt = 0.62 } = o;
+  const lastBar = (bars - 1) * 4;
+  const preFillEnd = 4 - fillBeats;
+  const context = groove(bars - 1, swingAmt, D);
+  const preFill = groove(1, swingAmt, D)
+    .filter((n) => n.time < preFillEnd - CUT)
+    .map((n) => ({ ...n, time: n.time + lastBar }));
+  const t0 = lastBar + preFillEnd;
+  const fill = drumFillNotes(style, t0, fillBeats, D);
   // Rolls read as tight in the real world - keep the fill close to the grid, humanise the groove normally.
   return [...humanise([...context, ...preFill], 5, 0.008), ...humanise(fill, 2, 0.002)];
 }
+
+/** UKG kick skeletons. "and2" = kick on 1 and the and-of-2 (beat 1.5) - what the kept loops ukg-7 and
+ *  ukg-11 use, so it stays the default. "classic" = 1 and the and-of-3 (beat 2.5), the corroborated claim
+ *  the-2-step-kick-skeleton-is-kick. "four" = four on the floor, which UKG also uses (study C08). */
+export type UkgKick = "and2" | "classic" | "four";
+export const UKG_KICKS: Record<UkgKick, number[]> = { and2: [0, 1.5], classic: [0, 2.5], four: [0, 1, 2, 3] };
 
 export interface KickSnareOpts {
   bars?: number;
   style?: "trap" | "boombap" | "house" | "ukg";
   pads?: Pads;
+  kick?: UkgKick; // ukg only; default "and2"
 }
 
 /** Kick + snare/clap skeleton. Trap = snare on 3, syncopated kicks. Boom-bap = 2 & 4 with swing. House = 4 on the floor. */
 export function kickSnare(o: KickSnareOpts = {}): Note[] {
-  const { bars = 4, style = "trap", pads: D = DRUM } = o;
+  const { bars = 4, style = "trap", pads: D = DRUM, kick = "and2" } = o;
   const out: Note[] = [];
   for (let bar = 0; bar < bars; bar++) {
     const b = bar * 4;
@@ -192,7 +212,8 @@ export function kickSnare(o: KickSnareOpts = {}): Note[] {
       for (let i = 0; i < 4; i++) out.push(hit(D.ohat, b + i + 0.5, 90, 0.4));
     } else if (style === "ukg") {
       // 2-step: kick on 1 and the "and" of 2 (skip 3), clap/snare on 2 and 4, extra kick pickup every other bar
-      out.push(hit(D.kick, b, 120), hit(D.kick, b + 1.5, 112));
+      // (kick "classic" / "four" swap the skeleton; the default and2 is the unchanged original)
+      UKG_KICKS[kick].forEach((k, i) => out.push(hit(D.kick, b + k, i === 0 ? 120 : 112)));
       if (bar % 2 === 1) out.push(hit(D.kick, b + 3.75, 96));
       out.push(hit(D.snare, b + 1, 108), hit(D.clap, b + 1, 100), hit(D.snare, b + 3, 112), hit(D.clap, b + 3, 104));
       if (bar % 4 === 3) out.push(hit(D.rim, b + 2.75, 84), hit(D.rim, b + 3.5, 80));
@@ -287,13 +308,52 @@ export function bassline(o: BassOpts = {}): Note[] {
 export interface ChordOpts {
   bars?: number;
   key?: string; // "F3"
-  progression?: number[]; // scale degrees, 0-based, one per bar (or per half bar if 8 given for 4 bars)
+  progression?: number[]; // scale degrees, 0-based, looped: chord i sits at i / chordsPerBar bars
+  chordsPerBar?: number; // default: progression.length / bars when that is >= 1 (the old reading), else 1
   minor?: boolean;
   voicing?: "triad" | "seventh" | "spread";
   rhythm?: "pad" | "stab" | "pulse" | "skank";
 }
-/** Diatonic chords from a progression of scale degrees. */
+/** Diatonic chords from a progression of scale degrees.
+ *  Fixed: the progression used to be stretched over `bars`, so a 4-chord skank at --bars 8 held each
+ *  chord for 2 bars and played its offbeats in the first one only - silent every other bar. Now chord
+ *  slot i is progression[i % len] at an explicit chordsPerBar, and a rhythm repeats in every bar of a
+ *  chord longer than one bar. Where the old reading had no silent bars (progression.length >= bars,
+ *  no chordsPerBar) the output is identical, note for note. `legacyChords` keeps the old behaviour. */
 export function chords(o: ChordOpts = {}): Note[] {
+  const { bars = 4, key = "F3", progression = [0, 5, 3, 4], minor = true, voicing = "seventh", rhythm = "pad" } = o;
+  const sc = minor ? SCALES.minor : SCALES.major;
+  const k = pitch(key);
+  const out: Note[] = [];
+  const perBar = o.chordsPerBar ?? Math.max(1, progression.length / bars);
+  const len = 4 / perBar;
+  const slots = Math.round(bars * perBar);
+  for (let i = 0; i < slots; i++) {
+    const deg = progression[i % progression.length];
+    const t = i * len;
+    const tones = [0, 2, 4, ...(voicing === "triad" ? [] : [6])].map((d) => k + sc[(deg + d) % 7] + 12 * Math.floor((deg + d) / 7));
+    if (voicing === "spread") {
+      tones[1] += 12;
+      tones.push(tones[0] - 12);
+    }
+    const hits =
+      rhythm === "pad" ? [[0, len]]
+      : rhythm === "stab" ? [[0, 0.5], [1.5, 0.5], [3, 0.75]]
+      : rhythm === "skank" ? [[0.5, 0.3], [1.5, 0.3], [2.5, 0.3], [3.5, 0.3]] // offbeat 8ths, short
+      : [0, 1, 2, 3].map((x) => [x, 0.5]);
+    // A pad is one held chord; any other rhythm is a one-bar figure, repeated in each bar the chord spans.
+    for (let bar = 0; bar < (rhythm === "pad" ? 1 : len / 4); bar++)
+      for (const [off, dur] of hits) {
+        const at = bar * 4 + off;
+        if (at < len) for (const p of tones) out.push(hit(p, t + at, rhythm === "pad" ? 85 : 100, Math.min(dur, len - at)));
+      }
+  }
+  return humanise(out, 5, 0.01);
+}
+
+/** The pre-fix chords(), bug included, so an old loop record (graph/loops.yaml) reproduces exactly.
+ *  Used by LEGACY_STYLES in lib/styles.ts. Do not use it to write anything new. */
+export function legacyChords(o: ChordOpts = {}): Note[] {
   const { bars = 4, key = "F3", progression = [0, 5, 3, 4], minor = true, voicing = "seventh", rhythm = "pad" } = o;
   const sc = minor ? SCALES.minor : SCALES.major;
   const k = pitch(key);
