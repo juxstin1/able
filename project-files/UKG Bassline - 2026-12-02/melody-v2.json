@@ -1,0 +1,139 @@
+{
+  "bpm": 129.99981689453125,
+  "key": "C minor (existing bass sample label)",
+  "startBeat": 8,
+  "bars": 4,
+  "beats": 16,
+  "notes": [
+    {
+      "pitch": 36,
+      "time": 0.5,
+      "duration": 0.7,
+      "velocity": 106,
+      "muted": false
+    },
+    {
+      "pitch": 39,
+      "time": 1.5,
+      "duration": 0.42,
+      "velocity": 92,
+      "muted": false
+    },
+    {
+      "pitch": 43,
+      "time": 2.29,
+      "duration": 0.88,
+      "velocity": 103,
+      "muted": false
+    },
+    {
+      "pitch": 41,
+      "time": 3.5,
+      "duration": 0.24,
+      "velocity": 89,
+      "muted": false
+    },
+    {
+      "pitch": 39,
+      "time": 3.79,
+      "duration": 0.17,
+      "velocity": 81,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 4.5,
+      "duration": 0.9,
+      "velocity": 104,
+      "muted": false
+    },
+    {
+      "pitch": 34,
+      "time": 5.79,
+      "duration": 0.33,
+      "velocity": 91,
+      "muted": false
+    },
+    {
+      "pitch": 31,
+      "time": 6.5,
+      "duration": 0.52,
+      "velocity": 98,
+      "muted": false
+    },
+    {
+      "pitch": 34,
+      "time": 7.29,
+      "duration": 0.36,
+      "velocity": 85,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 8.5,
+      "duration": 0.7,
+      "velocity": 107,
+      "muted": false
+    },
+    {
+      "pitch": 39,
+      "time": 9.5,
+      "duration": 0.42,
+      "velocity": 92,
+      "muted": false
+    },
+    {
+      "pitch": 43,
+      "time": 10.29,
+      "duration": 0.88,
+      "velocity": 104,
+      "muted": false
+    },
+    {
+      "pitch": 46,
+      "time": 11.5,
+      "duration": 0.28,
+      "velocity": 94,
+      "muted": false
+    },
+    {
+      "pitch": 43,
+      "time": 12.29,
+      "duration": 0.64,
+      "velocity": 101,
+      "muted": false
+    },
+    {
+      "pitch": 41,
+      "time": 13.29,
+      "duration": 0.36,
+      "velocity": 91,
+      "muted": false
+    },
+    {
+      "pitch": 39,
+      "time": 14,
+      "duration": 0.43,
+      "velocity": 88,
+      "muted": false
+    },
+    {
+      "pitch": 38,
+      "time": 14.5,
+      "duration": 0.26,
+      "velocity": 77,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 15.29,
+      "duration": 0.66,
+      "velocity": 105,
+      "muted": false
+    }
+  ],
+  "instrument": "ReeseWobble.adg",
+  "transportControlled": false,
+  "version": 2,
+  "description": "C-Eb-G rising hook; descending answer; repeat with Bb peak and stepwise resolution to C"
+}

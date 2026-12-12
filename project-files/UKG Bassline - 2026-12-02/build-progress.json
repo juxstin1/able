@@ -1,0 +1,129 @@
+{
+  "started": "2026-12-03T00:46:41.174Z",
+  "track": "UKG Bassline - C minor",
+  "notes": [
+    {
+      "pitch": 36,
+      "time": 0.5,
+      "duration": 0.62,
+      "velocity": 106
+    },
+    {
+      "pitch": 36,
+      "time": 1.29,
+      "duration": 0.27,
+      "velocity": 83
+    },
+    {
+      "pitch": 36,
+      "time": 1.79,
+      "duration": 0.29,
+      "velocity": 95
+    },
+    {
+      "pitch": 43,
+      "time": 2.5,
+      "duration": 0.48,
+      "velocity": 98
+    },
+    {
+      "pitch": 36,
+      "time": 3.5,
+      "duration": 0.31,
+      "velocity": 103
+    },
+    {
+      "pitch": 36,
+      "time": 4.5,
+      "duration": 0.5,
+      "velocity": 106
+    },
+    {
+      "pitch": 36,
+      "time": 5.5,
+      "duration": 0.26,
+      "velocity": 88
+    },
+    {
+      "pitch": 39,
+      "time": 6.29,
+      "duration": 0.34,
+      "velocity": 94
+    },
+    {
+      "pitch": 43,
+      "time": 6.79,
+      "duration": 0.29,
+      "velocity": 86
+    },
+    {
+      "pitch": 34,
+      "time": 7.5,
+      "duration": 0.3,
+      "velocity": 91
+    },
+    {
+      "pitch": 36,
+      "time": 8.5,
+      "duration": 0.62,
+      "velocity": 108
+    },
+    {
+      "pitch": 36,
+      "time": 9.29,
+      "duration": 0.27,
+      "velocity": 82
+    },
+    {
+      "pitch": 36,
+      "time": 9.79,
+      "duration": 0.29,
+      "velocity": 94
+    },
+    {
+      "pitch": 43,
+      "time": 10.5,
+      "duration": 0.46,
+      "velocity": 97
+    },
+    {
+      "pitch": 48,
+      "time": 11.5,
+      "duration": 0.22,
+      "velocity": 81
+    },
+    {
+      "pitch": 36,
+      "time": 12.5,
+      "duration": 0.55,
+      "velocity": 104
+    },
+    {
+      "pitch": 43,
+      "time": 13.5,
+      "duration": 0.32,
+      "velocity": 91
+    },
+    {
+      "pitch": 39,
+      "time": 14.29,
+      "duration": 0.28,
+      "velocity": 88
+    },
+    {
+      "pitch": 34,
+      "time": 14.79,
+      "duration": 0.29,
+      "velocity": 82
+    },
+    {
+      "pitch": 36,
+      "time": 15.5,
+      "duration": 0.3,
+      "velocity": 101
+    }
+  ],
+  "trackId": "live_1390147200",
+  "clipId": "live_1467463584",
+  "finished": "2026-12-03T00:47:22.360Z"
+}

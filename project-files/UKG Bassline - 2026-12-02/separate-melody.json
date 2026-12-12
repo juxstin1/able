@@ -1,0 +1,110 @@
+{
+  "key": "C minor",
+  "bpm": 129.99981689453125,
+  "beats": 16,
+  "startBeat": 8,
+  "notes": [
+    {
+      "pitch": 67,
+      "time": 0,
+      "duration": 0.85,
+      "velocity": 86,
+      "muted": false
+    },
+    {
+      "pitch": 72,
+      "time": 1.5,
+      "duration": 0.55,
+      "velocity": 97,
+      "muted": false
+    },
+    {
+      "pitch": 75,
+      "time": 2.5,
+      "duration": 1.25,
+      "velocity": 101,
+      "muted": false
+    },
+    {
+      "pitch": 74,
+      "time": 4,
+      "duration": 0.7,
+      "velocity": 92,
+      "muted": false
+    },
+    {
+      "pitch": 72,
+      "time": 5,
+      "duration": 0.9,
+      "velocity": 88,
+      "muted": false
+    },
+    {
+      "pitch": 70,
+      "time": 6.5,
+      "duration": 0.55,
+      "velocity": 83,
+      "muted": false
+    },
+    {
+      "pitch": 67,
+      "time": 7.25,
+      "duration": 0.55,
+      "velocity": 79,
+      "muted": false
+    },
+    {
+      "pitch": 67,
+      "time": 8,
+      "duration": 0.85,
+      "velocity": 86,
+      "muted": false
+    },
+    {
+      "pitch": 72,
+      "time": 9.5,
+      "duration": 0.55,
+      "velocity": 96,
+      "muted": false
+    },
+    {
+      "pitch": 75,
+      "time": 10.5,
+      "duration": 0.75,
+      "velocity": 100,
+      "muted": false
+    },
+    {
+      "pitch": 77,
+      "time": 11.5,
+      "duration": 0.4,
+      "velocity": 93,
+      "muted": false
+    },
+    {
+      "pitch": 75,
+      "time": 12,
+      "duration": 0.7,
+      "velocity": 94,
+      "muted": false
+    },
+    {
+      "pitch": 74,
+      "time": 13,
+      "duration": 0.65,
+      "velocity": 86,
+      "muted": false
+    },
+    {
+      "pitch": 72,
+      "time": 14.5,
+      "duration": 1.2,
+      "velocity": 90,
+      "muted": false
+    }
+  ],
+  "preset": [
+    "Piano & Keys",
+    "E-Piano MKI Mellow.adv"
+  ]
+}

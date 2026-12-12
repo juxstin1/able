@@ -1,0 +1,99 @@
+{
+  "track": "UKG Bassline - C minor",
+  "trackId": "live_1390147200",
+  "clipId": "live_1467463584",
+  "startBar": 3,
+  "endBarExclusive": 7,
+  "notes": 20,
+  "device": "ReeseWobble",
+  "params": [
+    {
+      "name": "Device On",
+      "value": 1
+    },
+    {
+      "name": "Cutoff",
+      "value": 34
+    },
+    {
+      "name": "Res",
+      "value": 32
+    },
+    {
+      "name": "Filter Env",
+      "value": 64
+    },
+    {
+      "name": "Filter Decay",
+      "value": 38
+    },
+    {
+      "name": "Pitch Env",
+      "value": 0
+    },
+    {
+      "name": "Distort",
+      "value": 10
+    },
+    {
+      "name": "Wobble",
+      "value": 8
+    },
+    {
+      "name": "Chorus",
+      "value": 0
+    },
+    {
+      "name": "Macro 9",
+      "value": 0
+    },
+    {
+      "name": "Macro 10",
+      "value": 0
+    },
+    {
+      "name": "Macro 11",
+      "value": 0
+    },
+    {
+      "name": "Macro 12",
+      "value": 0
+    },
+    {
+      "name": "Macro 13",
+      "value": 0
+    },
+    {
+      "name": "Macro 14",
+      "value": 0
+    },
+    {
+      "name": "Macro 15",
+      "value": 0
+    },
+    {
+      "name": "Macro 16",
+      "value": 0
+    },
+    {
+      "name": "Chain Selector",
+      "value": 0
+    }
+  ],
+  "originalTrackStructureAndMixerUnchanged": true,
+  "observedExternalParameterChanges": [
+    {
+      "track": "4-T_TSFM_kick_oneshot_rome",
+      "device": "Auto Filter",
+      "parameterId": "live_1250244648",
+      "before": 0.16481199860572815,
+      "after": 0.33091700077056885,
+      "writtenByThisScript": false
+    }
+  ],
+  "tempo": 129.99981689453125,
+  "playing": false,
+  "transportControlled": false,
+  "auditioned": false,
+  "midi": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\UKG Bassline - 2026-12-02\\UKG Bassline - C minor.mid"
+}

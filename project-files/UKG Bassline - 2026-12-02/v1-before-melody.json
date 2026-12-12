@@ -1,0 +1,155 @@
+{
+  "clip": {
+    "id": "live_1467463584",
+    "name": "C minor - pocket bass - 4 bars​",
+    "color": 49071,
+    "color_index": 20,
+    "is_audio_clip": false,
+    "is_midi_clip": true,
+    "start_time": 8,
+    "end_time": 24,
+    "muted": false
+  },
+  "notes": [
+    {
+      "pitch": 36,
+      "time": 0.5,
+      "duration": 0.620000052031302,
+      "velocity": 106,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 1.2900001040626041,
+      "duration": 0.270000052031302,
+      "velocity": 83,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 1.7900001040626041,
+      "duration": 0.29000010406260407,
+      "velocity": 95,
+      "muted": false
+    },
+    {
+      "pitch": 43,
+      "time": 2.5,
+      "duration": 0.479999947968698,
+      "velocity": 98,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 3.5,
+      "duration": 0.30999989593739596,
+      "velocity": 103,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 4.5,
+      "duration": 0.5,
+      "velocity": 106,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 5.5,
+      "duration": 0.2599998959373959,
+      "velocity": 88,
+      "muted": false
+    },
+    {
+      "pitch": 39,
+      "time": 6.290000104062604,
+      "duration": 0.34000010406260406,
+      "velocity": 94,
+      "muted": false
+    },
+    {
+      "pitch": 43,
+      "time": 6.790000104062604,
+      "duration": 0.29000010406260407,
+      "velocity": 86,
+      "muted": false
+    },
+    {
+      "pitch": 34,
+      "time": 7.5,
+      "duration": 0.3,
+      "velocity": 91,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 8.5,
+      "duration": 0.620000052031302,
+      "velocity": 108,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 9.290000104062605,
+      "duration": 0.270000052031302,
+      "velocity": 82,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 9.790000104062605,
+      "duration": 0.29000010406260407,
+      "velocity": 94,
+      "muted": false
+    },
+    {
+      "pitch": 43,
+      "time": 10.5,
+      "duration": 0.45999989593739593,
+      "velocity": 97,
+      "muted": false
+    },
+    {
+      "pitch": 48,
+      "time": 11.5,
+      "duration": 0.22000005203130202,
+      "velocity": 81,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 12.5,
+      "duration": 0.55,
+      "velocity": 104,
+      "muted": false
+    },
+    {
+      "pitch": 43,
+      "time": 13.5,
+      "duration": 0.32000005203130205,
+      "velocity": 91,
+      "muted": false
+    },
+    {
+      "pitch": 39,
+      "time": 14.290000104062605,
+      "duration": 0.279999947968698,
+      "velocity": 88,
+      "muted": false
+    },
+    {
+      "pitch": 34,
+      "time": 14.790000104062605,
+      "duration": 0.29000010406260407,
+      "velocity": 82,
+      "muted": false
+    },
+    {
+      "pitch": 36,
+      "time": 15.5,
+      "duration": 0.3,
+      "velocity": 101,
+      "muted": false
+    }
+  ]
+}
