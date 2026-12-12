@@ -1,0 +1,729 @@
+{
+  "bpm": 138.0,
+  "key": "Bb minor",
+  "bars": 76,
+  "version": "edit",
+  "folder": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit",
+  "sources": {
+    "choir": {
+      "source": "AU_WD_138_choir_loop_yard_universal_D#min.wav",
+      "src_bpm": 138,
+      "semitones": 0,
+      "bars": 8
+    },
+    "ch_break": {
+      "source": "DARBY_138_chords_Bbmin_BREAKDOWN_16bar.wav",
+      "src_bpm": 138,
+      "semitones": 0,
+      "bars": 16
+    },
+    "ch_dub": {
+      "source": "DARBY_138_chords_Bbmin_DUB.wav",
+      "src_bpm": 138,
+      "semitones": 0,
+      "bars": 8
+    },
+    "b_deeper": {
+      "source": "STCR2_SG3_137_Synth_Bass_Deeper_A#min.wav",
+      "src_bpm": 137,
+      "semitones": 0,
+      "bars": 4
+    },
+    "b_hide": {
+      "source": "STCR2_SG2_138_Synth_Bass_Hide_DRY_Amin.wav",
+      "src_bpm": 138,
+      "semitones": 1,
+      "bars": 4
+    },
+    "fragments": {
+      "source": "STCR2_SG2_138_FX_Atmosphere_Fragments_A#.wav",
+      "src_bpm": 140,
+      "semitones": 0,
+      "bars": 8
+    },
+    "d_goodtime": {
+      "source": "DS_SG_140_drum_full_good_time.wav",
+      "src_bpm": 140,
+      "semitones": 0,
+      "bars": 4
+    },
+    "top_respect": {
+      "source": "STCR2_SG2_136_Toploop_Respect.wav",
+      "src_bpm": 136,
+      "semitones": 0,
+      "bars": 4
+    },
+    "laser": {
+      "source": "DS_DARBY_138_synth_fill_control_laser.wav",
+      "src_bpm": 138,
+      "semitones": 0,
+      "bars": 1
+    }
+  },
+  "files": {
+    "kick-009": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\kick-009.wav",
+      "seconds": 13.913038548752834,
+      "beats": 31.999988662131518,
+      "bars": 8
+    },
+    "kick-025": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\kick-025.wav",
+      "seconds": 27.826077097505667,
+      "beats": 63.999977324263035,
+      "bars": 16
+    },
+    "kick-049": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\kick-049.wav",
+      "seconds": 41.73913832199546,
+      "beats": 96.00001814058957,
+      "bars": 24
+    },
+    "clap-013": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\clap-013.wav",
+      "seconds": 6.956507936507936,
+      "beats": 15.999968253968254,
+      "bars": 4
+    },
+    "clap-025": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\clap-025.wav",
+      "seconds": 27.826077097505667,
+      "beats": 63.999977324263035,
+      "bars": 16
+    },
+    "clap-049": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\clap-049.wav",
+      "seconds": 41.73913832199546,
+      "beats": 96.00001814058957,
+      "bars": 24
+    },
+    "hats-009": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\hats-009.wav",
+      "seconds": 55.6521768707483,
+      "beats": 128.0000068027211,
+      "bars": 32
+    },
+    "hats-045": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\hats-045.wav",
+      "seconds": 48.6956462585034,
+      "beats": 111.99998639455784,
+      "bars": 28
+    },
+    "snare-roll-017": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\snare-roll-017.wav",
+      "seconds": 13.913061224489796,
+      "beats": 32.00004081632653,
+      "bars": 8
+    },
+    "snare-roll-045": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\snare-roll-045.wav",
+      "seconds": 6.956507936507936,
+      "beats": 15.999968253968254,
+      "bars": 4
+    },
+    "top-goodtime-009": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\top-goodtime-009.wav",
+      "seconds": 13.913038548752834,
+      "beats": 31.999988662131518,
+      "bars": 8
+    },
+    "top-goodtime-025": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\top-goodtime-025.wav",
+      "seconds": 27.826077097505667,
+      "beats": 63.999977324263035,
+      "bars": 16
+    },
+    "top-goodtime-049": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\top-goodtime-049.wav",
+      "seconds": 41.73913832199546,
+      "beats": 96.00001814058957,
+      "bars": 24
+    },
+    "top-respect-033": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\top-respect-033.wav",
+      "seconds": 13.913038548752834,
+      "beats": 31.999988662131518,
+      "bars": 8
+    },
+    "top-respect-057": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\top-respect-057.wav",
+      "seconds": 13.913038548752834,
+      "beats": 31.999988662131518,
+      "bars": 8
+    },
+    "bass-deeper-013": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\bass-deeper-013.wav",
+      "seconds": 6.956507936507936,
+      "beats": 15.999968253968254,
+      "bars": 4
+    },
+    "bass-deeper-025": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\bass-deeper-025.wav",
+      "seconds": 13.913038548752834,
+      "beats": 31.999988662131518,
+      "bars": 8
+    },
+    "bass-deeper-057": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\bass-deeper-057.wav",
+      "seconds": 20.86954648526077,
+      "beats": 47.99995691609977,
+      "bars": 12
+    },
+    "bass-hide-033": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\bass-hide-033.wav",
+      "seconds": 13.913038548752834,
+      "beats": 31.999988662131518,
+      "bars": 8
+    },
+    "bass-hide-049": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\bass-hide-049.wav",
+      "seconds": 13.913061224489796,
+      "beats": 32.00004081632653,
+      "bars": 8
+    },
+    "chords-breakdown-001": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\chords-breakdown-001.wav",
+      "seconds": 27.826077097505667,
+      "beats": 63.999977324263035,
+      "bars": 16
+    },
+    "chords-breakdown-041": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\chords-breakdown-041.wav",
+      "seconds": 6.956530612244898,
+      "beats": 16.000020408163266,
+      "bars": 4
+    },
+    "chords-breakdown-065": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\chords-breakdown-065.wav",
+      "seconds": 13.913038548752834,
+      "beats": 31.999988662131518,
+      "bars": 8
+    },
+    "chords-dub-017": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\chords-dub-017.wav",
+      "seconds": 41.73913832199546,
+      "beats": 96.00001814058957,
+      "bars": 24
+    },
+    "chords-dub-045": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\chords-dub-045.wav",
+      "seconds": 34.782607709750565,
+      "beats": 79.9999977324263,
+      "bars": 20
+    },
+    "reverse-stab-024": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\reverse-stab-024.wav",
+      "seconds": 1.7391383219954648,
+      "beats": 4.000018140589569,
+      "bars": 1
+    },
+    "reverse-stab-048": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\reverse-stab-048.wav",
+      "seconds": 1.7391156462585033,
+      "beats": 3.9999659863945576,
+      "bars": 1
+    },
+    "choir-chops-025": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\choir-chops-025.wav",
+      "seconds": 27.826077097505667,
+      "beats": 63.999977324263035,
+      "bars": 16
+    },
+    "choir-chops-049": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\choir-chops-049.wav",
+      "seconds": 27.826099773242632,
+      "beats": 64.00002947845806,
+      "bars": 16
+    },
+    "fragments-001": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\fragments-001.wav",
+      "seconds": 13.913038548752834,
+      "beats": 31.999988662131518,
+      "bars": 8
+    },
+    "fragments-041": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\fragments-041.wav",
+      "seconds": 6.956530612244898,
+      "beats": 16.000020408163266,
+      "bars": 4
+    },
+    "fragments-069": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\fragments-069.wav",
+      "seconds": 13.913061224489796,
+      "beats": 32.00004081632653,
+      "bars": 8
+    },
+    "riser-021": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\riser-021.wav",
+      "seconds": 6.956530612244898,
+      "beats": 16.000020408163266,
+      "bars": 4
+    },
+    "riser-045": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\riser-045.wav",
+      "seconds": 6.956507936507936,
+      "beats": 15.999968253968254,
+      "bars": 4
+    },
+    "noise-riser-017": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\noise-riser-017.wav",
+      "seconds": 13.913061224489796,
+      "beats": 32.00004081632653,
+      "bars": 8
+    },
+    "noise-riser-045": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\noise-riser-045.wav",
+      "seconds": 6.956507936507936,
+      "beats": 15.999968253968254,
+      "bars": 4
+    },
+    "downlifter-041": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\downlifter-041.wav",
+      "seconds": 6.956530612244898,
+      "beats": 16.000020408163266,
+      "bars": 4
+    },
+    "downlifter-065": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\downlifter-065.wav",
+      "seconds": 6.956507936507936,
+      "beats": 15.999968253968254,
+      "bars": 4
+    },
+    "impact-009": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\impact-009.wav",
+      "seconds": 5.217392290249433,
+      "beats": 12.000002267573697,
+      "bars": 3
+    },
+    "impact-025": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\impact-025.wav",
+      "seconds": 5.217392290249433,
+      "beats": 12.000002267573697,
+      "bars": 3
+    },
+    "impact-049": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\impact-049.wav",
+      "seconds": 5.217392290249433,
+      "beats": 12.000002267573697,
+      "bars": 3
+    },
+    "laser-032": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\laser-032.wav",
+      "seconds": 1.7391383219954648,
+      "beats": 4.000018140589569,
+      "bars": 1
+    },
+    "laser-040": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\laser-040.wav",
+      "seconds": 1.7391383219954648,
+      "beats": 4.000018140589569,
+      "bars": 1
+    },
+    "laser-056": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\laser-056.wav",
+      "seconds": 1.7391383219954648,
+      "beats": 4.000018140589569,
+      "bars": 1
+    },
+    "laser-064": {
+      "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Samples\\2026-10-28 164857 edit\\laser-064.wav",
+      "seconds": 1.7391383219954648,
+      "beats": 4.000018140589569,
+      "bars": 1
+    }
+  },
+  "clips": [
+    {
+      "track": "Kick",
+      "group": "drums",
+      "part": "kick-009",
+      "bar": 9,
+      "beat": 32
+    },
+    {
+      "track": "Kick",
+      "group": "drums",
+      "part": "kick-025",
+      "bar": 25,
+      "beat": 96
+    },
+    {
+      "track": "Kick",
+      "group": "drums",
+      "part": "kick-049",
+      "bar": 49,
+      "beat": 192
+    },
+    {
+      "track": "Clap",
+      "group": "drums",
+      "part": "clap-013",
+      "bar": 13,
+      "beat": 48
+    },
+    {
+      "track": "Clap",
+      "group": "drums",
+      "part": "clap-025",
+      "bar": 25,
+      "beat": 96
+    },
+    {
+      "track": "Clap",
+      "group": "drums",
+      "part": "clap-049",
+      "bar": 49,
+      "beat": 192
+    },
+    {
+      "track": "Hats",
+      "group": "drums",
+      "part": "hats-009",
+      "bar": 9,
+      "beat": 32
+    },
+    {
+      "track": "Hats",
+      "group": "drums",
+      "part": "hats-045",
+      "bar": 45,
+      "beat": 176
+    },
+    {
+      "track": "Snare Roll",
+      "group": "drums",
+      "part": "snare-roll-017",
+      "bar": 17,
+      "beat": 64
+    },
+    {
+      "track": "Snare Roll",
+      "group": "drums",
+      "part": "snare-roll-045",
+      "bar": 45,
+      "beat": 176
+    },
+    {
+      "track": "Top Goodtime",
+      "group": "tops",
+      "part": "top-goodtime-009",
+      "bar": 9,
+      "beat": 32
+    },
+    {
+      "track": "Top Goodtime",
+      "group": "tops",
+      "part": "top-goodtime-025",
+      "bar": 25,
+      "beat": 96
+    },
+    {
+      "track": "Top Goodtime",
+      "group": "tops",
+      "part": "top-goodtime-049",
+      "bar": 49,
+      "beat": 192
+    },
+    {
+      "track": "Top Respect",
+      "group": "tops",
+      "part": "top-respect-033",
+      "bar": 33,
+      "beat": 128
+    },
+    {
+      "track": "Top Respect",
+      "group": "tops",
+      "part": "top-respect-057",
+      "bar": 57,
+      "beat": 224
+    },
+    {
+      "track": "Bass Deeper",
+      "group": "bass",
+      "part": "bass-deeper-013",
+      "bar": 13,
+      "beat": 48
+    },
+    {
+      "track": "Bass Deeper",
+      "group": "bass",
+      "part": "bass-deeper-025",
+      "bar": 25,
+      "beat": 96
+    },
+    {
+      "track": "Bass Deeper",
+      "group": "bass",
+      "part": "bass-deeper-057",
+      "bar": 57,
+      "beat": 224
+    },
+    {
+      "track": "Bass Hide",
+      "group": "bass",
+      "part": "bass-hide-033",
+      "bar": 33,
+      "beat": 128
+    },
+    {
+      "track": "Bass Hide",
+      "group": "bass",
+      "part": "bass-hide-049",
+      "bar": 49,
+      "beat": 192
+    },
+    {
+      "track": "Chords Breakdown",
+      "group": "chords",
+      "part": "chords-breakdown-001",
+      "bar": 1,
+      "beat": 0
+    },
+    {
+      "track": "Chords Breakdown",
+      "group": "chords",
+      "part": "chords-breakdown-041",
+      "bar": 41,
+      "beat": 160
+    },
+    {
+      "track": "Chords Breakdown",
+      "group": "chords",
+      "part": "chords-breakdown-065",
+      "bar": 65,
+      "beat": 256
+    },
+    {
+      "track": "Chords Dub",
+      "group": "chords",
+      "part": "chords-dub-017",
+      "bar": 17,
+      "beat": 64
+    },
+    {
+      "track": "Chords Dub",
+      "group": "chords",
+      "part": "chords-dub-045",
+      "bar": 45,
+      "beat": 176
+    },
+    {
+      "track": "Reverse Stab",
+      "group": "chords",
+      "part": "reverse-stab-024",
+      "bar": 24,
+      "beat": 92
+    },
+    {
+      "track": "Reverse Stab",
+      "group": "chords",
+      "part": "reverse-stab-048",
+      "bar": 48,
+      "beat": 188
+    },
+    {
+      "track": "Choir Chops",
+      "group": "choir",
+      "part": "choir-chops-025",
+      "bar": 25,
+      "beat": 96
+    },
+    {
+      "track": "Choir Chops",
+      "group": "choir",
+      "part": "choir-chops-049",
+      "bar": 49,
+      "beat": 192
+    },
+    {
+      "track": "Fragments",
+      "group": "atmos",
+      "part": "fragments-001",
+      "bar": 1,
+      "beat": 0
+    },
+    {
+      "track": "Fragments",
+      "group": "atmos",
+      "part": "fragments-041",
+      "bar": 41,
+      "beat": 160
+    },
+    {
+      "track": "Fragments",
+      "group": "atmos",
+      "part": "fragments-069",
+      "bar": 69,
+      "beat": 272
+    },
+    {
+      "track": "Riser",
+      "group": "fx",
+      "part": "riser-021",
+      "bar": 21,
+      "beat": 80
+    },
+    {
+      "track": "Riser",
+      "group": "fx",
+      "part": "riser-045",
+      "bar": 45,
+      "beat": 176
+    },
+    {
+      "track": "Noise Riser",
+      "group": "fx",
+      "part": "noise-riser-017",
+      "bar": 17,
+      "beat": 64
+    },
+    {
+      "track": "Noise Riser",
+      "group": "fx",
+      "part": "noise-riser-045",
+      "bar": 45,
+      "beat": 176
+    },
+    {
+      "track": "Downlifter",
+      "group": "fx",
+      "part": "downlifter-041",
+      "bar": 41,
+      "beat": 160
+    },
+    {
+      "track": "Downlifter",
+      "group": "fx",
+      "part": "downlifter-065",
+      "bar": 65,
+      "beat": 256
+    },
+    {
+      "track": "Impact",
+      "group": "fx",
+      "part": "impact-009",
+      "bar": 9,
+      "beat": 32
+    },
+    {
+      "track": "Impact",
+      "group": "fx",
+      "part": "impact-025",
+      "bar": 25,
+      "beat": 96
+    },
+    {
+      "track": "Impact",
+      "group": "fx",
+      "part": "impact-049",
+      "bar": 49,
+      "beat": 192
+    },
+    {
+      "track": "Laser",
+      "group": "fx",
+      "part": "laser-032",
+      "bar": 32,
+      "beat": 124
+    },
+    {
+      "track": "Laser",
+      "group": "fx",
+      "part": "laser-040",
+      "bar": 40,
+      "beat": 156
+    },
+    {
+      "track": "Laser",
+      "group": "fx",
+      "part": "laser-056",
+      "bar": 56,
+      "beat": 220
+    },
+    {
+      "track": "Laser",
+      "group": "fx",
+      "part": "laser-064",
+      "bar": 64,
+      "beat": 252
+    }
+  ],
+  "fader_db": {
+    "Kick": -2.77,
+    "Clap": -9.03,
+    "Hats": -14.27,
+    "Snare Roll": -11.18,
+    "Top Goodtime": -13.77,
+    "Top Respect": -13.77,
+    "Bass Deeper": -5.77,
+    "Bass Hide": -5.77,
+    "Chords Breakdown": -11.77,
+    "Chords Dub": -11.77,
+    "Reverse Stab": -11.77,
+    "Choir Chops": -7.77,
+    "Fragments": -16.77,
+    "Riser": -13.77,
+    "Noise Riser": -9.95,
+    "Downlifter": -10.11,
+    "Impact": -13.77,
+    "Laser": -13.77
+  },
+  "sections": {
+    "intro": [
+      1,
+      8
+    ],
+    "groove": [
+      9,
+      16
+    ],
+    "build 1": [
+      17,
+      24
+    ],
+    "drop 1": [
+      25,
+      40
+    ],
+    "break": [
+      41,
+      44
+    ],
+    "build 2": [
+      45,
+      48
+    ],
+    "drop 2": [
+      49,
+      64
+    ],
+    "outro": [
+      65,
+      72
+    ],
+    "tail": [
+      73,
+      76
+    ]
+  },
+  "master": {
+    "file": "C:\\Users\\juxxs\\Desktop\\able\\project-files\\Cascade - Bb minor 138\\Cascade (Radio Edit).wav",
+    "drive_db": 9.0
+  },
+  "mix": {
+    "raw_peak_dbfs": 0.77,
+    "trim_db": -1.77,
+    "section_peaks_dbfs_pre_trim": {
+      "intro": -13.1,
+      "groove": -0.8,
+      "build 1": -5.7,
+      "drop 1": 0.7,
+      "break": -8.0,
+      "build 2": -6.7,
+      "drop 2": 0.8,
+      "outro": 0.6,
+      "tail": -18.5
+    }
+  }
+}

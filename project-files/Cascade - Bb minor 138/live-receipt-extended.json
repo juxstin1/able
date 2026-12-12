@@ -1,0 +1,603 @@
+{
+  "version": "extended",
+  "before": {
+    "tempo": 138,
+    "muted": [
+      "CS Kick",
+      "CS Clap",
+      "CS Hats",
+      "CS Snare Roll",
+      "CS Top Klub",
+      "CS Top Goodtime",
+      "CS Top Respect",
+      "CS Top Broken",
+      "CS Bass Deeper",
+      "CS Bass Hide",
+      "CS Bass Guns",
+      "CS Bass Alive",
+      "CS Chords Breakdown",
+      "CS Chords Stabs",
+      "CS Chords Lost",
+      "CS Chords Dub",
+      "CS Chords Gnarly",
+      "CS Reverse Stab",
+      "CS Choir",
+      "CS Choir Chops",
+      "CS Choir Octave",
+      "CS Choir Stutter",
+      "CS Fragments",
+      "CS Hydra",
+      "CS Riser",
+      "CS Noise Riser",
+      "CS Downlifter",
+      "CS Impact",
+      "CS Laser"
+    ],
+    "renamed": [
+      "CS Kick",
+      "CS Clap",
+      "CS Hats",
+      "CS Snare Roll",
+      "CS Top Klub",
+      "CS Top Goodtime",
+      "CS Top Respect",
+      "CS Top Broken",
+      "CS Bass Deeper",
+      "CS Bass Hide",
+      "CS Bass Guns",
+      "CS Bass Alive",
+      "CS Chords Breakdown",
+      "CS Chords Stabs",
+      "CS Chords Lost",
+      "CS Chords Dub",
+      "CS Chords Gnarly",
+      "CS Reverse Stab",
+      "CS Choir",
+      "CS Choir Chops",
+      "CS Choir Octave",
+      "CS Choir Stutter",
+      "CS Fragments",
+      "CS Hydra",
+      "CS Riser",
+      "CS Noise Riser",
+      "CS Downlifter",
+      "CS Impact",
+      "CS Laser"
+    ]
+  },
+  "tempo": 138,
+  "tracks": 18,
+  "clips": 66,
+  "lastBeat": 496.00000676406927,
+  "playing": false,
+  "placed": [
+    {
+      "track": "Kick",
+      "group": "drums",
+      "part": "kick-001",
+      "bar": 1,
+      "beat": 0,
+      "beats": 128.00000676406927
+    },
+    {
+      "track": "Kick",
+      "group": "drums",
+      "part": "kick-041",
+      "bar": 41,
+      "beat": 160,
+      "beats": 64.00002939768564
+    },
+    {
+      "track": "Kick",
+      "group": "drums",
+      "part": "kick-073",
+      "bar": 73,
+      "beat": 288,
+      "beats": 63.99997736638363
+    },
+    {
+      "track": "Kick",
+      "group": "drums",
+      "part": "kick-097",
+      "bar": 97,
+      "beat": 384,
+      "beats": 111.99998647186146
+    },
+    {
+      "track": "Clap",
+      "group": "drums",
+      "part": "clap-009",
+      "bar": 9,
+      "beat": 32,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Clap",
+      "group": "drums",
+      "part": "clap-021",
+      "bar": 21,
+      "beat": 80,
+      "beats": 48.00000910547786
+    },
+    {
+      "track": "Clap",
+      "group": "drums",
+      "part": "clap-041",
+      "bar": 41,
+      "beat": 160,
+      "beats": 64.00002939768564
+    },
+    {
+      "track": "Clap",
+      "group": "drums",
+      "part": "clap-073",
+      "bar": 73,
+      "beat": 288,
+      "beats": 63.99997736638363
+    },
+    {
+      "track": "Clap",
+      "group": "drums",
+      "part": "clap-097",
+      "bar": 97,
+      "beat": 384,
+      "beats": 111.99998647186146
+    },
+    {
+      "track": "Hats",
+      "group": "drums",
+      "part": "hats-005",
+      "bar": 5,
+      "beat": 16,
+      "beats": 208.00000442266068
+    },
+    {
+      "track": "Hats",
+      "group": "drums",
+      "part": "hats-065",
+      "bar": 65,
+      "beat": 256,
+      "beats": 95.99996591949719
+    },
+    {
+      "track": "Hats",
+      "group": "drums",
+      "part": "hats-093",
+      "bar": 93,
+      "beat": 368,
+      "beats": 128.00000676406927
+    },
+    {
+      "track": "Snare Roll",
+      "group": "drums",
+      "part": "snare-roll-033",
+      "bar": 33,
+      "beat": 128,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Snare Roll",
+      "group": "drums",
+      "part": "snare-roll-065",
+      "bar": 65,
+      "beat": 256,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Snare Roll",
+      "group": "drums",
+      "part": "snare-roll-093",
+      "bar": 93,
+      "beat": 368,
+      "beats": 16.000020292207807
+    },
+    {
+      "track": "Top Goodtime",
+      "group": "tops",
+      "part": "top-goodtime-005",
+      "bar": 5,
+      "beat": 16,
+      "beats": 111.99998647186148
+    },
+    {
+      "track": "Top Goodtime",
+      "group": "tops",
+      "part": "top-goodtime-041",
+      "bar": 41,
+      "beat": 160,
+      "beats": 64.00002939768564
+    },
+    {
+      "track": "Top Goodtime",
+      "group": "tops",
+      "part": "top-goodtime-073",
+      "bar": 73,
+      "beat": 288,
+      "beats": 63.99997736638363
+    },
+    {
+      "track": "Top Goodtime",
+      "group": "tops",
+      "part": "top-goodtime-097",
+      "bar": 97,
+      "beat": 384,
+      "beats": 111.99998647186146
+    },
+    {
+      "track": "Top Respect",
+      "group": "tops",
+      "part": "top-respect-049",
+      "bar": 49,
+      "beat": 192,
+      "beats": 32.000040844572084
+    },
+    {
+      "track": "Top Respect",
+      "group": "tops",
+      "part": "top-respect-081",
+      "bar": 81,
+      "beat": 320,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Top Respect",
+      "group": "tops",
+      "part": "top-respect-105",
+      "bar": 105,
+      "beat": 416,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Bass Deeper",
+      "group": "bass",
+      "part": "bass-deeper-029",
+      "bar": 29,
+      "beat": 112,
+      "beats": 16.00002029220778
+    },
+    {
+      "track": "Bass Deeper",
+      "group": "bass",
+      "part": "bass-deeper-041",
+      "bar": 41,
+      "beat": 160,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Bass Deeper",
+      "group": "bass",
+      "part": "bass-deeper-081",
+      "bar": 81,
+      "beat": 320,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Bass Deeper",
+      "group": "bass",
+      "part": "bass-deeper-097",
+      "bar": 97,
+      "beat": 384,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Bass Deeper",
+      "group": "bass",
+      "part": "bass-deeper-113",
+      "bar": 113,
+      "beat": 448,
+      "beats": 16.000020292207807
+    },
+    {
+      "track": "Bass Hide",
+      "group": "bass",
+      "part": "bass-hide-049",
+      "bar": 49,
+      "beat": 192,
+      "beats": 32.000040844572084
+    },
+    {
+      "track": "Bass Hide",
+      "group": "bass",
+      "part": "bass-hide-073",
+      "bar": 73,
+      "beat": 288,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Bass Hide",
+      "group": "bass",
+      "part": "bass-hide-105",
+      "bar": 105,
+      "beat": 416,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Chords Breakdown",
+      "group": "chords",
+      "part": "chords-breakdown-009",
+      "bar": 9,
+      "beat": 32,
+      "beats": 96.00001821095572
+    },
+    {
+      "track": "Chords Breakdown",
+      "group": "chords",
+      "part": "chords-breakdown-057",
+      "bar": 57,
+      "beat": 224,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Chords Breakdown",
+      "group": "chords",
+      "part": "chords-breakdown-089",
+      "bar": 89,
+      "beat": 352,
+      "beats": 16.000020292207807
+    },
+    {
+      "track": "Chords Breakdown",
+      "group": "chords",
+      "part": "chords-breakdown-113",
+      "bar": 113,
+      "beat": 448,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Chords Dub",
+      "group": "chords",
+      "part": "chords-dub-033",
+      "bar": 33,
+      "beat": 128,
+      "beats": 96.00001821095572
+    },
+    {
+      "track": "Chords Dub",
+      "group": "chords",
+      "part": "chords-dub-065",
+      "bar": 65,
+      "beat": 256,
+      "beats": 95.99996591949719
+    },
+    {
+      "track": "Chords Dub",
+      "group": "chords",
+      "part": "chords-dub-093",
+      "bar": 93,
+      "beat": 368,
+      "beats": 79.99999765859138
+    },
+    {
+      "track": "Reverse Stab",
+      "group": "chords",
+      "part": "reverse-stab-040",
+      "bar": 40,
+      "beat": 156,
+      "beats": 4.000018210955716
+    },
+    {
+      "track": "Reverse Stab",
+      "group": "chords",
+      "part": "reverse-stab-072",
+      "bar": 72,
+      "beat": 284,
+      "beats": 4.000018210955716
+    },
+    {
+      "track": "Reverse Stab",
+      "group": "chords",
+      "part": "reverse-stab-096",
+      "bar": 96,
+      "beat": 380,
+      "beats": 4.000018210955716
+    },
+    {
+      "track": "Choir Chops",
+      "group": "choir",
+      "part": "choir-chops-041",
+      "bar": 41,
+      "beat": 160,
+      "beats": 64.00002939768564
+    },
+    {
+      "track": "Choir Chops",
+      "group": "choir",
+      "part": "choir-chops-073",
+      "bar": 73,
+      "beat": 288,
+      "beats": 63.99997736638363
+    },
+    {
+      "track": "Choir Chops",
+      "group": "choir",
+      "part": "choir-chops-097",
+      "bar": 97,
+      "beat": 384,
+      "beats": 63.99997736638363
+    },
+    {
+      "track": "Fragments",
+      "group": "atmos",
+      "part": "fragments-009",
+      "bar": 9,
+      "beat": 32,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Fragments",
+      "group": "atmos",
+      "part": "fragments-057",
+      "bar": 57,
+      "beat": 224,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Fragments",
+      "group": "atmos",
+      "part": "fragments-089",
+      "bar": 89,
+      "beat": 352,
+      "beats": 16.000020292207807
+    },
+    {
+      "track": "Fragments",
+      "group": "atmos",
+      "part": "fragments-117",
+      "bar": 117,
+      "beat": 464,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Riser",
+      "group": "fx",
+      "part": "riser-037",
+      "bar": 37,
+      "beat": 144,
+      "beats": 16.00002029220778
+    },
+    {
+      "track": "Riser",
+      "group": "fx",
+      "part": "riser-069",
+      "bar": 69,
+      "beat": 272,
+      "beats": 16.000020292207807
+    },
+    {
+      "track": "Riser",
+      "group": "fx",
+      "part": "riser-093",
+      "bar": 93,
+      "beat": 368,
+      "beats": 16.000020292207807
+    },
+    {
+      "track": "Noise Riser",
+      "group": "fx",
+      "part": "noise-riser-033",
+      "bar": 33,
+      "beat": 128,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Noise Riser",
+      "group": "fx",
+      "part": "noise-riser-065",
+      "bar": 65,
+      "beat": 256,
+      "beats": 31.999988553113553
+    },
+    {
+      "track": "Noise Riser",
+      "group": "fx",
+      "part": "noise-riser-093",
+      "bar": 93,
+      "beat": 368,
+      "beats": 16.000020292207807
+    },
+    {
+      "track": "Downlifter",
+      "group": "fx",
+      "part": "downlifter-057",
+      "bar": 57,
+      "beat": 224,
+      "beats": 15.999968260905774
+    },
+    {
+      "track": "Downlifter",
+      "group": "fx",
+      "part": "downlifter-089",
+      "bar": 89,
+      "beat": 352,
+      "beats": 16.000020292207807
+    },
+    {
+      "track": "Downlifter",
+      "group": "fx",
+      "part": "downlifter-113",
+      "bar": 113,
+      "beat": 448,
+      "beats": 16.000020292207807
+    },
+    {
+      "track": "Impact",
+      "group": "fx",
+      "part": "impact-017",
+      "bar": 17,
+      "beat": 64,
+      "beats": 12.000002341408589
+    },
+    {
+      "track": "Impact",
+      "group": "fx",
+      "part": "impact-041",
+      "bar": 41,
+      "beat": 160,
+      "beats": 12.000002341408589
+    },
+    {
+      "track": "Impact",
+      "group": "fx",
+      "part": "impact-073",
+      "bar": 73,
+      "beat": 288,
+      "beats": 12.000002341408617
+    },
+    {
+      "track": "Impact",
+      "group": "fx",
+      "part": "impact-097",
+      "bar": 97,
+      "beat": 384,
+      "beats": 12.000002341408617
+    },
+    {
+      "track": "Laser",
+      "group": "fx",
+      "part": "laser-048",
+      "bar": 48,
+      "beat": 188,
+      "beats": 3.999965919497157
+    },
+    {
+      "track": "Laser",
+      "group": "fx",
+      "part": "laser-056",
+      "bar": 56,
+      "beat": 220,
+      "beats": 4.000018210955716
+    },
+    {
+      "track": "Laser",
+      "group": "fx",
+      "part": "laser-080",
+      "bar": 80,
+      "beat": 316,
+      "beats": 3.9999659194971855
+    },
+    {
+      "track": "Laser",
+      "group": "fx",
+      "part": "laser-088",
+      "bar": 88,
+      "beat": 348,
+      "beats": 3.9999659194971855
+    },
+    {
+      "track": "Laser",
+      "group": "fx",
+      "part": "laser-104",
+      "bar": 104,
+      "beat": 412,
+      "beats": 4.000018210955716
+    },
+    {
+      "track": "Laser",
+      "group": "fx",
+      "part": "laser-112",
+      "bar": 112,
+      "beat": 444,
+      "beats": 4.000018210955716
+    }
+  ]
+}

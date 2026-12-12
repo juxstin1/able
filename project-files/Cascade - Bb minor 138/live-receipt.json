@@ -1,0 +1,107 @@
+{
+  "before": {
+    "tempo": 120,
+    "muted": [
+      "1-MIDI",
+      "2-MIDI",
+      "3-Audio",
+      "4-Audio"
+    ]
+  },
+  "tempo": 138,
+  "tracks": [
+    "CS Kick",
+    "CS Clap",
+    "CS Hats",
+    "CS Tops",
+    "CS Bass",
+    "CS Chords",
+    "CS Choir",
+    "CS Chops",
+    "CS Atmos",
+    "CS FX",
+    "CS Roll"
+  ],
+  "clips": 11,
+  "lastBeat": 304.00002263361637,
+  "playing": false,
+  "placed": [
+    {
+      "track": "Kick",
+      "part": "Kick",
+      "bar": 1,
+      "beat": 0,
+      "beats": 304.00002263361637
+    },
+    {
+      "track": "Clap",
+      "part": "Clap",
+      "bar": 1,
+      "beat": 0,
+      "beats": 304.00002263361637
+    },
+    {
+      "track": "Hats",
+      "part": "Hats",
+      "bar": 1,
+      "beat": 0,
+      "beats": 304.00002263361637
+    },
+    {
+      "track": "Tops",
+      "part": "Tops",
+      "bar": 1,
+      "beat": 0,
+      "beats": 304.00002263361637
+    },
+    {
+      "track": "Bass",
+      "part": "Bass",
+      "bar": 1,
+      "beat": 0,
+      "beats": 304.00002263361637
+    },
+    {
+      "track": "Chords",
+      "part": "Chords",
+      "bar": 1,
+      "beat": 0,
+      "beats": 304.00002263361637
+    },
+    {
+      "track": "Choir",
+      "part": "Choir",
+      "bar": 1,
+      "beat": 0,
+      "beats": 304.00002263361637
+    },
+    {
+      "track": "Chops",
+      "part": "Chops",
+      "bar": 1,
+      "beat": 0,
+      "beats": 304.00002263361637
+    },
+    {
+      "track": "Atmos",
+      "part": "Atmos",
+      "bar": 1,
+      "beat": 0,
+      "beats": 304.00002263361637
+    },
+    {
+      "track": "FX",
+      "part": "FX",
+      "bar": 1,
+      "beat": 0,
+      "beats": 304.00002263361637
+    },
+    {
+      "track": "Roll",
+      "part": "Roll",
+      "bar": 1,
+      "beat": 0,
+      "beats": 304.00002263361637
+    }
+  ]
+}
