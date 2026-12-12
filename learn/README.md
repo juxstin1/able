@@ -1,5 +1,21 @@
 # learn/ - what we've picked up from video, and why it doesn't rot
 
+## Composition study
+
+Before writing another EDM/UKG bassline or melody, read the
+[2026-12-02 composition study](edm-ukg-2026-12-02/README.md): source readings,
+worked theory exercises, corrections to overgeneralized genre advice, and the
+failed-melody review. Its techniques are studied, not audition-proven; this does
+not promote entries in `claims.yaml` or override Justin's verdicts.
+
+Artist follow-up: [FISHER, Fred again.. and Sammy Virji basslines](edm-ukg-2026-12-02/ARTIST-BASSLINES.md)
+compares musical roles, phrasing and articulation with timestamped sources and
+separates artist accounts from third-party reconstructions.
+
+Note-level follow-up: [melody websites and bass interactions](edm-ukg-2026-12-02/MELODY-WEBSITES.md)
+includes short sourced pitch/timing excerpts from Hooktheory and FISHER remake
+piano rolls, with a CSV for inspection and explicit transcription limits.
+
 `claims.yaml` is version-controlled. `out/learn/<videoId>/` (transcript, frames, meta) is not -
 it rebuilds in about ten seconds, so there is no reason to carry it in git.
 

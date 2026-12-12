@@ -1,0 +1,91 @@
+{
+  "retrieved_session_date": "2026-12-02",
+  "note": "Pitch classes only. Beat positions are relative to the transcribed section, not the full recording. No audio audition or original artist MIDI verification.",
+  "selected_theorytabs": [
+    {
+      "song": "Delilah (pull me out of this)",
+      "section": "Instrumental",
+      "source_url": "https://www.hooktheory.com/theorytab/view/fred-again/delilah-(pull-me-out-of-this)",
+      "revision": 1,
+      "modified": "2024-12-29T06:38:49.000Z",
+      "raw_file": "out\\learn\\theory-sites\\delilah-instrumental.json",
+      "sha256": "49553b88da02a6c8b11c4e285b6ed840580565eafb8cfa1ceabfc858275787e9",
+      "selected_events": 6,
+      "key": {
+        "beat": 1,
+        "scale": "major",
+        "tonic": "Bb"
+      },
+      "tempo": 134
+    },
+    {
+      "song": "Kammy (like i do)",
+      "section": "Chorus",
+      "source_url": "https://www.hooktheory.com/theorytab/view/fred-again/kammy-(like-i-do)",
+      "revision": 2,
+      "modified": "2024-12-29T06:06:51.000Z",
+      "raw_file": "out\\learn\\theory-sites\\kammy-chorus.json",
+      "sha256": "d10f6d2912b79c2f8b059e56ad16c8af5ee5cf1ae5f8daef0a94ed32d293dd29",
+      "selected_events": 6,
+      "key": {
+        "beat": 1,
+        "scale": "minor",
+        "tonic": "G"
+      },
+      "tempo": 132
+    },
+    {
+      "song": "ten",
+      "section": "Instrumental",
+      "source_url": "https://www.hooktheory.com/theorytab/view/fred-again/ten",
+      "revision": 1,
+      "modified": "2023-12-12T01:07:57.000Z",
+      "raw_file": "out\\learn\\theory-sites\\ten-instrumental.json",
+      "sha256": "456f56722e62c66ff8eaf11faa5ff615b4f7ad1578565c60a4b08ca2a1684bef",
+      "selected_events": 4,
+      "key": {
+        "beat": 1,
+        "scale": "minor",
+        "tonic": "B"
+      },
+      "tempo": 128
+    },
+    {
+      "song": "Winny",
+      "section": "Chorus",
+      "source_url": "https://www.hooktheory.com/theorytab/view/fred-again/winny",
+      "revision": 3,
+      "modified": "2025-11-28T23:50:17.000Z",
+      "raw_file": "out\\learn\\theory-sites\\winny-chorus.json",
+      "sha256": "fcee7eb861075c7d8967e766d7b7c49783648c0a313159429084b4c38089aff5",
+      "selected_events": 4,
+      "key": {
+        "beat": 1,
+        "scale": "minor",
+        "tonic": "C#"
+      },
+      "tempo": 140
+    },
+    {
+      "song": "leavemealone feat Baby Keem",
+      "section": "Chorus",
+      "source_url": "https://www.hooktheory.com/theorytab/view/fred-again/leavemealone-feat-baby-keem",
+      "revision": 1,
+      "modified": "2025-09-09T05:23:51.000Z",
+      "raw_file": "out\\learn\\theory-sites\\leavemealone-feat-baby-keem-chorus.json",
+      "sha256": "06999abe04049c6b165bbc68d4dea2e4ce2881e09a3d978b1988a803310920a2",
+      "selected_events": 4,
+      "key": {
+        "beat": 1,
+        "scale": "minor",
+        "tonic": "A"
+      },
+      "tempo": 174
+    }
+  ],
+  "fisher_images": [
+    "out/learn/theory-sites/fisher-bass.png",
+    "out/learn/theory-sites/fisher-lead.png"
+  ],
+  "row_count": 32
+}

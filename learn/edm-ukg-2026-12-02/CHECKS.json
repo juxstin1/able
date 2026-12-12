@@ -1,0 +1,76 @@
+{
+  "session_local_date": "2026-12-02",
+  "scope": "Symbolic/arithmetic and document consistency only; no audio audition or Live interaction.",
+  "checks": [
+    {
+      "check": "Cm9 spelling including bass",
+      "result": "pass"
+    },
+    {
+      "check": "Fm9 smooth and parallel spelling including bass",
+      "result": "pass"
+    },
+    {
+      "check": "smooth upper movement",
+      "result": "pass"
+    },
+    {
+      "check": "parallel upper movement",
+      "result": "pass"
+    },
+    {
+      "check": "one pitch changed in B",
+      "result": "pass"
+    },
+    {
+      "check": "constant displacement in C",
+      "result": "pass"
+    },
+    {
+      "check": "seed and variants fit four beats",
+      "result": "pass"
+    },
+    {
+      "check": "hocket MIDI notes do not overlap",
+      "result": "pass"
+    },
+    {
+      "check": "60:40 sixteenth swing delay",
+      "result": "pass"
+    },
+    {
+      "check": "frequency values in correction audit",
+      "result": "pass"
+    },
+    {
+      "check": "rejected score has 14 C-natural-minor notes",
+      "result": "pass"
+    },
+    {
+      "check": "source register has 18 distinct numbered readings",
+      "result": "pass"
+    },
+    {
+      "check": "relative document links resolve",
+      "result": "pass"
+    }
+  ],
+  "swing": {
+    "bpm": 130,
+    "quarter_ms": 461.53846153846155,
+    "sixteenth_pair_ms": 230.76923076923077,
+    "ratio": ".60:.40",
+    "second_onset_ms": 138.46153846153845,
+    "second_onset_delay_ms": 23.076923076923073
+  },
+  "midi_frequency_hz_A4_440": {
+    "26": 36.708,
+    "28": 41.203,
+    "29": 43.654,
+    "31": 48.999,
+    "36": 65.406,
+    "41": 87.307
+  },
+  "audition_status": "not_performed",
+  "user_acceptance": "not_established"
+}
