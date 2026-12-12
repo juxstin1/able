@@ -6,14 +6,15 @@ import { pitch, pushClip, readMidi, replaceArrangementClip, seed, tileNotes, typ
 import { padsFor } from "../kits.js";
 import { LEGACY_STYLES, STYLES } from "../styles.js";
 import * as P from "../patterns.js";
-import { PARTS, TONAL_PARTS, writePart, type Part } from "../phrase.js";
-import { parseKeyArg, pcName } from "../harmony.js";
+import { PARTS, TONAL_PARTS, checkPart, writePart, type Part } from "../phrase.js";
+import { parseChords, parseKeyArg, pcName } from "../harmony.js";
+import { assertLikeFits, findMelody, likeShape, loadMelodies } from "../melodies.js";
 import { ensureScenes, showArrangement } from "../song.js";
 import { nextFreeBar } from "../arrange.js";
 import { chooseHarmony } from "./harmony.js";
 import { parseArgs, num, str, oneOf, type Parsed } from "./args.js";
 import { resolveTrack } from "./refs.js";
-import type { Command } from "./types.js";
+import type { Command, Ctx } from "./types.js";
 
 const r4 = (x: number) => Math.round(x * 1e4) / 1e4;
 const round = (ns: Note[]) => ns.map((n) => ({ ...n, time: r4(n.time), duration: r4(n.duration) }));
@@ -61,11 +62,34 @@ function genLegacy(style: string, part: Part, p: Parsed, bars: number, sd: numbe
   };
 }
 
+/** gen --like <id>: a hook (or a bass, from a bass reference) in the shape of a melody-bank reference,
+ *  through lib/melodies.ts likeShape - its rhythm and contour, new pitches, >= 40% of its steps changed. */
+async function genLike(style: string, part: Part, p: Parsed, ctx: Ctx, id: string) {
+  if (p.flags.legacy) throw new Error("--like and --legacy are different writers; give one");
+  for (const f of ["kick", "mode", "interplay", "kit"]) if (p.flags[f] !== undefined) throw new Error(`--${f} does not apply with --like: the rhythm and shape come from the reference`);
+  const ref = findMelody(loadMelodies(), id);
+  assertLikeFits(ref, part);
+  const bars = wholeBars(p, ref.bars);
+  const sd = num(p, "seed", 7)!;
+  const h = await chooseHarmony(p, ctx, { tonal: true, hook: part === "hook", what: part });
+  if (!h.chords) throw new Error("--like needs --chords or --from-set: the shape is re-fitted to the chords, never to guessed ones");
+  const r = likeShape(ref, { key: h.key!, chords: h.chords, seed: sd, bars });
+  const report = p.flags.report ? checkPart(part, r.notes, { bars, chords: parseChords(r.chords), key: parseKeyArg(h.key!).key }) : undefined;
+  return {
+    style, part, key: r.key, chords: r.chords, harmony: "given", seed: sd,
+    like: { id: ref.id, artist: ref.artist, title: ref.title, section: ref.section, role: ref.role, difference: r.difference, attempts: r.attempts, contour: r.contour },
+    bars, beats: bars * 4, bpm: STYLES[style].bpm,
+    ...(h.root ? { root: h.root.trim() } : {}), ...(h.set ? { fromSet: { range: h.set.range, read: h.set.read } } : {}),
+    notes: round(r.notes), ...(report ? { report } : {}),
+  };
+}
+
 export const gen: Command = {
   summary: "generate notes JSON offline: a style part from the phrase engine, or a lib/patterns.ts function",
   usage: [
     `able gen <style> <${PARTS.join("|")}> [--bars 4] [--seed 7] [--key "E minor" | --from-set | --root F1] [--chords "Em9:2 Cmaj9:2"]`,
     `         [--kit "X.adg"] [--kick and2|classic|four] [--mode pocket|rolling|held] [--interplay overlap|hocket] [--report] [--legacy]`,
+    `       able gen <style> hook --like <id> (--key K --chords C | --from-set) [--seed 7] [--bars N] [--report]   (also bass, from a bass reference)`,
     `       able gen <${Object.keys(PATTERNS).join("|")}> '<json opts>'   (opts may carry "kit" and "seed")`,
   ].join("\n"),
   help: [
@@ -79,6 +103,10 @@ export const gen: Command = {
     "  --kick: ukg/house kick skeleton (the bass reads it). --mode: bass feel. --interplay: hook against the bass.",
     "  --report adds the offline checks (lib/phrase.ts checkPart). --legacy: the pre-phrase generators, for old loop",
     "  records (minor only, no hook).",
+    "  --like <id>: the rhythm and contour of a melody-bank reference (able melodies), re-pitched into the key over",
+    "  the chords, long notes on chord tones, at least 40% of its steps changed (never a transposed copy). hook takes",
+    "  hook/lead/vocal references, bass takes bass ones. Chords required. --bars defaults to the reference's length.",
+    "  Output then has like: {id, artist, title, section, role, difference, attempts, contour} instead of plan.",
     "  Output: {style, part, key, chords, harmony, seed, plan, bars, beats, bpm, kit?, root?, notes, report?} - pipe it",
     '  into `able notes`, e.g. able gen ukg bass --key "F minor" | able notes "UKG Bass" --bar auto --repeat 2',
   ].join("\n"),
@@ -90,6 +118,8 @@ export const gen: Command = {
     if (style) {
       if (!(PARTS as readonly string[]).includes(second)) throw new Error(`part must be one of ${PARTS.join(", ")}`);
       const part = second as Part;
+      const like = str(p, "like");
+      if (like !== undefined) return genLike(what, part, p, ctx, like);
       const bars = wholeBars(p, 4);
       const sd = num(p, "seed", 7)!; // loop.ts default
       const kit = str(p, "kit") ?? style.kit;

@@ -8,6 +8,7 @@ import { arrange } from "./arrange.js";
 import { harmony } from "./harmony.js";
 import { loop } from "./loop.js";
 import { audition } from "./audition.js";
+import { melodies } from "./melodies.js";
 import { verdict, liked } from "./taste.js";
 import { fire, play, stop, tempo, levels } from "./transport.js";
 import { find, tags } from "./find.js";
@@ -61,7 +62,7 @@ Numbers: paths and --slot are 0-based. fire / --scene / --bar are 1-based, as in
 
 const COMMANDS: Record<string, Command> = {
   status, track, params, find, tags, get, set, tune, "new-track": newTrack, load, notes, gen, clips, fire, play, stop, tempo, levels, batch: batchCmd, raw, clear: clearCmd, mute: muteCmd, log: logCmd,
-  arrange, verdict, liked, harmony, loop, audition,
+  arrange, verdict, liked, harmony, loop, audition, melodies,
   help: {
     summary: "this list; `able help <command>`; `able help paths`",
     usage: "able help [command|paths]",

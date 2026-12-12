@@ -1,0 +1,33 @@
+# Test fixture for test/melodies.test.ts - made up, not a transcription of any real song.
+id: fixture-f-house-chorus-chords
+artist: "Fixture Artist A"
+title: "Not A Real Song"
+section: chorus
+role: chords
+genre: [house]
+key: "D minor"
+bpm: 120
+bars: 2
+source:
+  kind: hooktheory
+  url: "https://example.invalid/hooktheory/fixture-f"
+  revision: "r2"
+  retrieved: 2026-12-12
+confidence: community-transcription
+notes:
+  - { st: 3, start: 0.5, len: 0.5 }
+  - { st: 7, start: 0.5, len: 0.5 }
+  - { st: 10, start: 0.5, len: 0.5 }
+  - { st: 14, start: 0.5, len: 0.5 }
+  - { st: 3, start: 2.5, len: 0.5 }
+  - { st: 7, start: 2.5, len: 0.5 }
+  - { st: 10, start: 2.5, len: 0.5 }
+  - { st: 14, start: 2.5, len: 0.5 }
+  - { st: 3, start: 4.5, len: 0.5 }
+  - { st: 7, start: 4.5, len: 0.5 }
+  - { st: 8, start: 4.5, len: 0.5 }
+  - { st: 12, start: 4.5, len: 0.5 }
+chords:
+  - { root_st: 0, quality: "m9", start: 0, len: 4 }
+  - { root_st: 8, quality: "maj7", start: 4, len: 4 }
+remarks: "test fixture, not a real song"

@@ -352,7 +352,7 @@ function seventhOf(c: Chord, scale: number[]): number | undefined {
   return undefined;
 }
 /** Chord tones plus the 7th and 9th the key allows - what a held melody note may be. */
-function allowedPcs(c: Chord, scale: number[]): Set<number> {
+export function allowedPcs(c: Chord, scale: number[]): Set<number> {
   const s = new Set(c.pcs);
   const sev = seventhOf(c, scale);
   if (sev !== undefined) s.add(mod12(c.root + sev));
@@ -362,7 +362,7 @@ function allowedPcs(c: Chord, scale: number[]): Set<number> {
 }
 /** The key's scale, with any chord tone outside it replacing the scale notes a semitone away (a borrowed
  *  major V in minor brings its leading tone with it). */
-function localScale(scale: number[], c: Chord): number[] {
+export function localScale(scale: number[], c: Chord): number[] {
   let s = [...scale];
   for (const pc of c.pcs)
     if (!s.includes(pc)) {
@@ -371,7 +371,7 @@ function localScale(scale: number[], c: Chord): number[] {
     }
   return s.sort((a, b) => a - b);
 }
-function stepFrom(p: number, steps: number, scale: number[]): number {
+export function stepFrom(p: number, steps: number, scale: number[]): number {
   let q = p;
   for (let k = 0; k < Math.abs(steps); k++) {
     do q += Math.sign(steps);

@@ -1,0 +1,31 @@
+# Test fixture for test/melodies.test.ts - made up, not a transcription of any real song.
+id: fixture-d-house-loop-bass
+artist: "Fixture Artist B"
+title: "Placeholder Groove"
+section: loop
+role: bass
+genre: [house, deep-house]
+key: "G minor"
+bpm: 122
+bars: 2
+source:
+  kind: midi
+  url: "https://example.invalid/midi/fixture-d.mid"
+  retrieved: 2026-12-12
+  sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+confidence: licensed-midi
+notes:
+  - { st: -12, start: 0.0, len: 0.75 }
+  - { st: -12, start: 1.0, len: 0.25 }
+  - { st: 0, start: 1.5, len: 0.25 }
+  - { st: -5, start: 2.0, len: 0.5 }
+  - { st: -2, start: 3.0, len: 0.5 }
+  - { st: -4, start: 4.0, len: 0.75 }
+  - { st: -4, start: 5.0, len: 0.25 }
+  - { st: 8, start: 5.5, len: 0.25 }
+  - { st: -9, start: 6.0, len: 0.5 }
+  - { st: -13, start: 7.5, len: 0.25 }
+chords:
+  - { root_st: 0, quality: "m7", start: 0, len: 4 }
+  - { root_st: 8, quality: "maj7", start: 4, len: 4 }
+remarks: "test fixture, not a real song"

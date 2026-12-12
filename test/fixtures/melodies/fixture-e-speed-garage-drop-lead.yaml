@@ -1,0 +1,23 @@
+# Test fixture for test/melodies.test.ts - made up, not a transcription of any real song. No chords on purpose.
+id: fixture-e-speed-garage-drop-lead
+artist: "Fixture Artist C"
+title: "Imaginary Topline"
+section: drop
+role: lead
+genre: [uk-garage, speed-garage]
+key: "Bb minor"
+bpm: 136
+bars: 1
+source:
+  kind: ear
+  retrieved: 2026-12-12
+confidence: ear
+notes:
+  - { st: 0, start: 0.5, len: 0.25 }
+  - { st: 0, start: 0.75, len: 0.25 }
+  - { st: 12, start: 1.0, len: 0.5 }
+  - { st: 10, start: 1.5, len: 0.5 }
+  - { st: 7, start: 2.5, len: 0.25 }
+  - { st: 8, start: 2.75, len: 0.25 }
+  - { st: 7, start: 3.0, len: 1.0 }
+remarks: "test fixture, not a real song"

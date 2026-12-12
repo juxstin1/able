@@ -32,6 +32,32 @@ Each file holds:
 - confidence;
 - notes as scale degree + octave + start beat + length, so every melody is key-independent.
 
+### Exact file format (the collector and the code both follow this)
+
+```yaml
+id: fred-again-delilah-chorus-hook        # = file name without .yaml; lowercase, dashes
+artist: "Fred again.."
+title: "Delilah (pull me out of this)"
+section: chorus                           # intro | verse | pre | chorus | drop | breakdown | outro | loop
+role: hook                                # hook | bass | chords | vocal | lead
+genre: [uk-garage, house]                 # free tags
+key: "Bb major"                           # parseKey() format (lib/harmony.ts)
+bpm: 135
+bars: 4                                   # length of this excerpt
+source:
+  kind: hooktheory                        # hooktheory | midi | piano-roll | ear
+  url: "https://..."
+  revision: "..."                         # tab revision id or page date, when there is one
+  retrieved: 2026-12-12
+  sha256: "..."                           # of the cached raw response under out/learn/melodies/
+confidence: community-transcription       # community-transcription | licensed-midi | visual-estimate | ear
+notes:                                    # key-independent: st = semitones above the key's tonic (negative ok)
+  - { st: 0, start: 0.5, len: 0.5 }       # start/len in beats from the excerpt start
+chords:                                   # optional, same convention
+  - { root_st: 0, quality: "m7", start: 0, len: 4 }
+remarks: "free text: what is notable, known transcription doubts"
+```
+
 ## Analysis (offline)
 
 Per melody:

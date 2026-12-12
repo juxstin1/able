@@ -1,0 +1,34 @@
+# Test fixture for test/melodies.test.ts - made up, not a transcription of any real song.
+# Stats hand-checked in the test: 5 pcs, repeats 4/9, span 7, all on 8ths, entry 0.5,
+# contour "==Udd==dd", 1-bar cell, 6 of 8 long notes on chord tones, 5 onsets per bar.
+id: fixture-a-ukg-chorus-hook
+artist: "Fixture Artist A"
+title: "Not A Real Song"
+section: chorus
+role: hook
+genre: [uk-garage]
+key: "F minor"
+bpm: 134
+bars: 2
+source:
+  kind: ear
+  url: "https://example.invalid/fixture-a"
+  revision: "fixture"
+  retrieved: 2026-12-12
+  sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+confidence: ear
+notes:
+  - { st: 7, start: 0.5, len: 0.5 }
+  - { st: 7, start: 1.0, len: 0.5 }
+  - { st: 7, start: 1.5, len: 0.25 }
+  - { st: 10, start: 2.0, len: 0.5 }
+  - { st: 8, start: 2.5, len: 1.0 }
+  - { st: 7, start: 4.5, len: 0.5 }
+  - { st: 7, start: 5.0, len: 0.5 }
+  - { st: 7, start: 5.5, len: 0.25 }
+  - { st: 5, start: 6.0, len: 0.5 }
+  - { st: 3, start: 6.5, len: 1.5 }
+chords:
+  - { root_st: 0, quality: "m7", start: 0, len: 4 }
+  - { root_st: 8, quality: "maj7", start: 4, len: 4 }
+remarks: "test fixture, not a real song"

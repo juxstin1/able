@@ -1,0 +1,40 @@
+# Test fixture for test/melodies.test.ts - made up, not a transcription of any real song.
+id: fixture-b-house-drop-hook
+artist: "Fixture Artist B"
+title: "Placeholder Groove"
+section: drop
+role: hook
+genre: [house]
+key: "A minor"
+bpm: 124
+bars: 4
+source:
+  kind: hooktheory
+  url: "https://example.invalid/hooktheory/fixture-b"
+  revision: "r1"
+  retrieved: 2026-12-12
+  sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+confidence: community-transcription
+notes:
+  - { st: 12, start: 0.5, len: 0.5 }
+  - { st: 12, start: 1.5, len: 0.5 }
+  - { st: 10, start: 2.0, len: 0.25 }
+  - { st: 12, start: 2.5, len: 1.0 }
+  - { st: 12, start: 4.5, len: 0.5 }
+  - { st: 12, start: 5.5, len: 0.5 }
+  - { st: 15, start: 6.0, len: 0.25 }
+  - { st: 14, start: 6.5, len: 1.0 }
+  - { st: 7, start: 8.5, len: 0.5 }
+  - { st: 7, start: 9.5, len: 0.5 }
+  - { st: 10, start: 10.0, len: 0.25 }
+  - { st: 7, start: 10.5, len: 1.0 }
+  - { st: 5, start: 12.5, len: 0.5 }
+  - { st: 5, start: 13.5, len: 0.5 }
+  - { st: 3, start: 14.0, len: 0.25 }
+  - { st: 2, start: 14.5, len: 1.5 }
+chords:
+  - { root_st: 0, quality: "m7", start: 0, len: 4 }
+  - { root_st: 8, quality: "maj7", start: 4, len: 4 }
+  - { root_st: 3, quality: "", start: 8, len: 4 }
+  - { root_st: 10, quality: "", start: 12, len: 4 }
+remarks: "test fixture, not a real song"
