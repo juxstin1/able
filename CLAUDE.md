@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # Able
 
 Chat-driven track building in Ableton Live 12.4.5 Suite. Claude talks to Live through
-`ableton-js` (a Remote Script inside Live + a Node client). No MCP, no CLI framework, no tests,
+`ableton-js` (a Remote Script inside Live + a Node client). No MCP, no CLI framework,
 no build step - every script in `scripts/` is a standalone `tsx` entry point with its usage in a
 header comment. Read that header before running one.
 
@@ -43,7 +43,12 @@ Offline check of the path grammar and batching: `node_modules/.bin/tsx scripts/t
 
 - Run anything: `node_modules/.bin/tsx scripts/<name>.ts`
   (`pnpm exec tsx` does not resolve from Git Bash on this machine; the direct bin path does).
-- Typecheck: `node_modules/.bin/tsc --noEmit` - the only check that exists.
+- Typecheck: `node_modules/.bin/tsc --noEmit` (covers `lib`, `scripts` and `test`).
+- Tests: `pnpm test` (Node's built-in runner through tsx, `test/*.test.ts`, a few seconds, no Live
+  needed). Anything that writes under the repo (out/, graph/, kits cache) runs in a throwaway copy of
+  `lib/` from `test/helpers/sandbox.ts`, and Live is the in-memory `test/helpers/fake-live.ts`, so the
+  suite never touches the real caches, taste data, Ableton install or a running daemon. The daemon
+  tests start real `bin/able` + daemon processes inside those copies and stop them afterwards.
 - Is the bridge alive: `node_modules/.bin/tsx scripts/live-tracks.ts` (tempo, tracks, devices).
 - Setup: `pnpm install`, copy `node_modules/ableton-js/midi-script` into
   `Documents/Ableton/User Library/Remote Scripts/AbletonJS`, enable **AbletonJS** as a Control

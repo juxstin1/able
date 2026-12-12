@@ -84,6 +84,11 @@ export interface FillOpts {
 // Ramp velocity across n hits without ever leaving MIDI range - i/(n-1) in [0,1] scaled into [lo,hi].
 const ramp = (i: number, n: number, lo: number, hi: number) => Math.round(lo + (n > 1 ? (i / (n - 1)) * (hi - lo) : 0));
 
+// The groove is already humanised when the fill cuts it, so a hit ON the fill's first beat can sit a few ms
+// early and slip under a plain `time < start` - a doubled hat or a stray clap on the fill's first note,
+// depending on the seed. Cut a little early instead; the nearest real groove hit before it is a 16th away.
+const CUT = 0.02;
+
 // Full felt groove (kick + snare/clap + hats together), not just the one element being tested -
 // a hat fill judged against hats alone has no pulse to swing against, same for a drum fill without
 // hats on top. Both fill functions lock this as their context and only vary the fill itself.
@@ -98,7 +103,7 @@ export function hatFill(o: FillOpts = {}): Note[] {
   const preFillEnd = 4 - fillBeats;
   const context = groove(bars - 1, swingAmt, D);
   const lastBarGroove = groove(1, swingAmt, D).map((n) => ({ ...n, time: n.time + lastBar }));
-  const preFill = lastBarGroove.filter((n) => n.time < lastBar + preFillEnd || n.pitch !== D.chat);
+  const preFill = lastBarGroove.filter((n) => n.time < lastBar + preFillEnd - CUT || n.pitch !== D.chat);
   const t0 = lastBar + preFillEnd;
   const fill: Note[] = [];
   if (style === "roll32") {
@@ -141,7 +146,7 @@ export function drumFill(o: DrumFillOpts = {}): Note[] {
   const preFillEnd = 4 - fillBeats;
   const context = groove(bars - 1, swingAmt, D);
   const preFill = groove(1, swingAmt, D)
-    .filter((n) => n.time < preFillEnd)
+    .filter((n) => n.time < preFillEnd - CUT)
     .map((n) => ({ ...n, time: n.time + lastBar }));
   const t0 = lastBar + preFillEnd;
   const fill: Note[] = [];
