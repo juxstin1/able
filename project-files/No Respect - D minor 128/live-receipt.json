@@ -1,0 +1,685 @@
+{
+  "before": {
+    "tempo": 140,
+    "muted": [
+      "1-STCR2_SG2_137_Toploop_Klub",
+      "2-STCR2_SG2_140_FX_Ambience_Bumpa_D#m",
+      "3-Audio",
+      "4-Audio",
+      "5-STCR2_SG2_FX_GunShots_Lessons",
+      "6-STCR2_SG2_135_FX_Ambience_Lessons_Emin",
+      "7-Audio",
+      "8-Audio",
+      "9-TSP_UKB_135_songstarter_sick_intro_phrygian_E",
+      "10-TSP_UKB_135_songstarter_sick_intro_phrygian_E",
+      "11-Audio"
+    ]
+  },
+  "tempo": 128,
+  "tracks": [
+    "NR Vocal",
+    "NR Lead",
+    "NR Kick",
+    "NR Clap",
+    "NR Hat",
+    "NR Top Klub",
+    "NR Top Respect",
+    "NR Bass",
+    "NR Chords",
+    "NR Pad",
+    "NR Amb Bumpa",
+    "NR Amb Lessons",
+    "NR Fragments",
+    "NR Starter",
+    "NR FX"
+  ],
+  "clips": 92,
+  "lastBeat": 328,
+  "playing": false,
+  "placed": [
+    {
+      "track": "Vocal",
+      "part": "vocal",
+      "bar": 17,
+      "beat": 64,
+      "beats": 239.87199987512486
+    },
+    {
+      "track": "Lead",
+      "part": "lead",
+      "bar": 9,
+      "beat": 32,
+      "beats": 32
+    },
+    {
+      "track": "Lead",
+      "part": "lead",
+      "bar": 35,
+      "beat": 136,
+      "beats": 32
+    },
+    {
+      "track": "Lead",
+      "part": "lead",
+      "bar": 43,
+      "beat": 168,
+      "beats": 32
+    },
+    {
+      "track": "Lead",
+      "part": "lead",
+      "bar": 51,
+      "beat": 200,
+      "beats": 32
+    },
+    {
+      "track": "Lead",
+      "part": "lead",
+      "bar": 67,
+      "beat": 264,
+      "beats": 32
+    },
+    {
+      "track": "Lead",
+      "part": "lead",
+      "bar": 75,
+      "beat": 296,
+      "beats": 32
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 17,
+      "beat": 64,
+      "beats": 16
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 21,
+      "beat": 80,
+      "beats": 16
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 25,
+      "beat": 96,
+      "beats": 16
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 29,
+      "beat": 112,
+      "beats": 16
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 35,
+      "beat": 136,
+      "beats": 16
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 39,
+      "beat": 152,
+      "beats": 16
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 43,
+      "beat": 168,
+      "beats": 16
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 47,
+      "beat": 184,
+      "beats": 16
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 59,
+      "beat": 232,
+      "beats": 16
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 63,
+      "beat": 248,
+      "beats": 16
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 67,
+      "beat": 264,
+      "beats": 16
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 71,
+      "beat": 280,
+      "beats": 16
+    },
+    {
+      "track": "Kick",
+      "part": "kick",
+      "bar": 75,
+      "beat": 296,
+      "beats": 16
+    },
+    {
+      "track": "Clap",
+      "part": "clap",
+      "bar": 25,
+      "beat": 96,
+      "beats": 16
+    },
+    {
+      "track": "Clap",
+      "part": "clap",
+      "bar": 29,
+      "beat": 112,
+      "beats": 16
+    },
+    {
+      "track": "Clap",
+      "part": "clap",
+      "bar": 35,
+      "beat": 136,
+      "beats": 16
+    },
+    {
+      "track": "Clap",
+      "part": "clap",
+      "bar": 39,
+      "beat": 152,
+      "beats": 16
+    },
+    {
+      "track": "Clap",
+      "part": "clap",
+      "bar": 43,
+      "beat": 168,
+      "beats": 16
+    },
+    {
+      "track": "Clap",
+      "part": "clap",
+      "bar": 47,
+      "beat": 184,
+      "beats": 16
+    },
+    {
+      "track": "Clap",
+      "part": "clap",
+      "bar": 59,
+      "beat": 232,
+      "beats": 16
+    },
+    {
+      "track": "Clap",
+      "part": "clap",
+      "bar": 63,
+      "beat": 248,
+      "beats": 16
+    },
+    {
+      "track": "Clap",
+      "part": "clap",
+      "bar": 67,
+      "beat": 264,
+      "beats": 16
+    },
+    {
+      "track": "Clap",
+      "part": "clap",
+      "bar": 71,
+      "beat": 280,
+      "beats": 16
+    },
+    {
+      "track": "Hat",
+      "part": "hat",
+      "bar": 17,
+      "beat": 64,
+      "beats": 16
+    },
+    {
+      "track": "Hat",
+      "part": "hat",
+      "bar": 21,
+      "beat": 80,
+      "beats": 16
+    },
+    {
+      "track": "Hat",
+      "part": "hat",
+      "bar": 25,
+      "beat": 96,
+      "beats": 16
+    },
+    {
+      "track": "Hat",
+      "part": "hat",
+      "bar": 29,
+      "beat": 112,
+      "beats": 16
+    },
+    {
+      "track": "Hat",
+      "part": "hat",
+      "bar": 35,
+      "beat": 136,
+      "beats": 16
+    },
+    {
+      "track": "Hat",
+      "part": "hat",
+      "bar": 39,
+      "beat": 152,
+      "beats": 16
+    },
+    {
+      "track": "Hat",
+      "part": "hat",
+      "bar": 43,
+      "beat": 168,
+      "beats": 16
+    },
+    {
+      "track": "Hat",
+      "part": "hat",
+      "bar": 47,
+      "beat": 184,
+      "beats": 16
+    },
+    {
+      "track": "Hat",
+      "part": "hat",
+      "bar": 59,
+      "beat": 232,
+      "beats": 16
+    },
+    {
+      "track": "Hat",
+      "part": "hat",
+      "bar": 63,
+      "beat": 248,
+      "beats": 16
+    },
+    {
+      "track": "Hat",
+      "part": "hat",
+      "bar": 67,
+      "beat": 264,
+      "beats": 16
+    },
+    {
+      "track": "Hat",
+      "part": "hat",
+      "bar": 71,
+      "beat": 280,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 9,
+      "beat": 32,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 13,
+      "beat": 48,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 17,
+      "beat": 64,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 21,
+      "beat": 80,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 25,
+      "beat": 96,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 29,
+      "beat": 112,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 35,
+      "beat": 136,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 39,
+      "beat": 152,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 43,
+      "beat": 168,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 47,
+      "beat": 184,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 59,
+      "beat": 232,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 63,
+      "beat": 248,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 67,
+      "beat": 264,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 71,
+      "beat": 280,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 75,
+      "beat": 296,
+      "beats": 16
+    },
+    {
+      "track": "Top Klub",
+      "part": "top_klub",
+      "bar": 79,
+      "beat": 312,
+      "beats": 16
+    },
+    {
+      "track": "Top Respect",
+      "part": "top_respect",
+      "bar": 35,
+      "beat": 136,
+      "beats": 16
+    },
+    {
+      "track": "Top Respect",
+      "part": "top_respect",
+      "bar": 39,
+      "beat": 152,
+      "beats": 16
+    },
+    {
+      "track": "Top Respect",
+      "part": "top_respect",
+      "bar": 43,
+      "beat": 168,
+      "beats": 16
+    },
+    {
+      "track": "Top Respect",
+      "part": "top_respect",
+      "bar": 47,
+      "beat": 184,
+      "beats": 16
+    },
+    {
+      "track": "Top Respect",
+      "part": "top_respect",
+      "bar": 67,
+      "beat": 264,
+      "beats": 16
+    },
+    {
+      "track": "Top Respect",
+      "part": "top_respect",
+      "bar": 71,
+      "beat": 280,
+      "beats": 16
+    },
+    {
+      "track": "Bass",
+      "part": "bass_evolver",
+      "bar": 25,
+      "beat": 96,
+      "beats": 32
+    },
+    {
+      "track": "Bass",
+      "part": "bass_guns",
+      "bar": 35,
+      "beat": 136,
+      "beats": 16
+    },
+    {
+      "track": "Bass",
+      "part": "bass_guns",
+      "bar": 39,
+      "beat": 152,
+      "beats": 16
+    },
+    {
+      "track": "Bass",
+      "part": "bass_hide",
+      "bar": 43,
+      "beat": 168,
+      "beats": 16
+    },
+    {
+      "track": "Bass",
+      "part": "bass_hide",
+      "bar": 47,
+      "beat": 184,
+      "beats": 16
+    },
+    {
+      "track": "Bass",
+      "part": "bass_bumpa",
+      "bar": 59,
+      "beat": 232,
+      "beats": 32
+    },
+    {
+      "track": "Bass",
+      "part": "bass_evolver",
+      "bar": 67,
+      "beat": 264,
+      "beats": 32
+    },
+    {
+      "track": "Chords",
+      "part": "chords",
+      "bar": 17,
+      "beat": 64,
+      "beats": 64
+    },
+    {
+      "track": "Pad",
+      "part": "pad",
+      "bar": 51,
+      "beat": 200,
+      "beats": 32
+    },
+    {
+      "track": "Pad",
+      "part": "pad",
+      "bar": 75,
+      "beat": 296,
+      "beats": 32
+    },
+    {
+      "track": "Amb Bumpa",
+      "part": "amb_bumpa",
+      "bar": 1,
+      "beat": 0,
+      "beats": 32
+    },
+    {
+      "track": "Amb Bumpa",
+      "part": "amb_bumpa",
+      "bar": 9,
+      "beat": 32,
+      "beats": 32
+    },
+    {
+      "track": "Amb Bumpa",
+      "part": "amb_bumpa",
+      "bar": 17,
+      "beat": 64,
+      "beats": 32
+    },
+    {
+      "track": "Amb Bumpa",
+      "part": "amb_bumpa",
+      "bar": 25,
+      "beat": 96,
+      "beats": 32
+    },
+    {
+      "track": "Amb Lessons",
+      "part": "amb_lessons",
+      "bar": 1,
+      "beat": 0,
+      "beats": 32
+    },
+    {
+      "track": "Amb Lessons",
+      "part": "amb_lessons",
+      "bar": 75,
+      "beat": 296,
+      "beats": 32
+    },
+    {
+      "track": "Fragments",
+      "part": "fragments",
+      "bar": 51,
+      "beat": 200,
+      "beats": 32
+    },
+    {
+      "track": "Fragments",
+      "part": "fragments",
+      "bar": 75,
+      "beat": 296,
+      "beats": 32
+    },
+    {
+      "track": "Starter",
+      "part": "starter",
+      "bar": 1,
+      "beat": 0,
+      "beats": 32
+    },
+    {
+      "track": "FX",
+      "part": "clap_fill",
+      "bar": 8,
+      "beat": 30,
+      "beats": 2.0000119671994696
+    },
+    {
+      "track": "FX",
+      "part": "clap_fill",
+      "bar": 16,
+      "beat": 62,
+      "beats": 2.0000119671994696
+    },
+    {
+      "track": "FX",
+      "part": "clap_fill",
+      "bar": 58,
+      "beat": 230,
+      "beats": 2.0000119671994696
+    },
+    {
+      "track": "FX",
+      "part": "gunshots",
+      "bar": 16,
+      "beat": 60,
+      "beats": 3.7925925636863127
+    },
+    {
+      "track": "FX",
+      "part": "gunshots",
+      "bar": 34,
+      "beat": 132,
+      "beats": 3.792592563686327
+    },
+    {
+      "track": "FX",
+      "part": "gunshots",
+      "bar": 58,
+      "beat": 228,
+      "beats": 3.792592563686327
+    },
+    {
+      "track": "FX",
+      "part": "fill_beams",
+      "bar": 34,
+      "beat": 134,
+      "beats": 2.0000119671994696
+    },
+    {
+      "track": "FX",
+      "part": "fill_beams",
+      "bar": 50,
+      "beat": 198,
+      "beats": 2.0000119671994696
+    },
+    {
+      "track": "FX",
+      "part": "fill_beams",
+      "bar": 74,
+      "beat": 294,
+      "beats": 2.000011967199441
+    }
+  ]
+}
