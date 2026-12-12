@@ -193,3 +193,11 @@ chains:
       - ref: reverb
         slot: space
     verdicts: []
+  - id: low-velocity-held-g-manual-arp-rate-into-serum-2-patch-not-configured-017
+    context: Low velocity held G, manual arp rate into Serum 2; patch not configured
+    nodes:
+      - ref: arpeggiator
+        slot: source
+      - ref: serum2
+        slot: source
+    verdicts: []
