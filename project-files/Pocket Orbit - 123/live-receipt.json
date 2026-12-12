@@ -1,0 +1,39 @@
+{
+  "bpm": 122.99968719482422,
+  "startBar": 1,
+  "endBar": 9,
+  "tracks": [
+    {
+      "trackId": "live_2231024104",
+      "track": "ORBIT - Broken Drums",
+      "notes": 104,
+      "start": 0,
+      "end": 32,
+      "devices": [
+        "909 Core Kit"
+      ]
+    },
+    {
+      "trackId": "live_1568489272",
+      "track": "ORBIT - Sub Answers",
+      "notes": 22,
+      "start": 0,
+      "end": 32,
+      "devices": [
+        "Operator"
+      ]
+    },
+    {
+      "trackId": "live_1676292960",
+      "track": "ORBIT - Glass Hook",
+      "notes": 45,
+      "start": 0,
+      "end": 32,
+      "devices": [
+        "Operator"
+      ]
+    }
+  ],
+  "playing": false,
+  "verification": "MIDI notes and devices read back; no playback test"
+}
