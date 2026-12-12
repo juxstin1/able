@@ -1,0 +1,27 @@
+{
+  "device": "Saturator",
+  "class": "Saturator",
+  "count": 19,
+  "source": "project-files/Untitled5 Study/device-parameters.json (U5 Bass: Saturator)",
+  "params": [
+    {"name":"Device On","min":0,"max":1,"quantized":true,"items":["Off","On"]},
+    {"name":"Drive","min":0,"max":1,"quantized":false},
+    {"name":"Pre Dc Filter","min":0,"max":1,"quantized":true,"items":["Off","On"]},
+    {"name":"Type","min":0,"max":7,"quantized":true,"items":["Analog Clip","Soft Sine","Bass Shaper","Medium Curve","Hard Curve","Sinoid Fold","Digital Clip","Waveshaper"]},
+    {"name":"Color On","min":0,"max":1,"quantized":true,"items":["Off","On"]},
+    {"name":"Color Amt Low","min":0,"max":1,"quantized":false},
+    {"name":"Color Freq","min":0,"max":1,"quantized":false},
+    {"name":"Color Width","min":0,"max":1,"quantized":false},
+    {"name":"Color Amt Hi","min":0,"max":1,"quantized":false},
+    {"name":"Post Clip Mode","min":0,"max":2,"quantized":true,"items":["No Clip","Soft Clip","Hard Clip"]},
+    {"name":"Output","min":0,"max":1,"quantized":false},
+    {"name":"Dry/Wet","min":0,"max":1,"quantized":false},
+    {"name":"Threshold","min":0,"max":1,"quantized":false},
+    {"name":"WS Drive","min":0,"max":1,"quantized":false},
+    {"name":"WS Linearity","min":0,"max":1,"quantized":false},
+    {"name":"WS Curve","min":0,"max":1,"quantized":false},
+    {"name":"WS Damp","min":0,"max":1,"quantized":false},
+    {"name":"WS Period","min":0,"max":1,"quantized":false},
+    {"name":"WS Depth","min":0,"max":1,"quantized":false}
+  ]
+}

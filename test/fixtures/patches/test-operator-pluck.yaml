@@ -1,0 +1,18 @@
+id: test-operator-pluck
+name: "Test Operator pluck"
+device: Operator
+role: pluck
+artists: []
+genre: [house]
+params:
+  "Osc-A Wave": "Saw 8"
+  "Filter Res": "20%"
+  "Ae Decay": 0.3
+  "Filter Freq": "1.20 kHz"
+play:
+  part: hook
+sources: [test-claim-5]
+confidence: frame-read
+names_checked: false
+untested: true
+remarks: "test fixture"

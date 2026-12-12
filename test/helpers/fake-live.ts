@@ -13,17 +13,24 @@ interface Lom {
 
 export class FakeParam implements Lom {
   raw: { id: string; name: string; value: number; is_quantized: boolean };
-  constructor(name: string, value: number, public min: number, public max: number, opts: { quantized?: boolean; disabled?: boolean } = {}) {
-    this.raw = { id: nid("p"), name, value, is_quantized: !!opts.quantized };
+  /** Quantized params: their value_items. `display`: Live's str_for_value for this param; without it the
+   *  param answers str_for_value like a Remote Script that does not expose it. */
+  constructor(name: string, value: number, public min: number, public max: number, opts: { quantized?: boolean; disabled?: boolean; items?: string[]; display?: (v: number) => string } = {}) {
+    this.raw = { id: nid("p"), name, value, is_quantized: !!opts.quantized || !!opts.items };
     this.disabled = !!opts.disabled;
+    this.items = opts.items ?? [];
+    if (opts.display) this.str_for_value = opts.display;
   }
   disabled: boolean;
+  items: string[];
+  str_for_value?: (v: number) => string;
   get value() {
     return this.raw.value;
   }
   lom(prop: string) {
     if (prop === "min") return this.min;
     if (prop === "max") return this.max;
+    if (prop === "value_items") return [...this.items];
     return (this.raw as any)[prop];
   }
   lomSet(prop: string, value: unknown) {
@@ -335,6 +342,13 @@ export class FakeLive {
       if (!o.lomSet) throw new Error(`${op.ns} is read-only here`);
       o.lomSet(op.args.prop, op.args.value);
       return null;
+    }
+    // A Live API method through the Remote Script's generic fallback (list args are spread), worded as
+    // the script words a miss. Only str_for_value is modelled.
+    if (op.name === "str_for_value") {
+      const fn = (o as any).str_for_value;
+      if (typeof fn !== "function") throw new Error(`Function call failed: ${op.name} doesn't exist or isn't callable`);
+      return fn(...(Array.isArray(op.args) ? op.args : []));
     }
     throw new Error(`fake: unsupported ${op.ns}.${op.name}`);
   }

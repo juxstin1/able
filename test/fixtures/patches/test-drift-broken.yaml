@@ -1,0 +1,17 @@
+id: test-drift-broken                  # two bad values: neither, nor anything else, may be set
+name: "Test all-or-nothing"
+device: Drift
+role: bass
+artists: []
+genre: []
+params:
+  "LP Reso": "50%"
+  "Osc 1 Shape": "Sawtooth"
+  "LP Freq": "50 kHz"
+play:
+  part: bass
+sources: [test-claim-4]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: "test fixture"

@@ -1,0 +1,22 @@
+id: test-drift-bass                    # every value form once, plus an fx step
+name: "Test rolling bass"
+device: Drift
+role: bass
+artists: [Test Artist]
+genre: [tech-house]
+params:
+  "Osc 1 Shape": "Saw"                 # item
+  "LP Freq": "320 Hz"                  # display string
+  "LP Reso": "30%"                     # NN% of min..max
+  "Glide Time": 0.12                   # raw number
+fx:
+  - { device: saturator, params: { "Drive": "6.0 dB" } }
+play:
+  register: "F1-F2"
+  pattern: "rolling 16ths"
+  part: bass
+sources: [test-claim-1]
+confidence: reconstruction
+names_checked: false                   # flipped by able patches --check-live
+untested: true
+remarks: "test fixture"

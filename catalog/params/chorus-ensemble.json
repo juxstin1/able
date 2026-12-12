@@ -1,0 +1,24 @@
+{
+  "device": "Chorus-Ensemble",
+  "class": "Chorus2",
+  "count": 16,
+  "source": "project-files/Untitled5 Study/device-parameters.json (U5 Riff: Chorus-Ensemble)",
+  "params": [
+    {"name":"Device On","min":0,"max":1,"quantized":true,"items":["Off","On"]},
+    {"name":"Mode","min":0,"max":2,"quantized":true,"items":["Chorus","Ensemble","Vibrato"]},
+    {"name":"Shape","min":0,"max":1,"quantized":false},
+    {"name":"Rate","min":0,"max":1,"quantized":false},
+    {"name":"Amount","min":0,"max":1,"quantized":false},
+    {"name":"Feedback","min":0,"max":1,"quantized":false},
+    {"name":"FB Invert","min":0,"max":1,"quantized":true,"items":["Off","On"]},
+    {"name":"Offset","min":0,"max":1,"quantized":false},
+    {"name":"Delay Time","min":0,"max":5,"quantized":true,"items":["Auto","7 ms","10 ms","20 ms","35 ms","50 ms"]},
+    {"name":"Delay Taps","min":0,"max":1,"quantized":true,"items":["1","2"]},
+    {"name":"HP On","min":0,"max":1,"quantized":true,"items":["Off","On"]},
+    {"name":"HP Freq","min":0,"max":1,"quantized":false},
+    {"name":"Width","min":0,"max":1,"quantized":false},
+    {"name":"Warmth","min":0,"max":1,"quantized":false},
+    {"name":"Output","min":0,"max":1,"quantized":false},
+    {"name":"Dry/Wet","min":0,"max":1,"quantized":false}
+  ]
+}

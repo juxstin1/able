@@ -1,0 +1,16 @@
+id: test-operator-typo
+name: "Test Operator typo"
+device: Operator
+role: lead
+artists: []
+genre: []
+params:
+  "Filtr Freq": "800 Hz"
+  "Osc-A Wave": "Saw 8"
+play:
+  part: hook
+sources: [test-claim-6]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: "test fixture"

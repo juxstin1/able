@@ -26,6 +26,8 @@ import type { Command } from "./types.js";
 //   (repo-relative, forward slashes; an absolute path is accepted too)
 // Variant B of that receipt is the verdict subject part:ukg-bass-2026-12-12-1/B-s8. Extra fields on the
 // receipt or a variant are kept as written, so whatever rebuilds a keep exactly can live there.
+// A --vary patch receipt's variants also carry "patch": "<recipe id>" and "track": "Audition B <id>";
+// such a variant resolves to sound:<recipe id> instead (same notes on every variant: the sound was judged).
 
 export const AUDITIONS_DIR = path.join(OUT, "auditions");
 export const LATEST_AUDITION = path.join(AUDITIONS_DIR, "latest.json");
@@ -93,11 +95,12 @@ export function latestAudition(): { file: string; receipt: AuditionReceipt } {
   return { file, receipt };
 }
 
-/** Verdict subject for one variant: part:<id>/<letter>-s<seed>. */
+/** Verdict subject for one variant: part:<id>/<letter>-s<seed>, or sound:<patch-id> for a --vary patch variant (the notes were the same on every one; the sound is what was judged). */
 export function variantSubject(receipt: AuditionReceipt, letter: string): string {
   const L = letter.toUpperCase();
   const v = receipt.variants.find((x) => String(x.letter).toUpperCase() === L);
   if (!v) throw new Error(`audition ${receipt.id} has no variant ${L} (it has ${receipt.variants.map((x) => x.letter).join(", ")})`);
+  if (typeof v.patch === "string" && v.patch.trim()) return `sound:${v.patch.trim()}`;
   if (!Number.isFinite(v.seed)) throw new Error(`audition ${receipt.id} variant ${L} has no seed`);
   return `part:${receipt.id}/${L}-s${v.seed}`;
 }
@@ -113,6 +116,7 @@ export const verdict: Command = {
     "  subject   kind:id as given - sound:operator-pulse, loop:ukg-7, part:trap-7/hats, chain:...",
     "            A bare letter is a variant of the latest audition (out/auditions/latest.json):",
     "            B -> part:<audition id>/B-s<seed>, context defaults to \"<style> <part>\".",
+    "            A --vary patch variant is the sound, not the part: B -> sound:<patch id>.",
     "  words     his words, verbatim; unquoted words after the verdict are joined.",
     "  Appends one row to graph/verdicts.yaml through lib/taste.ts; never edits an earlier row.",
     "  Output: {subject, verdict, note, date, context, tag} (+ audition: the receipt, for a letter).",

@@ -1,0 +1,15 @@
+id: test-drift-keys
+name: "Test keys"
+device: Drift
+role: keys
+artists: []
+genre: [house]
+params:
+  "Osc 1 Shape": "Square"
+play:
+  part: keys
+sources: [test-claim-3]
+confidence: transcript
+names_checked: false
+untested: true
+remarks: "test fixture"

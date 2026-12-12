@@ -1,0 +1,16 @@
+id: test-drift-sub
+name: "Test sub"
+device: Drift
+role: sub
+artists: []
+genre: [ukg]
+params:
+  "Osc 1 Shape": "Sine"
+  "LP Reso": "0%"
+play:
+  part: bass
+sources: [test-claim-2]
+confidence: transcript
+names_checked: false
+untested: true
+remarks: "test fixture"

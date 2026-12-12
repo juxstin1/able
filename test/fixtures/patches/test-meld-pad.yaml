@@ -1,0 +1,15 @@
+id: test-meld-pad
+name: "Test Meld pad"
+device: Meld
+role: pad
+artists: []
+genre: [ambient]
+params:
+  "Osc A Type": "Basic Shapes"
+play:
+  part: keysCalm
+sources: [test-claim-7]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: "test fixture"

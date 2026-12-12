@@ -1,0 +1,20 @@
+{
+  "device": "Utility",
+  "class": "StereoGain",
+  "count": 12,
+  "source": "project-files/Sound Bed - B minor/device-parameters-before.json (BED - Round Bass: Utility)",
+  "params": [
+    {"name":"Device On","min":0,"max":1,"quantized":true,"items":["Off","On"]},
+    {"name":"Left Inv","min":0,"max":1,"quantized":true,"items":["Off","On"]},
+    {"name":"Right Inv","min":0,"max":1,"quantized":true,"items":["Off","On"]},
+    {"name":"Channel Mode","min":0,"max":3,"quantized":true,"items":["Left","Stereo","Right","Swap"]},
+    {"name":"Stereo Width","min":0,"max":2,"quantized":false},
+    {"name":"Mono","min":0,"max":1,"quantized":true,"items":["Off","On"]},
+    {"name":"Bass Mono","min":0,"max":1,"quantized":true,"items":["Off","On"]},
+    {"name":"Bass Freq","min":0,"max":1,"quantized":false},
+    {"name":"Balance","min":-1,"max":1,"quantized":false},
+    {"name":"Output","min":-1,"max":1,"quantized":false},
+    {"name":"Mute","min":0,"max":1,"quantized":true,"items":["Off","On"]},
+    {"name":"DC Filter","min":0,"max":1,"quantized":true,"items":["Off","On"]}
+  ]
+}
