@@ -175,3 +175,38 @@ export async function nextFreeBar(live: Ableton, gapBars = 1): Promise<number> {
   if (end <= 0) return 1;
   return Math.ceil(end / 4 - 1e-6) + 1 + gapBars; // tolerance: an end of 32.0000001 is still bar 9
 }
+
+// ---- Pre-checks for multi-clip writers (loop, audition): look at EVERY target before writing ANY,
+// so a foreign clip in one part's range refuses the whole command and the set is never half-rewritten.
+
+export interface ArrTarget { track?: Track; name: string; start: number; beats: number } // track undefined = not created yet (empty)
+export interface SlotTarget { track?: Track; name: string; slot: number }
+
+/** Throws "nothing written: ..." naming every foreign clip in any target range, unless force. */
+export async function checkArrangementTargets(targets: ArrTarget[], force = FORCE): Promise<void> {
+  if (force) return;
+  const hits: string[] = [];
+  const cache = new Map<Track, Clip[]>(); // one read per track, however many targets it holds
+  for (const t of targets) {
+    if (!t.track) continue;
+    if (!cache.has(t.track)) cache.set(t.track, await t.track.get("arrangement_clips"));
+    const clips = cache.get(t.track)!.map((c) => c.raw);
+    for (const c of partitionOverlap(clips, t.start, t.start + t.beats).foreign)
+      hits.push(`"${clean(c.name)}" on "${t.name}" (bars ${c.start_time / 4 + 1}-${+(c.end_time / 4).toFixed(2)})`);
+  }
+  if (hits.length) throw new Error(`nothing written: ${[...new Set(hits)].join(", ")} - not made by these tools. Pick another --bar (or --bar auto), or --force to replace.`);
+}
+
+/** The Session version: a foreign clip in any target slot refuses everything, unless force. */
+export async function checkSessionTargets(targets: SlotTarget[], force = FORCE): Promise<void> {
+  if (force) return;
+  const hits: string[] = [];
+  for (const t of targets) {
+    if (!t.track) continue;
+    const slot = (await t.track.get("clip_slots"))[t.slot];
+    if (!slot?.raw.has_clip) continue;
+    const clip = await slot.get("clip");
+    if (clip && !isOurClip(clip.raw.name)) hits.push(`"${clean(clip.raw.name)}" on "${t.name}" (scene ${t.slot + 1})`);
+  }
+  if (hits.length) throw new Error(`nothing written: ${hits.join(", ")} - not made by these tools. Pick another --scene, or --force to replace.`);
+}

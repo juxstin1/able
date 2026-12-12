@@ -42,3 +42,10 @@ export const num = (p: Parsed, n: string, d?: number): number | undefined => {
   if (!Number.isFinite(x)) throw new Error(`--${n} must be a number, got "${v}"`);
   return x;
 };
+/** A flag that must be one of a fixed set of words; undefined when absent. */
+export function oneOf<T extends string>(p: Parsed, n: string, values: readonly T[]): T | undefined {
+  const v = str(p, n);
+  if (v === undefined) return undefined;
+  if (!(values as readonly string[]).includes(v)) throw new Error(`--${n} must be one of ${values.join(", ")}, got "${v}"`);
+  return v as T;
+}

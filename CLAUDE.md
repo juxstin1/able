@@ -16,13 +16,18 @@ warm, vs ~0.5s+ for a tsx script) backed by a daemon (`lib/daemon.ts`) that hold
 and starts itself on first use. Output is JSON; errors go to stderr with exit 1. Details: `able help`.
 
 - Find: `find "dark pad" [--root sounds] [--cat Bass] [--char dark,punchy] [--tag "Drums|Hihat"] [--tags] [--all]` (browser cache + Ableton's own XMP tags from `out/tags.json`; tag hits rank first, same-FileId views collapse; rows load straight into `load`), `tags [facet]` (the tag vocabulary with counts), `find "warm bass" --devices` (catalog). Use this, not browser-find/catalog-find - same results, no startup cost.
-- Inspect: `status`, `track <ref>`, `params <track> <device> [--filter t]`, `clips <track> [--kit X.adg] [--grid]`, `levels [--scene N] [--ms 4000]`
-- Read/write anything: `get <path>`, `set <path> <value>`, `tune <track> <device> Name=value ...` (`40%` = 40% of min..max)
+- Inspect: `status`, `track <ref>`, `params <track> <device> [--filter t]`, `clips <track> [--kit X.adg] [--grid]`, `levels [--scene N] [--ms 4000]`, `harmony [--bars A-B] [--skip t1,t2]` (key + chord timeline of the set's MIDI, read-only; audio tracks are named as unreadable)
+- Read/write anything: `get <path>`, `set <path> <value>`, `tune <track> <device> Name=value ...` (`40%` = 40% of min..max; an unknown name exits 1 and sets nothing)
 - Make: `new-track <name> [--audio] [--load <id|root:Seg/Seg>]` (idempotent), `load <id|root:Seg/Seg> --track <ref>`
-- Notes: `gen <style> <part> [--bars --seed --root --kit]` (offline, prints JSON) piped to `notes <track> (--slot N | --bar B) [--name s] [--force]`. Also takes a .json/.mid file. `able gen ukg drums --seed 3 | able notes "UKG Drums" --slot 1`
+- Write a loop: `loop <style> [--bar B|auto | --scene N] [--bars 8] (--key "F minor" | --from-set) [--chords "Em9:2 Cmaj9:2"] [--seed S] [--only drums,bass,keys] [--kick and2|classic|four]` - tracks + instruments + every part from one phrase plan, Arrangement by default, checks every range for foreign clips before writing anything, never plays
+- Audition (the main loop for pitched parts): `audition <style> <part> (--key K [--chords C] | --from-set) [--variants 4] [--vary seed|ending|kick|mode] [--bar auto]` - variants of ONE part back to back on one track, clips named `A s3 ...`, receipt in `out/auditions/`. Then `verdict A keep "his words"` (letters resolve through the latest audition), `liked [sound|loop|part] [--bins]` = the bad boy list
+- Notes: `gen <style> <drums|hats|bass|keys|keysCalm|hook> [--bars --seed --kit] [--key K | --from-set] [--chords C] [--kick --mode --interplay hocket] [--report] [--legacy]` (offline, prints JSON; tonal parts exit 1 without a key; `hook` needs chords; `--legacy` = the pre-phrase generators) piped to `notes <track> (--slot N | --bar B|auto) [--bars L] [--repeat K | --to-bar E] [--name s] [--force]` (`--repeat` = one clip of exact copies). Also takes a .json/.mid file. `able gen ukg drums --seed 3 | able notes "UKG Drums" --bar auto --repeat 4`
+- Song: `arrange <song.yaml> [--start 1] [--dry-run]` (Session scenes -> Arrangement, same as `arrange-build.ts`)
+- Clean up: `clear <track> (--bar B [--bars N] | --slot N | --all-own)` (own clips only unless `--force`), `mute <ref>... [--except] [--off]`, `log [--last 10]` (what the daemon changed in Live: `out/able-journal.jsonl`)
 - Transport: `fire <scene>`, `play`, `stop`, `tempo [bpm]`
-- Compose: `batch` (stdin: JSON array of argv arrays, one request), `raw '<ops json>'` (straight to `lib/batch.ts`)
+- Compose: `batch` (stdin: JSON array of argv arrays, one request, one undo step), `raw '<ops json>'` (straight to `lib/batch.ts`)
 - `able daemon status|stop|restart`. Own checkout = own daemon (pipe name hashes the repo root). Log: `out/able-daemon.log`.
+- Writing engine: `lib/phrase.ts` (one 8-bar phrase plan shared by every part; the seed picks structure) and `lib/harmony.ts` (keys, chord symbols, key estimate). Specs and the evidence behind them: `docs/specs/`.
 
 Path grammar for `get`/`set` (`able help paths`): `step.step...`, a step is `name` or `name[ref]`; a ref is
 an exact name (trimmed, own-clip mark ignored) else a 0-based index. Children: `song -> track[] return[] scene[] master`,

@@ -33,6 +33,9 @@
 //     section?: "intro" | "build" | "drop" | "breakdown" | "outro"   calmer plan / forced ending.
 //     plan?: Role[]                    override the seeded plan (an 8-bar template, or one role per bar).
 //     planSeed?: number                seed for the plan only (default: seed).
+//     ending?: Ending                  force the end bar, everything else as the seed made it (for
+//                                      `able audition --vary ending`): drums hatFill | drumFill | gap,
+//                                      hats hatFill | gap, bass octave | gap. Other parts have one ending.
 //   }
 //   returns { notes: Note[], plan: Role[], key: "E minor" | null, chords: "Em9:2 ..." | null,
 //             harmony: "given" | "assumed" | "none" (drums/hats), report: PartReport }
@@ -62,6 +65,9 @@ export type BassMode = "pocket" | "rolling" | "held";
 export type Interplay = "overlap" | "hocket";
 export const PARTS: readonly Part[] = ["drums", "hats", "bass", "keys", "keysCalm", "hook"];
 export const TONAL_PARTS: readonly Part[] = ["bass", "keys", "keysCalm", "hook"];
+export type Ending = "hatFill" | "drumFill" | "gap" | "octave";
+/** The endings `ending` can force, per part. A part missing here has one ending. */
+export const ENDINGS: Partial<Record<Part, readonly Ending[]>> = { drums: ["hatFill", "drumFill", "gap"], hats: ["hatFill", "gap"], bass: ["octave", "gap"] };
 
 const mod12 = (n: number) => ((n % 12) + 12) % 12;
 const q16 = (t: number) => Math.round(t * 4);
@@ -214,7 +220,7 @@ const OPEN_SETS: readonly (readonly number[])[] = [[6, 14], [14], [6], [2, 10], 
 const HAT_FILLS = ["roll32", "triplet", "accelerando"] as const; // the kept ones (graph/verdicts.yaml); stutter-gate was binned
 const DRUM_FILLS = ["snare-buildup"] as const; // kick-snare-stutter and snare-roll-sim were binned; perc-cascade is ear candy, not a last-beat fill
 
-function designDrums(pr: Profile, kick: UkgKick, D: Pads, r: Rng, section?: Section): DrumDesign {
+function designDrums(pr: Profile, kick: UkgKick, D: Pads, r: Rng, section?: Section, ending?: Ending): DrumDesign {
   const kicks = UKG_KICKS[kick];
   const skel: DHit[] = kicks.map((k, i) => ({ p: D.kick, t: k, v: i === 0 ? 120 : kick === "four" ? 116 : 112, d: 0.25, lane: "skel" }));
   if (pr.houseHats) skel.push({ p: D.clap, t: 1, v: 105, d: 0.25, lane: "skel" }, { p: D.clap, t: 3, v: 105, d: 0.25, lane: "skel" });
@@ -258,9 +264,11 @@ function designDrums(pr: Profile, kick: UkgKick, D: Pads, r: Rng, section?: Sect
     : [{ p: D.kick, t: turnKind === "pickup" ? (pickupAt === 3.75 ? 1.75 : 3.75) : pickupAt, v: 96, d: 0.25, lane: "skel" }];
   const turnHat = hatChange();
   const ansHat = hatChange(turnHat);
-  const endKind: DrumDesign["end"]["kind"] =
+  const picked: DrumDesign["end"]["kind"] =
     section === "build" ? "drumFill" : section === "breakdown" ? "gap"
     : r.weighted([["hatFill", 4], ["drumFill", 2], ["gap", 3]] as const);
+  // a forced ending still draws the pick, so nothing after it in the stream moves
+  const endKind = ending && ending !== "octave" ? ending : picked;
   const beats = endKind === "gap" ? 0.5 : r.pick([1, 2]);
   const style = endKind === "hatFill" ? r.pick(HAT_FILLS) : endKind === "drumFill" ? r.pick(DRUM_FILLS) : "gap";
   const lbl = (h: HatChange) => `${h.kind} hat ${h.step / 4}`;
@@ -295,8 +303,8 @@ function drumBar(des: DrumDesign, role: Role, D: Pads, lanes: "drums" | "hats"):
   return lanes === "hats" ? [...hats, ...fill] : [...skel, ...hats, ...fill];
 }
 
-function writeDrums(pr: Profile, o: { bars: number; seed: number; pads: Pads; kick: UkgKick; section?: Section }, roles: Role[], lanes: "drums" | "hats") {
-  const des = designDrums(pr, o.kick, o.pads, makeRng(mix(o.seed, "drums")), o.section);
+function writeDrums(pr: Profile, o: { bars: number; seed: number; pads: Pads; kick: UkgKick; section?: Section; ending?: Ending }, roles: Role[], lanes: "drums" | "hats") {
+  const des = designDrums(pr, o.kick, o.pads, makeRng(mix(o.seed, "drums")), o.section, o.ending);
   const shift = (pr.swing - 0.5) * 0.5; // swing the hats' off-16ths only - kick and snare stay straight (C09)
   const raw: Record<DHit["lane"], Note[]> = { skel: [], hat: [], fill: [] };
   roles.forEach((role, i) =>
@@ -435,7 +443,7 @@ function ensureLongShort(evs: BEv[], legato: boolean) {
   }
 }
 
-function designBass(mode: BassMode, kicks16: number[], r: Rng, section?: Section): BassDesign {
+function designBass(mode: BassMode, kicks16: number[], r: Rng, section?: Section, ending?: Ending): BassDesign {
   const deps = r.pick([["fifth", "oct"], ["oct", "b7"], ["fifth"], ["b7", "fifth"], ["oct", "fifth"], ["b7"]] as Iv[][]);
   const appr = r.chance(0.5);
   const apprUp = r.chance(0.3);
@@ -478,7 +486,8 @@ function designBass(mode: BassMode, kicks16: number[], r: Rng, section?: Section
     }
     ensureLongShort(evs, mode !== "pocket");
   }
-  const endKind = section === "build" ? "octave" : section === "breakdown" ? "gap" : r.pick(["octave", "gap"] as const);
+  const picked = section === "build" ? "octave" : section === "breakdown" ? "gap" : r.pick(["octave", "gap"] as const);
+  const endKind = ending === "octave" || ending === "gap" ? ending : picked; // forced: the pick is still drawn
   // the turn swaps a pitch to the 5th or b7, never the octave - that is the A' landing's move
   const turnTo = r.pick(["fifth", "b7"] as Iv[]);
   return { cell, deps, apprUp, endKind, turnTo, turnAlt: turnTo === "fifth" ? "b7" : "fifth" };
@@ -550,9 +559,9 @@ function bassBar(d: BassDesign, bar: number, role: Role, legato: boolean, pitchO
 
 const BASS_VEL: Record<Iv, number> = { root: 108, oct: 88, fifth: 86, b7: 85, appr: 82 };
 
-function writeBass(h: Harm, o: { bars: number; seed: number; mode: BassMode; section?: Section; kicks?: number[] }, roles: Role[], estKicks16: number[]) {
+function writeBass(h: Harm, o: { bars: number; seed: number; mode: BassMode; section?: Section; kicks?: number[]; ending?: Ending }, roles: Role[], estKicks16: number[]) {
   const r = makeRng(mix(o.seed, "bass"));
-  const d = designBass(o.mode, estKicks16, r, o.section);
+  const d = designBass(o.mode, estKicks16, r, o.section, o.ending);
   type BN = Note & { iv: Iv | "first"; bar: number };
   const notes: (BN & { accent?: boolean })[] = [];
   const pitchAt = (iv: Iv, bar: number, t: number) => {
@@ -954,6 +963,7 @@ export interface WriteOpts {
   section?: Section;
   plan?: Role[];
   planSeed?: number;
+  ending?: Ending;
 }
 export interface WriteResult {
   notes: Note[];
@@ -978,10 +988,12 @@ export function writePart(style: string, part: Part, opts: WriteOpts): WriteResu
   const kick = opts.kick ?? pr.kick;
   const tonal = TONAL_PARTS.includes(part);
   if (tonal && !opts.key) throw new Error(`${part} needs a key - pass key: "E minor" (or a root like "F1" = F minor, octave 1). There is no default key.`);
+  if (opts.ending !== undefined && !ENDINGS[part]?.includes(opts.ending))
+    throw new Error(ENDINGS[part] ? `${part} ending must be one of ${ENDINGS[part]!.join(", ")}, got "${opts.ending}"` : `${part} has one ending - nothing to force`);
   if (part === "hook" && !opts.chords) throw new Error(`hook needs chords - pass chords: "Em9:2 Cmaj9:2 Am11:2 Bm7:2". A melody over guessed chords is the failure this guards against.`);
 
   const drumsFor = (lanes: "drums" | "hats") => {
-    if (pr.drums === "phrase") return writeDrums(pr, { bars, seed, pads, kick, section: opts.section }, roles, lanes);
+    if (pr.drums === "phrase") return writeDrums(pr, { bars, seed, pads, kick, section: opts.section, ending: opts.ending }, roles, lanes);
     // trap/boombap drums are still the legacy generators. They run on lib/midi.ts's global RNG,
     // seeded here from opts.seed (the same lines as LEGACY_STYLES in lib/styles.ts).
     seedGlobal(seed);
@@ -1011,7 +1023,7 @@ export function writePart(style: string, part: Part, opts: WriteOpts): WriteResu
   let report: PartReport;
   if (part === "bass") {
     const kicks = kicksFor();
-    notes = writeBass(h, { bars, seed, mode, section: opts.section, kicks }, roles, estKicks16).notes;
+    notes = writeBass(h, { bars, seed, mode, section: opts.section, kicks, ending: opts.ending }, roles, estKicks16).notes;
     report = checkPart(part, notes, { ...base, kicks, mode });
   } else if (part === "keys" || part === "keysCalm") {
     const top: [number, number] = opts.register ?? [64, 76];

@@ -15,11 +15,12 @@ import type { Command } from "./types.js";
 //   {
 //     "id": "ukg-bass-2026-12-12-1",            // <style>-<part>-<yyyy-mm-dd>-<n>
 //     "date": "2026-12-12", "style": "ukg", "part": "bass",
-//     "key": "F minor", "chords": "i-VI-III-VII", "track": "Audition Bass",
+//     "key": "F minor", "chords": "Fm9:2 Dbmaj9:2 Bbm9:2 Cm7:2", "track": "Audition Bass",
+//     "vary": "seed", "barsEach": 8, "harmony": "given", "bpm": 132,     // what produced it, for an exact rebuild
 //     "variants": [
 //       { "letter": "A", "seed": 3, "vary": "seed", "bars": [33, 40], "plan": [...], "report": {...} },
 //       ...                                        // bars: 1-based, first and last bar, inclusive
-//     ]
+//     ]                                            // (a --scene audition has "scene": N instead of bars)
 //   }
 //   out/auditions/latest.json = { "receipt": "out/auditions/2026-12-12-ukg-bass-1.json" }
 //   (repo-relative, forward slashes; an absolute path is accepted too)
@@ -33,7 +34,8 @@ export interface AuditionVariant {
   letter: string; // "A".."Z"
   seed: number;
   vary: string; // the one dimension that changed: seed | ending | kick | mode
-  bars: [number, number]; // 1-based, inclusive
+  bars?: [number, number]; // Arrangement: 1-based first and last bar, inclusive
+  scene?: number; // Session (--scene): the 1-based scene it went into
   plan?: unknown;
   report?: unknown;
   [extra: string]: unknown;

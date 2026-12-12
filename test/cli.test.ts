@@ -112,7 +112,7 @@ const bassLive = () => new FakeLive({ tracks: [new FakeTrack("Drums", [], 1), ne
 test("notes: gen output piped into a Session slot, creating the scene it needs", async (t) => {
   quiet(t);
   const live = bassLive();
-  const g = await run(null, ["gen", "ukg", "bass", "--seed", "3"]);
+  const g = await run(null, ["gen", "ukg", "bass", "--seed", "3", "--key", "F minor"]);
   const r = await run(live, ["notes", "Bass", "--slot", "2", "--name", "Sub"], JSON.stringify(g));
   assert.deepEqual(r, { track: "Bass", where: "session slot 2 (scene 3)", notes: g.notes.length, beats: 16 });
   assert.equal(live.scenes.length, 3, "two scenes added, no more");
@@ -403,7 +403,7 @@ test("batch: no undo step API means no undo step, silently; a gen/help batch nev
   (live.song as any).beginUndoStep = undefined;
   assert.deepEqual(await run(live, ["batch"], JSON.stringify([["tempo", "128"]])), [{ tempo: 128 }]);
   assert.deepEqual(live.undoSteps, []);
-  const ctx = ctxFor(null, JSON.stringify([["gen", "ukg", "bass", "--bars", "1"], ["help", "paths"]]));
+  const ctx = ctxFor(null, JSON.stringify([["gen", "ukg", "bass", "--bars", "1", "--key", "F minor"], ["help", "paths"]]));
   const r = (await cli.lookup("batch")!.run([], ctx)) as unknown[];
   assert.equal(r.length, 2);
   assert.equal(ctx.liveCalls, 0);

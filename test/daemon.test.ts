@@ -169,7 +169,7 @@ test("a command that needs Live fails fast and plainly when AbletonJS is not run
 });
 
 test("batch reads its steps from stdin", async () => {
-  const r = await offC.able(["batch"], JSON.stringify([["gen", "ukg", "bass", "--bars", "1"], ["help", "paths"]]));
+  const r = await offC.able(["batch"], JSON.stringify([["gen", "ukg", "bass", "--bars", "1", "--key", "F minor"], ["help", "paths"]]));
   assert.equal(r.code, 0, r.err);
   assert.equal(r.json.length, 2);
   assert.equal(r.json[0].part, "bass");

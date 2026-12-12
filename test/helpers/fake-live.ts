@@ -174,6 +174,18 @@ export class FakeScene implements Lom {
   }
 }
 
+/** A browser entry: folders hold children, leaves are loadable. */
+export class FakeBrowserItem {
+  raw: { id: string; name: string; uri: string; is_loadable: boolean; is_folder: boolean; is_device: boolean };
+  children: FakeBrowserItem[] = [];
+  constructor(name: string, folder: boolean) {
+    this.raw = { id: nid("b"), name, uri: `fake:${name}`, is_loadable: !folder, is_folder: folder, is_device: !folder };
+  }
+  async get(prop: string) {
+    return prop === "children" ? this.children : (this.raw as any)[prop];
+  }
+}
+
 export class FakeLive {
   tracks: FakeTrack[] = [];
   scenes: FakeScene[] = [];
@@ -191,8 +203,39 @@ export class FakeLive {
    *  Kept out of `calls` too. Delete `application` on an instance to fake a Live without the view API. */
   view: string = "Session";
   songTime = 0;
-  application: { view: { showView(v: string): Promise<void> } } = {
+  /** Browser contents per root, as "Folder/Leaf" paths. loadItem puts makeDevice(leaf) on the selected track
+   *  and logs "<track> <- <root path>" in `loaded`. Replace makeDevice to give a device its parameters. */
+  browserItems: Record<string, string[]> = {
+    drums: ["Garage Kit.adg", "909 Core Kit.adg", "Slow Trap Kit.adg", "Boom Bap Kit.adg"],
+    instruments: ["Operator", "Electric"],
+  };
+  makeDevice = (name: string) => new FakeDevice(name.replace(/\.(adg|adv)$/i, ""));
+  loaded: string[] = [];
+  selectedTrack?: string;
+  private browserRoot(root: string): FakeBrowserItem[] {
+    const top: FakeBrowserItem[] = [];
+    for (const path of this.browserItems[root] ?? []) {
+      let level = top;
+      const segs = path.split("/");
+      segs.forEach((seg, i) => {
+        let it = level.find((x) => x.raw.name === seg);
+        if (!it) level.push((it = new FakeBrowserItem(seg, i < segs.length - 1)));
+        level = it.children;
+      });
+    }
+    return top;
+  }
+  application: { view: { showView(v: string): Promise<void> }; browser: { get(root: string): Promise<FakeBrowserItem[]>; loadItem(item: FakeBrowserItem): Promise<void> } } = {
     view: { showView: async (v: string) => void (this.view = v) },
+    browser: {
+      get: async (root: string) => this.browserRoot(root),
+      loadItem: async (item: FakeBrowserItem) => {
+        const t = this.tracks.find((x) => x.raw.id === this.selectedTrack);
+        if (!t) throw new Error("fake browser: no selected track");
+        t.devices.push(this.makeDevice(item.raw.name));
+        this.loaded.push(`${t.raw.name} <- ${item.raw.name}`);
+      },
+    },
   };
 
   constructor(init: { tracks?: FakeTrack[]; scenes?: number | string[]; tempo?: number } = {}) {
@@ -229,6 +272,7 @@ export class FakeLive {
       return s;
     },
     stopAllClips: async () => void this.calls.push("stopAllClips"),
+    view: { set: async (prop: string, value: any) => void (prop === "selected_track" && (this.selectedTrack = value)) },
     stopPlaying: async () => {
       this.calls.push("stopPlaying");
       this.playing = false;

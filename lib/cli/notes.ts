@@ -4,11 +4,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { pitch, pushClip, readMidi, replaceArrangementClip, seed, tileNotes, type Note } from "../midi.js";
 import { padsFor } from "../kits.js";
-import { STYLES } from "../styles.js";
+import { LEGACY_STYLES, STYLES } from "../styles.js";
 import * as P from "../patterns.js";
+import { PARTS, TONAL_PARTS, writePart, type Part } from "../phrase.js";
+import { parseKeyArg, pcName } from "../harmony.js";
 import { ensureScenes, showArrangement } from "../song.js";
 import { nextFreeBar } from "../arrange.js";
-import { parseArgs, num, str } from "./args.js";
+import { chooseHarmony } from "./harmony.js";
+import { parseArgs, num, str, oneOf, type Parsed } from "./args.js";
 import { resolveTrack } from "./refs.js";
 import type { Command } from "./types.js";
 
@@ -17,30 +20,91 @@ const round = (ns: Note[]) => ns.map((n) => ({ ...n, time: r4(n.time), duration:
 
 // ---- gen
 
-const STYLE_PARTS = ["drums", "hats", "bass", "keys", "keysCalm"] as const;
 const PATTERNS: Record<string, (o: any) => Note[]> = {
   trapHats: P.trapHats, straightHats: P.straightHats, hatFill: P.hatFill, drumFill: P.drumFill, kickSnare: P.kickSnare, bassline: P.bassline, chords: P.chords, ostinato: P.ostinato,
 };
+export const KICKS = ["and2", "classic", "four"] as const;
+export const MODES = ["pocket", "rolling", "held"] as const;
+export const INTERPLAYS = ["overlap", "hocket"] as const;
+const drumLike = (part: Part) => part === "drums" || part === "hats";
+
+/** Bars as a whole number >= 1 (the phrase engine plans in whole bars). */
+export function wholeBars(p: Parsed, d: number): number {
+  const bars = num(p, "bars", d)!;
+  if (!Number.isInteger(bars) || bars < 1) throw new Error(`--bars must be a whole number >= 1, got ${bars}`);
+  return bars;
+}
+
+/** The old generators, exactly (LEGACY_STYLES on lib/midi.ts's global RNG): for rebuilding an old loop record. Minor only, no hook. */
+function genLegacy(style: string, part: Part, p: Parsed, bars: number, sd: number, kit: string) {
+  if (part === "hook") throw new Error("--legacy has no hook part (the old styles had none)");
+  if (p.flags["from-set"]) throw new Error("--legacy takes --root F1 (or a minor --key), not --from-set");
+  let root: string | undefined;
+  if (!drumLike(part)) {
+    const rootArg = str(p, "root");
+    const keyArg = str(p, "key");
+    if (rootArg !== undefined) {
+      if (!/^\s*[A-G][#b]?-?\d\s*$/.test(rootArg)) throw new Error(`--root takes a note with an octave like F1, got "${rootArg}"`);
+      root = rootArg.trim();
+    } else if (keyArg !== undefined) {
+      const { key, octave } = parseKeyArg(keyArg);
+      if (key.mode !== "minor") throw new Error(`--legacy styles are minor only; "${key.name}" cannot be written with them`);
+      root = `${pcName(key.tonic, key)}${octave ?? 1}`;
+    } else throw new Error(`--legacy ${part} needs --root F1 (or a minor --key). There is no default key.`);
+  }
+  const L = LEGACY_STYLES[style];
+  seed(sd);
+  const notes = drumLike(part) ? L[part as "drums" | "hats"](bars, padsFor(kit).pads) : L[part as "bass" | "keys" | "keysCalm"](bars, root!);
+  return {
+    style, part, legacy: true, key: root ? parseKeyArg(root).key.name : null, chords: null, harmony: root ? "assumed" : "none",
+    seed: sd, bars, beats: bars * 4, bpm: L.bpm, ...(drumLike(part) ? { kit } : { root }), notes: round(notes),
+  };
+}
 
 export const gen: Command = {
-  summary: "generate notes JSON offline (no Live): a style part, or a lib/patterns.ts function",
-  usage: `able gen <style> <${STYLE_PARTS.join("|")}> [--bars 4 --seed 7 --root F1 --kit "X.adg"]\n       able gen <${Object.keys(PATTERNS).join("|")}> '<json opts>'   (opts may carry "kit" and "seed")`,
-  async run(args) {
-    const p = parseArgs(args);
+  summary: "generate notes JSON offline: a style part from the phrase engine, or a lib/patterns.ts function",
+  usage: [
+    `able gen <style> <${PARTS.join("|")}> [--bars 4] [--seed 7] [--key "E minor" | --from-set | --root F1] [--chords "Em9:2 Cmaj9:2"]`,
+    `         [--kit "X.adg"] [--kick and2|classic|four] [--mode pocket|rolling|held] [--interplay overlap|hocket] [--report] [--legacy]`,
+    `       able gen <${Object.keys(PATTERNS).join("|")}> '<json opts>'   (opts may carry "kit" and "seed")`,
+  ].join("\n"),
+  help: [
+    `  styles: ${Object.keys(STYLES).join(", ")}. Offline unless --from-set.`,
+    '  Tonal parts (bass, keys, keysCalm, hook) need a key: --key "F minor" (also Fm, F#maj, Bb minor, E dorian, A),',
+    "  or --from-set to read the open set (exit 1 listing the alternatives when its key is not clear). No silent F.",
+    "  --root F1 is the old form: F minor, octave 1 (a stderr note says so).",
+    '  --chords "Em9:2 Cmaj9:2 Am11:2 Bm7:2" (:bars, default 1). Without it the style\'s progression in the key is',
+    '  used and the output says harmony: "assumed". hook requires --chords or --from-set.',
+    "  One seed = one plan (est rep est turn ... end) that drums, bass and keys share, so they vary on the same bars.",
+    "  --kick: ukg/house kick skeleton (the bass reads it). --mode: bass feel. --interplay: hook against the bass.",
+    "  --report adds the offline checks (lib/phrase.ts checkPart). --legacy: the pre-phrase generators, for old loop",
+    "  records (minor only, no hook).",
+    "  Output: {style, part, key, chords, harmony, seed, plan, bars, beats, bpm, kit?, root?, notes, report?} - pipe it",
+    '  into `able notes`, e.g. able gen ukg bass --key "F minor" | able notes "UKG Bass" --bar auto --repeat 2',
+  ].join("\n"),
+  async run(args, ctx) {
+    const p = parseArgs(args, ["report", "legacy", "from-set"]);
     const [what, second] = p.pos;
     if (!what) throw new Error(this.usage);
     const style = STYLES[what];
     if (style) {
-      if (!(STYLE_PARTS as readonly string[]).includes(second)) throw new Error(`part must be one of ${STYLE_PARTS.join(", ")}`);
-      const bars = num(p, "bars", 4)!;
+      if (!(PARTS as readonly string[]).includes(second)) throw new Error(`part must be one of ${PARTS.join(", ")}`);
+      const part = second as Part;
+      const bars = wholeBars(p, 4);
       const sd = num(p, "seed", 7)!; // loop.ts default
-      const root = str(p, "root") ?? "F1";
       const kit = str(p, "kit") ?? style.kit;
-      seed(sd);
-      const part = second as (typeof STYLE_PARTS)[number];
-      const notes = part === "drums" || part === "hats" ? style[part](bars, padsFor(kit).pads) : style[part](bars, root);
-      const drumLike = part === "drums" || part === "hats";
-      return { style: what, part, bpm: style.bpm, bars, beats: bars * 4, seed: sd, ...(drumLike ? { kit } : { root }), notes: round(notes) };
+      const kick = oneOf(p, "kick", KICKS);
+      const mode = oneOf(p, "mode", MODES);
+      const interplay = oneOf(p, "interplay", INTERPLAYS);
+      if (kick && !["ukg", "house"].includes(what)) throw new Error(`--kick is the ukg/house skeleton; ${what} drums are the legacy generator`);
+      if (p.flags.legacy) return genLegacy(what, part, p, bars, sd, kit);
+      const h = await chooseHarmony(p, ctx, { tonal: TONAL_PARTS.includes(part), hook: part === "hook", what: part });
+      const r = writePart(what, part, { bars, seed: sd, key: h.key, chords: h.chords, ...(drumLike(part) ? { pads: padsFor(kit).pads } : {}), kick, mode, interplay });
+      return {
+        style: what, part, key: r.key, chords: r.chords, harmony: r.harmony, seed: sd, plan: r.plan, bars, beats: bars * 4, bpm: style.bpm,
+        ...(drumLike(part) ? { kit } : {}), ...(h.root ? { root: h.root.trim() } : {}), ...(h.set ? { fromSet: { range: h.set.range, read: h.set.read } } : {}),
+        notes: round(r.notes), ...(p.flags.report ? { report: r.report } : {}),
+      };
     }
     const fn = PATTERNS[what];
     if (!fn) throw new Error(`"${what}" is neither a style (${Object.keys(STYLES).join(", ")}) nor a pattern (${Object.keys(PATTERNS).join(", ")})`);
