@@ -1,0 +1,52 @@
+id: sammy-virji-wob-bass-operator
+name: "Dancefloor-style wob bass, from UK Bass Tutorials' Virji recreation"
+device: Operator
+role: bass
+artists: [Sammy Virji]
+genre: [ukg]
+params:
+  "Algorithm": "Alg. 1"
+  "Transpose": -24
+  "Osc-A Wave": "Sine"
+  "A Coarse": 1
+  "Osc-B On": "On"
+  "Osc-B Wave": "Sine"
+  "B Coarse": 4
+  "Osc-C On": "Off"
+  "Osc-D On": "Off"
+  "Ae Attack": "54.0 ms"
+  "Ae Decay": "1.00 s"
+  "Ae Sustain": "0.0 dB"
+  "Ae Release": "30.0 ms"
+  "Filter On": "Off"
+fx:
+  - device: overdrive
+    params: { "Drive": "83 %", "Tone": "50 %", "Dynamics": "50 %", "Dry/Wet": "100 %" }
+  - device: utility
+    params: { "Mono": "On" }
+  - device: eq-eight
+    params: { "2 Filter On A": "On", "2 Filter Type A": "Bell", "2 Gain A": "-7.31 dB", "2 Q A": "2.20" }
+play:
+  pattern: "16th-note pattern inspired by Dancefloor, C minor at 132 BPM"
+  part: bass
+sources: [uk-bass-tutorials-virji-wob-frame-11, a-garage-wob-can-come-from-a, virji-style-fm-bass-two-sines-with, drive-different-frequency-bands-with-different-saturation]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  No firsthand source: UK Bass Tutorials' "line bass" ("How to make UK Garage like Sammy Virji",
+  2qrpMYqaeGQ, 11:16-12:49), translated from Serum to Operator. Their words: "FM synthesis utilizing
+  two sine waves... oscillator A has been taken down by two octaves and its warp menu being modulated
+  by LFO 1... FM from B... LFO 1 is on envelope mode... a short attack which is good for these sort of
+  more wobby basses... the LFO's rate is one over two... oscillator B has its level turned down to
+  zero". Frame 11:35: osc A sine OCT -2, osc B sine OCT 0, env 1 54 ms / 0.0 hold / 1.00 s / 0.0 dB /
+  30 ms, mono, LFO 1 ENV mode, BPM, 1/2, a fast rise then a linear fall, Hyper unison 4 + Dimension.
+  Mapping: Alg. 1 with C and D off leaves B modulating A; Transpose -24 with A Coarse 1 and B Coarse
+  4 keeps their two-octave gap; Osc-B Level is the FM amount and loads at zero. The wob itself is a hand step, no number
+  carried: shape B's envelope (or Operator's LFO into B) as a fast rise then a fall over a half note,
+  since the Serum warp amount and LFO depth were not shown. Their rack: a compressed sine sub chain
+  (0.0 dB) beside this top chain (-4.0 dB), then an audio rack splitting mid and high with EQ Three
+  (120 Hz / 700 Hz, 48 slope), Overdrive (83 / 50 / 50 / 100 %) and Utility mono on the mid band
+  only, and EQ Eight band 2 bell -7.31 dB, Q 2.20 (frequency not shown) at the end. Inline here the
+  drive and mono hit the whole sound; rebuild the split by hand to match, and add a clean sine sub.
+  Hyper/Dimension left out. Overdrive is native but not in Justin's listed effects.

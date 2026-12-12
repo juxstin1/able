@@ -1,0 +1,47 @@
+id: fred-again-nathan-pad-wavetable
+name: "Nathan pad, from Sam Smyers' Fred again.. recreation"
+device: Wavetable
+role: pad
+artists: [Fred again..]
+genre: [edm]
+params:
+  "Osc 1 On": "On"
+  "Osc 2 On": "On"
+  "Osc 2 Transp": "-12 st"
+  "Amp Attack": "107 ms"
+  "Amp Decay": "784 ms"
+  "Amp Sustain": "100%"
+  "Flt 1 On": "On"
+  "Flt 1 Type": "Lowpass"
+  "LFO 1 Shape": "Triangle"
+  "LFO 1 Sync": "Tempo"
+  "LFO 1 S. Rate": "1/2"
+fx:
+  - device: saturator
+    params: { "Dry/Wet": "47 %" }
+  - device: eq-eight
+    params: {}
+  - device: compressor
+    params: {}
+  - device: reverb
+    params: { "Dry/Wet": "35 %" }
+play:
+  pattern: "held chords across the progression; automate osc 1 fine tune so the notes slowly drift out of tune"
+  part: keys
+sources: [sam-smyers-nathan-fred-again-pad-two, automate-a-macro-on-fine-tuning-so]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  No firsthand source: Sam Smyers' recreation ("Deconstructing 13 Fred Again.. Sounds",
+  irMBByLQO9I, 04:23-05:13, whisper transcript plus frames), translated from Serum to Wavetable.
+  Serum: osc A "Default" saw at unison 16; osc B Default saw OCT -1, unison 16, lower detune and
+  level; noise "Air Can 3" keytracked, pitch -1, low level; LFO 1 at 1/2 on osc A fine tune; env 1
+  107 ms / 0.0 ms hold / 784 ms / 0.0 dB sustain (release not shown), also on an MG Low 18 cutoff at
+  +31; filter drive "about 33%"; "tape saturation" at 47 % wet; EQ low cut "around 200 Hz" and a
+  high boost; compressor; hall reverb at 35 % wet; Kickstart 2 for sidechain; poly 8. Hand steps:
+  saw tables on both oscillators, route LFO 1 to Osc 1 Detune and Env 1 (amp) or Env 2 to Flt 1
+  Freq, Wavetable unison mode and voice count, Kickstart -> sidechained Compressor. Not carried:
+  unison count, Serum's +31 cutoff amount, MG Low 18 (Wavetable has 12/24), drive, EQ values, the
+  noise layer (Wavetable has no noise oscillator). His last step: a macro on osc A fine tune,
+  automated so the notes slowly detune through the progression.

@@ -806,6 +806,10 @@
       channel: Letsynthesize
       cls: generic
       t: 70
+    - video: 2qrpMYqaeGQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 738
   added: 2026-09-06
 - id: use-a-ghost-trigger-a-silent-kick
   claim: Use a ghost trigger - a silent kick or short noise burst - to drive
@@ -5328,3 +5332,16 @@
   added: 2026-12-12
   note: the second track's version (04:46) reads 146 Hz, Res 33%, decay 304 ms,
     release 469 ms, Env 4.32
+- id: give-a-mono-sine-sub-about-11
+  claim: "Give a mono sine sub about 11% FM in Wavetable so its harmonics come
+    through on small speakers, then drive the filter - Hollow Ground frame
+    06:52: 12 dB Clean low-pass at 2.46 kHz, amp 0.07 ms / 420 ms / 0.0 dB /
+    5.59 ms, sidechained to the kick at 4:1"
+  topic: bass
+  status: unverified
+  sources:
+    - video: JaudD9OZE2I
+      channel: Hollow Ground Productions
+      cls: generic
+      t: 412
+  added: 2026-12-12

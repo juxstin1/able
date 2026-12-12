@@ -1,0 +1,45 @@
+id: sammy-virji-fm-wobble-meld
+name: "Never Let You Go FM wobble bass, from Attack Magazine's Meld recreation"
+device: Meld
+role: bass
+artists: [Sammy Virji]
+genre: [ukg]
+params:
+  "B Amount": "11.9"
+  "B Ratio": "100.0"
+  "B Filter Freq": "43.2 Hz"
+  "B Filter Q": "0.0"
+  "Drive": "47 %"
+  "Mono": "On"
+  "Legato": "On"
+  "Limit": "On"
+fx:
+  - device: eq-eight
+    params: { "1 Filter On A": "On", "1 Filter Type A": "High Pass 48dB", "8 Filter On A": "On", "8 Filter Type A": "Low Pass 12dB", "8 Frequency A": "415 Hz", "8 Q A": "0.69" }
+  - device: compressor
+    params: { "Ratio": "4.00 : 1", "Attack": "0.01 ms", "Release": "30.0 ms", "Threshold": "-23.5 dB", "S/C On": "On" }
+  - device: chorus-ensemble
+    params: { "Dry/Wet": "25 %" }
+play:
+  pattern: "garage bassline; the LFO ramp at 1/4 gives each beat its wobble"
+  part: bass
+sources: [attack-s-never-let-you-go-fm, the-wobble-in-attack-s-never-let, attack-finishes-its-virji-fm-bass-with, a-garage-wob-can-come-from-a]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  No firsthand source: Attack Magazine's recreation of Sammy Virji's "Never Let You Go" ("Make
+  garage basslines and breakdowns in the style of Sammy Virji with Meld", pzf3_WTBKno). It is
+  native Meld, so nothing is translated; only the parameter names are unchecked. They are the
+  device-face labels, with "B" marking engine B. Their words: the
+  ratio "starts to sound really good from 60 onward"; the "wobbly characteristic... from the LFO
+  affecting both the volume and the filter frequency"; cutoff "a little bit above 40 Hz". Frames
+  03:34-05:18: engine A (Basic Shapes) muted; engine B Harmonic Fm, 0 oct 0 st 0 ct, Amount 11.9,
+  Ratio 100.0; filter B SVF 12dB at 43.2 Hz, Q 0.0; Mono, Legato and Limit on, Drive 47 %, spread 0.
+  Hand steps (matrix and LFO page, not set here): engine B matrix LFO 1 -> Volume 100 and -> Filter
+  Freq 55; LFO 1 Ramp, rate 1/4 synced, Shape 22.2, Slope 53.2, phase 0.0; mute engine A. Fx from
+  frame 05:18 and their words: reverb send to Live's default Reverb return, EQ Eight (band 1 high
+  pass x4 at an unread frequency, band 8 low pass at 415 Hz, Q 0.69), Compressor sidechained to the
+  kick (4.00:1, attack 0.01 ms, release 30.0 ms, threshold -23.5 dB, knee 6.0 dB, sidechain EQ 80.0
+  Hz; Audio From is a hand step), Chorus-Ensemble "at around 25% wet to add a bit of width". Chorus-
+  Ensemble is native but not in Justin's listed effects.

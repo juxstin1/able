@@ -1,0 +1,35 @@
+id: fred-again-hardstyle-2-bass-wavetable
+name: "HARDSTYLE 2 bass - a default saw given movement by a synced filter"
+device: Wavetable
+role: bass
+artists: [Fred again..]
+genre: [edm]
+params:
+  "Osc 1 On": "On"
+  "Osc 2 On": "Off"
+  "Sub On": "Off"
+  "Flt 1 On": "Off"
+fx:
+  - device: auto-filter
+    params: {}
+  - device: overdrive
+    params: {}
+  - device: compressor
+    params: {}
+play:
+  pattern: "bass under a 140 BPM track; the filter LFO cycles once per bar"
+  part: bass
+sources: [fred-s-hardstyle-2-bass-is-just]
+confidence: frame-read
+names_checked: false
+untested: true
+remarks: >-
+  Firsthand: Fred's Logic session on Tape Notes ("HARDSTYLE 2 ft. KETTAMA Full Logic Session
+  Breakdown", 88Ge_yAKP48), single source. His words (05:46): the bass "is just the default Serum
+  sound... into Filter Freak... slightly giving it movement". Frame 06:02: track "serum clean" =
+  Serum 2 -> Soundtoys FilterFreak -> Overdrive -> Kickstart. Frame 06:12: FilterFreak preset "Over
+  Lapper 1", Tap Tempo 140 bpm, Rhythm 1 bar, Shape Triangle; its knob values are illegible.
+  Translation: Serum's init patch is one "Default" saw table on osc A with everything else off,
+  so pick a saw table for Osc 1 by hand. Auto Filter stands in for FilterFreak: sync its LFO to 1 bar,
+  triangle shape, depth by ear (no values carried because none were readable). Overdrive had no
+  values on screen. Kickstart -> Compressor sidechained from the kick, Audio From picked by hand.

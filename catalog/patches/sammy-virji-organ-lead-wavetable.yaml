@@ -1,0 +1,41 @@
+id: sammy-virji-organ-lead-wavetable
+name: "M1-style organ lead, from UK Bass Tutorials' Virji recreation"
+device: Wavetable
+role: lead
+artists: [Sammy Virji]
+genre: [ukg]
+params:
+  "Osc 1 On": "On"
+  "Osc 1 Transp": "-12 st"
+  "Osc 2 On": "On"
+  "Osc 2 Transp": "7 st"
+  "Flt 1 On": "On"
+  "Flt 1 Type": "Lowpass"
+  "Flt 1 Slope": "12"
+  "Amp Attack": "5.00 ms"
+  "Amp Decay": "1.00 s"
+  "Amp Sustain": "0%"
+  "Amp Release": "42.0 ms"
+fx:
+  - device: saturator
+    params: { "Drive": "5.71 dB", "Type": "Analog Clip", "Output": "-2.50 dB", "Dry/Wet": "100 %" }
+  - device: eq-eight
+    params: {}
+  - device: utility
+    params: { "Bass Mono": "On", "Bass Freq": "500 Hz" }
+play:
+  pattern: "organ lead, C minor at 132 BPM; notes decay with no sustain"
+  part: hook
+sources: [uk-bass-tutorials-virji-style-m1-organ]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  No firsthand source: UK Bass Tutorials' "organ lead" ("How to make UK Garage like Sammy Virji",
+  2qrpMYqaeGQ, 14:00-14:49), single source, translated from Serum to Wavetable. Frame 14:18: osc A
+  Analog_BD_Sin OCT -1, unison 3; osc B Analog_BD_Sin OCT 0 SEM +7, unison 3; MG Low 12 on A and B;
+  env 1 5.0 ms / 0 hold / 1.00 s / -inf / 42 ms; mono; a pluck envelope on the cutoff (amount
+  unreadable). Fx frame: Saturator Analog Clip, Drive 5.71 dB, Output -2.50 dB, Dry/Wet 100 %; EQ
+  Eight with a band 1 high pass at an unread frequency; Utility Bass Mono at 500 Hz. Hand steps: sine
+  tables on both oscillators, mono voicing, unison (Wavetable's is one mode for both oscillators),
+  Env 2 to Flt 1 Freq for the pluck with cutoff and amount by ear. Fader in their mix: -17.2 dB.

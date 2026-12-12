@@ -1,0 +1,68 @@
+id: fred-again-scared-dark-pad-wavetable
+name: "Scared DARK PAD, from Fred again..'s own session"
+device: Wavetable
+role: pad
+artists: [Fred again..]
+genre: [edm]
+params:
+  "Osc 1 On": "On"
+  "Osc 2 On": "On"
+  "Flt 1 On": "On"
+  "Flt 1 Type": "Lowpass"
+  "Flt 1 Slope": "24"
+  "Flt 1 Res": "0%"
+  "Amp Attack": "0.40 ms"
+  "Amp Decay": "520 ms"
+  "Amp Sustain": "76%"
+  "Amp Release": "38.0 ms"
+  "Env 2 Attack": "0.40 ms"
+  "Env 2 Decay": "520 ms"
+  "Env 2 Sustain": "100%"
+  "Env 2 Release": "270 ms"
+  "Glide": "46.0 ms"
+fx:
+  - device: reverb
+    params: { "Predelay": "10.0 ms", "Decay Time": "1.10 s", "Dry/Wet": "45.4 %" }
+  - device: overdrive
+    params: {}
+  - device: phaser-flanger
+    params: { "Mode": "Flanger", "Rate": "0.10 Hz", "Feedback": "87 %", "Dry/Wet": "46 %" }
+  - device: roar
+    params: {}
+  - device: saturator
+    params: {}
+  - device: eq-eight
+    params: {}
+play:
+  pattern: "held chords at 126 BPM; automate Glide so notes slide at different speeds"
+  part: keys
+sources:
+  - fred-s-scared-dark-pad-frame-02
+  - fred-s-scared-dark-pad-chain-frame
+  - the-flanger-on-fred-s-dark-pad
+  - put-the-flanger-before-the-distortion-its
+  - valhallaroom-on-fred-s-dark-pad-reads
+  - fred-split-the-scared-synth-into-separate
+confidence: frame-read
+names_checked: false
+untested: true
+remarks: >-
+  Firsthand: Fred's own Logic session on Tape Notes ("How Fred again.. Created THAT Sound In
+  'Scared'", jzsa8qUB7Ls), track DARK PAD, 126 BPM. Single channel (Tape Notes). His words: "retro
+  synth, sine, square, um, saw wave, I think... automating the glide, so it's sliding at different
+  speeds"; "the resonances... triggering the phase distortion"; with the flanger after the
+  distortion "it becomes much simpler". Synth frame 02:28: Logic Retro Synth, Analog mode, loaded
+  from its Default Preset, LP 24dB Lush, Res 0.00, Glide All Osc 46.0 ms, amp env 0.40 ms / 520 ms /
+  0.76 / 38.0 ms, filter env 0.40 ms / 520 ms / 1.00 / 270 ms, LFO triangle 6.40 Hz. Not carried:
+  oscillator shapes (illegible, and he is unsure himself - pick tables by hand), cutoff (0.484 is a
+  normalised Logic value), the LFO (routing not visible), filter env amount (not shown - route Env 2
+  to Flt 1 Freq by hand). Fx order is his (frame 03:00): ValhallaRoom, Overdrive, Flanger, Phase
+  Distortion, Distortion, Channel EQ, LFOTool. ValhallaRoom (Large Room, mix 45.4 %, predelay 10.0
+  ms, decay 1.10 s, high cut 15000 Hz, depth 94.9 %) -> Live Reverb carrying predelay, decay and mix;
+  he automates its decay. Logic Flanger "Easy Flange" (rate 0.100 Hz, intensity 6.0-6.5 %, feedback
+  87 %, mix 46 %) -> Phaser-Flanger in Flanger mode; intensity has no confirmed match, left out.
+  Logic Phase Distortion (cutoff 4200 Hz, resonance 50 %, intensity 60 %, delay 30.3 %, mix 40 %)
+  has no native equivalent: Roar stands in at defaults, tune by ear. Overdrive, Distortion
+  (-> Saturator) and the automated Channel EQ cuts had no values on screen. LFOTool left out.
+  Reverb, Overdrive and Phaser-Flanger are native but not in Justin's listed effects. He later split
+  the part into monophonic notes on separate tracks so each note glides at its own speed.

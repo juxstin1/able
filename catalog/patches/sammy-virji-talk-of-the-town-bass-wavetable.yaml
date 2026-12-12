@@ -1,0 +1,48 @@
+id: sammy-virji-talk-of-the-town-bass-wavetable
+name: "Talk of the Town plucky bass, from Sam Smyers' recreation"
+device: Wavetable
+role: bass
+artists: [Fred again.., Sammy Virji]
+genre: [ukg]
+params:
+  "Transpose": -24
+  "Osc 1 On": "On"
+  "Osc 2 On": "Off"
+  "Sub On": "On"
+  "Sub Transpose": "0"
+  "Amp Attack": "1.00 ms"
+  "Amp Decay": "1.00 s"
+  "Amp Sustain": "100%"
+  "Amp Release": "177 ms"
+  "Flt 1 On": "On"
+  "Flt 1 Type": "Lowpass"
+  "Flt 1 Slope": "24"
+  "Flt 1 Freq": "63 Hz"
+  "Flt 1 Res": "10%"
+  "Env 2 Attack": "0.50 ms"
+  "Env 2 Decay": "731 ms"
+  "Env 2 Sustain": "5%"
+  "Env 2 Release": "219 ms"
+fx:
+  - device: phaser-flanger
+    params: { "Mode": "Phaser" }
+play:
+  pattern: "plucky bass in F# minor at 130 BPM; automate the cutoff up at phrase ends and for brighter sections"
+  part: bass
+sources: [the-talk-of-the-town-fred-again, sam-smyers-talk-of-the-town-bass, keep-a-bass-phaser-out-of-the, bounce-phaser-chorus-or-unison-sounds-to]
+confidence: reconstruction
+names_checked: false
+untested: true
+remarks: >-
+  No firsthand source: Sam Smyers' recreation ("How to Make Fred Again.., Sammy Virji 'Talk of The
+  Town' Bass", qqqqN5Ef5CU; his clip is named "BS Talk of the Town Gbm 130"), translated from Serum.
+  His words: "a plucky bass with this phaser on top"; the brighter parts come from automating the
+  cutoff up. Serum (frames 01:30-02:05): sub sine OCT -2 and osc A Default saw OCT -2 (here Transpose
+  -24 with Sub Transpose 0), RAND 0, mono, env 1 1.0 ms / 0 hold / 1.00 s / 0.0 dB / 177 ms; MG Low 24
+  on sub and A at 63 Hz, res 10 %; env 2 0.5 ms / 731 ms / 5 % / 219 ms on cutoff, range 63 -> 1564 Hz.
+  Hand steps: saw table on Osc 1, mono voicing, route Env 2 to Flt 1 Freq (amount by ear toward that
+  range; MG Low is not one of Wavetable's circuits). The phaser belongs on a return, not inline: he
+  sends about 80 % to a bus with the phaser at 5 poles, feedback "pretty high", mix 100 %, freq
+  "around 367", then an EQ low cut at 95 Hz so it stays off the lows. Serum poles and Live notches
+  differ, so only the mode is set here. Bounce it to audio before finishing: the phaser LFO
+  free-runs and changes every play.
