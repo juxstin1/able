@@ -443,34 +443,46 @@
   claim: Get the high harmonics in a UKG bass by warping the waveform with FM,
     ring mod, hard sync or formant rather than by adding a distortion effect
   topic: bass
-  status: unverified
+  status: corroborated
   sources:
     - video: PSynH9HuAVU
       channel: Bthelick
       t: 891
       cls: reputable
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 1143
   added: 2026-09-06
 - id: use-a-second-oscillator-as-the-distortion
   claim: Use a second oscillator as the distortion source instead of a distortion
     unit because it is far more controlled
   topic: bass
-  status: unverified
+  status: corroborated
   sources:
     - video: PSynH9HuAVU
       channel: Bthelick
       t: 209
       cls: reputable
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 1135
   added: 2026-09-06
 - id: spike-a-short-envelope-into-pitch-at
   claim: Spike a short envelope into pitch at the note start for attack and thump
     on an 808 style bass
   topic: bass
-  status: unverified
+  status: corroborated
   sources:
     - video: PSynH9HuAVU
       channel: Bthelick
       t: 241
       cls: reputable
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 1180
   added: 2026-09-06
 - id: morph-oscillator-one-temporarily-into-a-square
   claim: Morph oscillator one temporarily into a square wave for extra attack
@@ -709,11 +721,15 @@
   claim: Build everything around the bassline - do not try to squeeze a bassline
     in between other sounds
   topic: bass
-  status: unverified
+  status: corroborated
   sources:
     - video: attackmagazine.com/features/interview/zed-bias
       channel: Zed Bias
       cls: firsthand
+    - video: jEdMfr5tLcQ
+      channel: EDM Tips
+      cls: reputable
+      t: 387
   added: 2026-09-06
 - id: wookie-assigned-filter-cutoff-to-the-jd
   claim: Wookie assigned filter cutoff to the JD-800 mod wheel and bent it by hand
@@ -769,11 +785,19 @@
     clean around the driven mid band rather than one distortion across the whole
     bass
   topic: bass
-  status: unverified
+  status: corroborated
   sources:
     - video: attackmagazine.com/technique/synth-secrets/subby-garage-bass
       channel: Attack Magazine
       cls: reputable
+    - video: p2odAAis2go
+      channel: The Producer School
+      cls: generic
+      t: 743
+    - video: ALEIblQ3sR8
+      channel: Letsynthesize
+      cls: generic
+      t: 70
   added: 2026-09-06
 - id: use-a-ghost-trigger-a-silent-kick
   claim: Use a ghost trigger - a silent kick or short noise burst - to drive
@@ -811,6 +835,10 @@
     - video: mixmag.net/bota-m1-organ
       channel: Mixmag
       cls: reputable
+    - video: 32iqAN2Ag0U
+      channel: Bthelick
+      cls: reputable
+      t: 295
   added: 2026-09-06
 - id: mj-cole-on-sincere-the-bass-uses
   claim: MJ Cole on Sincere - the bass uses these minor ninths that I use all the
@@ -1938,12 +1966,20 @@
   claim: A Reese bass is two detuned saws through a lowpass - in Wavetable that is
     one waveform plus unison plus a lowpass, nothing more
   topic: bass
-  status: unverified
+  status: corroborated
   sources:
     - video: NYx9HGDcdEs
       channel: Underdog Electronic Music School
       cls: reputable
       t: 790
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 560
+    - video: p2odAAis2go
+      channel: The Producer School
+      cls: generic
+      t: 601
   added: 2026-09-06
 - id: in-the-arrangement-mute-the-chords-and
   claim: In the arrangement mute the chords and bass and keep everything else -
@@ -2457,6 +2493,10 @@
       channel: Teh Alien
       cls: generic
       t: 640
+    - video: xT6MankEfBI
+      channel: The Mix Room
+      cls: generic
+      t: 310
   added: 2026-09-06
 - id: a-space-laces-bass-on-its-own
   claim: A Space Laces bass on its own is missing two things - a rhythmic element
@@ -2556,12 +2596,16 @@
     processing chain - the compression balances lows mids and highs across all
     of them and the distortion softens the highs with added harmonics
   topic: bass
-  status: unverified
+  status: corroborated
   sources:
     - video: ocrGmmh2kAs
       channel: Cure
       cls: reputable
       t: 81
+    - video: xT6MankEfBI
+      channel: The Mix Room
+      cls: generic
+      t: 265
   added: 2026-09-06
 - id: give-the-sub-a-noise-layer-and
   claim: Give the sub a noise layer and distort the two together so the sub
@@ -3036,3 +3080,561 @@
       cls: generic
       t: 155
   added: 2026-09-07
+- id: a-ukg-sine-reese-is-two-sine
+  claim: A UKG sine Reese is two sine oscillators at OCT -1 detuned to -25 and +25
+    cents over a sine sub at OCT -2, voicing mono - frame 02:55-03:35 shows OSC
+    A FIN -25, OSC B FIN 25 - and the detune amount sets the wobble rate
+  topic: bass
+  status: unverified
+  sources:
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 175
+  added: 2026-12-12
+- id: for-a-ukg-saw-reese-use-few
+  claim: For a UKG saw Reese use few unison voices with unison WIDTH at 0 so the
+    phasing is audible - frame 09:50 shows Serum 2 unison 3, Width 0, Range 2,
+    Linear - rather than seven or more wide voices
+  topic: bass
+  status: corroborated
+  sources:
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 590
+    - video: p2odAAis2go
+      channel: The Producer School
+      cls: generic
+      t: 418
+  added: 2026-12-12
+- id: a-second-oscillator-a-fifth-above-the
+  claim: A second oscillator a fifth above the root (SEM +7) is a standard UKG
+    bass layer - frame 02:25 shows OSC A triangle OCT -1 as the stable sub body
+    and OSC B triangle SEM +7 with 2 unison voices as the harmonic overtone,
+    mono legato
+  topic: bass
+  status: corroborated
+  sources:
+    - video: p2odAAis2go
+      channel: The Producer School
+      cls: generic
+      t: 145
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 790
+  added: 2026-12-12
+- id: the-chris-stussy-all-night-long-bass
+  claim: The Chris Stussy All Night Long bass now common in UKG is two saws at OCT
+    -1 with OSC B at SEM +7, one voice each, mono with portamento, env 2
+    plucking an MG Low 24 cutoff, then a 1/8 ping-pong delay
+  topic: bass
+  status: unverified
+  sources:
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 790
+  added: 2026-12-12
+- id: the-notion-the-days-bass-is-the
+  claim: The Notion The Days bass is the same fifth stack - two saws OCT -1, OSC B
+    SEM +7 - with OSC B fine-tuned +24 cents for a rising and falling level, a
+    filter on the lower oscillator only, then distortion
+  topic: bass
+  status: unverified
+  sources:
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 940
+  added: 2026-12-12
+- id: sammy-virji-s-same-day-cleaning-bass
+  claim: Sammy Virji's Same Day Cleaning bass is an 808-style sine kept relatively
+    clean with a little FM - frame 18:55 shows OSC A sine OCT -2 with Warp PD(B)
+    at 30 percent from OSC B sine OCT -1, RAND 0, amp env 1 ms attack, 518 ms
+    decay, -7.6 dB sustain, 234 ms release, mono
+  topic: bass
+  status: unverified
+  sources:
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 1135
+  added: 2026-12-12
+- id: on-an-808-style-ukg-bass-the
+  claim: On an 808-style UKG bass the release length is what sets the bounce -
+    adjust it to the space between notes rather than cutting notes shorter in
+    the clip
+  topic: bass
+  status: unverified
+  sources:
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 1095
+  added: 2026-12-12
+- id: sam-smyers-virji-inspired-reese-preset-not
+  claim: "Sam Smyers' Virji-inspired Reese preset Not The Same: OSC A 3 unison
+    voices and OSC B 4 voices on the AT ARP 2600 wavetable at OCT -2, OSC C at
+    SEM +7, Filter 1 Low 24, amp env 1 ms, 1.00 s decay, full sustain, 37 ms
+    release, mono, macros for cutoff, chorus, wide layer, detune, perfect 5th,
+    filter LFO, EQ scoop"
+  topic: bass
+  status: unverified
+  sources:
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 735
+  added: 2026-12-12
+- id: pluck-a-sine-reese-by-sending-env
+  claim: Pluck a sine Reese by sending env 2 to a nearly closed lowpass - frame
+    06:50 shows MG Low 12 at 25 Hz, env 2 88 ms attack, 761 ms decay, no sustain
+    - so legato Reese tone works with short bouncy notes
+  topic: bass
+  status: unverified
+  sources:
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 410
+  added: 2026-12-12
+- id: eq-a-saw-reese-with-steep-narrow
+  claim: EQ a saw Reese with steep narrow cuts through the spectrum rather than
+    leaving it full - filling out all the frequencies sounds flat
+  topic: bass
+  status: unverified
+  sources:
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 690
+  added: 2026-12-12
+- id: set-serum-s-oscillator-random-phase-rand
+  claim: Set Serum's oscillator random phase (RAND) to 0 on sine and triangle
+    basses for a stable, repeatable note start
+  topic: bass
+  status: corroborated
+  sources:
+    - video: _2Rfi-dZzLY
+      channel: Sam Smyers
+      cls: reputable
+      t: 1076
+    - video: p2odAAis2go
+      channel: The Producer School
+      cls: generic
+      t: 418
+  added: 2026-12-12
+- id: give-the-reese-overtone-oscillator-its-own
+  claim: Give the Reese overtone oscillator its own filter - in Serum 2 route OSC
+    B through Filter 2 - so resonance, drive and LFO movement only touch the top
+    layer while the sub body stays put
+  topic: bass
+  status: unverified
+  sources:
+    - video: p2odAAis2go
+      channel: The Producer School
+      cls: generic
+      t: 190
+  added: 2026-12-12
+- id: leave-the-sub-oscillator-out-of-a
+  claim: Leave the sub oscillator out of a UKG bass when the kick is already big
+    and long - add it only when the track needs more sub
+  topic: bass
+  status: unverified
+  sources:
+    - video: p2odAAis2go
+      channel: The Producer School
+      cls: generic
+      t: 271
+  added: 2026-12-12
+- id: operator-ukg-warper-bass-voices-1-osc
+  claim: "Operator UKG warper bass: Voices 1, OSC A coarse 0.5 at 0 dB with 105 ms
+    attack and 1.00 s decay as the sub, OSC B coarse 1 at -19 dB with 301 ms
+    attack and 579 ms decay as the FM modulator, so the FM swells in after the
+    note starts"
+  topic: bass
+  status: unverified
+  sources:
+    - video: C1xIRZXJOqQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 125
+  added: 2026-12-12
+- id: fm-in-operator-thins-the-sub-so
+  claim: FM in Operator thins the sub, so follow an FM bass with EQ Three's low
+    band boosted about 6 dB
+  topic: bass
+  status: unverified
+  sources:
+    - video: C1xIRZXJOqQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 140
+  added: 2026-12-12
+- id: every-extra-fm-oscillator-in-operator-adds
+  claim: Every extra FM oscillator in Operator adds pops and clicks on note starts
+    - a lowpass filter after it attenuates them, and Operator does not sound as
+    clean as Wavetable for bass
+  topic: bass
+  status: unverified
+  sources:
+    - video: C1xIRZXJOqQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 143
+  added: 2026-12-12
+- id: operator-nu-warper-osc-a-and-b
+  claim: "Operator nu warper: OSC A and B both coarse 0.5 at 0 dB for a solid sub,
+    OSC C coarse 1 fine 7 at -27 dB and OSC D coarse 2 fine 15 at -29 dB with
+    154 ms attack - the fine offsets on the modulators make the movement"
+  topic: bass
+  status: unverified
+  sources:
+    - video: C1xIRZXJOqQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 530
+  added: 2026-12-12
+- id: operator-deep-ukg-bass-osc-a-coarse
+  claim: "Operator deep UKG bass: OSC A coarse 0.5, OSC B coarse 1 fine 5 at -22
+    dB, OSC C coarse 1 fine 10 at -23 dB, PRD 24 dB lowpass at 1.6 kHz, res 30
+    percent, filter envelope 600 ms decay to 0 sustain, Tone 70 percent"
+  topic: bass
+  status: unverified
+  sources:
+    - video: C1xIRZXJOqQ
+      channel: UK Bass Tutorials
+      cls: reputable
+      t: 700
+  added: 2026-12-12
+- id: the-m1-organ-bass-sounds-a-fifth
+  claim: The M1 organ bass sounds a fifth above the played note, so the line
+    people hum is the fifth - mistaking it for the root puts every other part in
+    the wrong key (Robin S Show Me Love is D minor, not A)
+  topic: bass
+  status: unverified
+  sources:
+    - video: 32iqAN2Ag0U
+      channel: Bthelick
+      cls: reputable
+      t: 128
+  added: 2026-12-12
+- id: because-the-organ-bass-adds-a-fifth
+  claim: Because the organ bass adds a fifth on top, scale degree 2 in a minor key
+    produces a note outside the scale (Dorian) and degree 7 in major produces a
+    sharp fourth (Lydian) - avoid those degrees on organ bass
+  topic: bass
+  status: unverified
+  sources:
+    - video: 32iqAN2Ag0U
+      channel: Bthelick
+      cls: reputable
+      t: 327
+  added: 2026-12-12
+- id: guy-lawrence-disclosure-fakes-an-analog-studio
+  claim: Guy Lawrence (Disclosure) fakes an analog-studio sound in the box with
+    many lanes of automation so the distortion, delay and every effect keeps
+    moving like a jam - each pass is different, nothing is a static setting
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: HEcJ8vHWk88
+      channel: Sol State
+      cls: firsthand
+      t: 294
+  added: 2026-12-12
+- id: guy-lawrence-disclosure-runs-a-soft-synth
+  claim: Guy Lawrence (Disclosure) runs a soft-synth line through Decapitator on
+    Punish at a low drive plus a bitcrusher, and says it immediately makes it
+    sound analog - frame 05:50 shows Punish on, style E
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: HEcJ8vHWk88
+      channel: Sol State
+      cls: firsthand
+      t: 350
+  added: 2026-12-12
+- id: switching-the-distortion-style-on-the-drop
+  claim: Switching the distortion style on the drop, not just the amount, is what
+    made Disclosure's Never Enough drop go completely mad
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: HEcJ8vHWk88
+      channel: Sol State
+      cls: firsthand
+      t: 361
+  added: 2026-12-12
+- id: blend-rc-20-s-wobble-against-the
+  claim: Blend RC-20's wobble against the dry signal with its mix knob rather than
+    running it fully wet, so the phasing comes and goes
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: HEcJ8vHWk88
+      channel: Sol State
+      cls: firsthand
+      t: 409
+  added: 2026-12-12
+- id: rc-20-s-flux-on-the-bitcrusher
+  claim: RC-20's flux on the bitcrusher varies the crush on every note - like ten
+    bitcrushers on different settings - where a normal bitcrusher repeats the
+    same result each time
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: HEcJ8vHWk88
+      channel: Sol State
+      cls: firsthand
+      t: 509
+  added: 2026-12-12
+- id: guy-lawrence-says-hardware-moogs-and-junos
+  claim: Guy Lawrence says hardware Moogs and Junos have a better click at the
+    start of each note than soft synths like the TAL Juno - the note entry is
+    where soft synths fall short
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: HEcJ8vHWk88
+      channel: Sol State
+      cls: firsthand
+      t: 470
+  added: 2026-12-12
+- id: disclosure-programmed-the-909-hats-in-never
+  claim: Disclosure programmed the 909 hats in Never Enough with no two notes the
+    same length, added triplets and rode velocity - there is not a single loop
+    across the whole song, to make it sound alive
+  topic: drums
+  status: unverified
+  sources:
+    - video: HEcJ8vHWk88
+      channel: Sol State
+      cls: firsthand
+      t: 0
+  added: 2026-12-12
+- id: keep-the-kick-short-so-it-leaves
+  claim: Keep the kick short so it leaves room for the sub - Guy Lawrence's Never
+    Enough kick is about 40 ms of body (frame 02:50 shows BigKick body hold
+    about 39 ms) because the track carries a lot of sub
+  topic: mix
+  status: corroborated
+  sources:
+    - video: HEcJ8vHWk88
+      channel: Sol State
+      cls: firsthand
+      t: 166
+    - video: l6um2IpsMMk
+      channel: Ash // From Bedroom 2 Banger
+      cls: generic
+      t: 76
+    - video: 4QkR5ex4Q8k
+      channel: Minosaur
+      cls: generic
+      t: 270
+  added: 2026-12-12
+- id: the-martin-garrix-high-on-life-chord
+  claim: The Martin Garrix High on Life chord sound is a single saw through a
+    lowpass with unison turned way up - frame 05:05 shows Serum 2 unison 13 into
+    MG Low 24 - and the unison is what spreads it from narrow to wide
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: p1-WmITJqBk
+      channel: Alex Rome
+      cls: generic
+      t: 290
+  added: 2026-12-12
+- id: a-filter-envelope-pluck-cutoff-closed-env
+  claim: A filter-envelope pluck (cutoff closed, env 2 opening it, sustain off)
+    tends to sound warmer than an amp-envelope-only sound from the same
+    oscillator
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: p1-WmITJqBk
+      channel: Alex Rome
+      cls: generic
+      t: 1309
+  added: 2026-12-12
+- id: a-pure-sine-sub-is-felt-on
+  claim: A pure sine sub is felt on big speakers but inaudible on phones and
+    laptops - distortion on the sine is what gives it audible character
+  topic: bass
+  status: unverified
+  sources:
+    - video: p1-WmITJqBk
+      channel: Alex Rome
+      cls: generic
+      t: 894
+  added: 2026-12-12
+- id: serum-2-ignores-midi-velocity-until-you
+  claim: Serum 2 ignores MIDI velocity until you map it - one matrix row from Velo
+    to the global Amp destination puts velocity on the whole synth's level at
+    once
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: OWZWJL_DzPs
+      channel: SynthHacker Serum
+      cls: generic
+      t: 47
+  added: 2026-12-12
+- id: space-laces-bounces-sounds-to-audio-and
+  claim: Space Laces bounces sounds to audio and builds with them like Lego - per
+    a Sandworm reconstruction, the source bass is recorded while the filter
+    type, pitch and LFO speed are changed by hand, then the best bits are
+    sequenced into the riff
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: ALEIblQ3sR8
+      channel: Letsynthesize
+      cls: generic
+      t: 40
+  added: 2026-12-12
+- id: sandworm-style-crunch-source-in-serum-2
+  claim: "Sandworm-style crunch source in Serum 2: sub with LFO pitch movement
+    routed Direct, a saw at OCT -2 with 5 unison voices through HPF and LPF
+    warps as crackle routed Direct, and a sine with PD(self) warp for mids - all
+    levels moved by one LFO in envelope mode"
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: ALEIblQ3sR8
+      channel: Letsynthesize
+      cls: generic
+      t: 90
+  added: 2026-12-12
+- id: a-noise-and-sub-bass-needs-a
+  claim: A noise-and-sub bass needs a real midrange layer - in the Sandworm
+    reconstruction a PD(self) sine moved by an LFO supplies it, because "you
+    don't want to just have noise with sub"
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: ALEIblQ3sR8
+      channel: Letsynthesize
+      cls: generic
+      t: 146
+  added: 2026-12-12
+- id: ableton-native-crunch-wavetable-on-the-noise
+  claim: "Ableton-native crunch: Wavetable on the Noise table Broken Filter with
+    LFO 1 at 40 percent amount on wavetable position - higher amounts stop
+    sweeping smoothly - then Redux at 6 bits and 68 percent wet, then two OTTs
+    back to back"
+  topic: sound-design
+  status: unverified
+  sources:
+    - video: GWOo7WhHyV8
+      channel: DECIEVENCE
+      cls: generic
+      t: 125
+  added: 2026-12-12
+- id: in-heavy-bass-drops-keep-only-two
+  claim: In heavy bass drops keep only two layers in the low end and do the
+    stacking in mid and high layers that are noisy, distorted and low-cut - each
+    low layer takes far more room than a high one, so stacking down there is
+    what makes mud
+  topic: mix
+  status: unverified
+  sources:
+    - video: l6um2IpsMMk
+      channel: Ash // From Bedroom 2 Banger
+      cls: generic
+      t: 509
+  added: 2026-12-12
+- id: audition-new-sounds-in-place-while-the
+  claim: Audition new sounds in place while the core sounds play - hot-swap in
+    Ableton - because a sound that sounds good alone means nothing if it does
+    not work with the core sounds
+  topic: workflow
+  status: corroborated
+  sources:
+    - video: jEdMfr5tLcQ
+      channel: EDM Tips
+      cls: reputable
+      t: 418
+    - video: 4QkR5ex4Q8k
+      channel: Minosaur
+      cls: generic
+      t: 381
+  added: 2026-12-12
+- id: pick-the-core-three-or-four-sounds
+  claim: Pick the core three or four sounds first - kick, bass, main clap or
+    snare, main lead or vocal - then choose every other sound against those,
+    working down the hierarchy
+  topic: workflow
+  status: corroborated
+  sources:
+    - video: jEdMfr5tLcQ
+      channel: EDM Tips
+      cls: reputable
+      t: 372
+    - video: 4QkR5ex4Q8k
+      channel: Minosaur
+      cls: generic
+      t: 347
+  added: 2026-12-12
+- id: limit-a-layered-sound-to-three-layers
+  claim: Limit a layered sound to three layers, each chosen for a missing role -
+    frequency range, transient shape or timbre - and if three cannot do it, swap
+    a layer rather than add a fourth
+  topic: workflow
+  status: unverified
+  sources:
+    - video: jEdMfr5tLcQ
+      channel: EDM Tips
+      cls: reputable
+      t: 772
+  added: 2026-12-12
+- id: park-a-sound-that-is-good-but
+  claim: Park a sound that is good but wrong for the track in a separate saved
+    project instead of forcing it in - kept, but out of the way of the track's
+    vibe
+  topic: workflow
+  status: unverified
+  sources:
+    - video: jEdMfr5tLcQ
+      channel: EDM Tips
+      cls: reputable
+      t: 672
+  added: 2026-12-12
+- id: swapping-just-the-kick-or-the-bass
+  claim: Swapping just the kick or the bass is often what transforms an almost
+    finished track that is not quite working
+  topic: workflow
+  status: unverified
+  sources:
+    - video: jEdMfr5tLcQ
+      channel: EDM Tips
+      cls: reputable
+      t: 992
+  added: 2026-12-12
+- id: decide-the-track-s-sonic-world-early
+  claim: Decide the track's sonic world early and reject sounds that do not belong
+    in it - an analog garage track gets no tacky EDM drums or fizzy digital FM
+    synths - so the question becomes does this fit the world, not is this a good
+    synth
+  topic: workflow
+  status: unverified
+  sources:
+    - video: 4QkR5ex4Q8k
+      channel: Minosaur
+      cls: generic
+      t: 473
+  added: 2026-12-12
+- id: glue-several-bass-layers-on-one-bus
+  claim: Glue several bass layers on one bus - frame 03:20 shows H-EQ plus 5.35 dB
+    at 47 Hz and minus 3.8 dB at 200 Hz, then a glue compressor at about 40
+    percent blend, 4:1, medium attack, auto release
+  topic: mix
+  status: unverified
+  sources:
+    - video: xT6MankEfBI
+      channel: The Mix Room
+      cls: generic
+      t: 200
+  added: 2026-12-12
