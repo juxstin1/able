@@ -1,14 +1,29 @@
-# Able
+<h1 align="center">
+  <img src="docs/assets/able.svg" alt="Able — MIDI toolkit for Ableton Live 12" width="100%">
+</h1>
 
-**A TypeScript command-line toolkit for composing and arranging MIDI in Ableton Live 12 on Windows.**
+<p align="center">
+  <strong>Compose MIDI in PowerShell and arrange it in Ableton Live.</strong>
+</p>
 
-Sketch a bass line with Live closed and inspect each note as JSON. When you open Live, use the same key, chords and seed to build a three-part loop, compare variations or turn Session scenes into an Arrangement.
+<p align="center">
+  <a href="#quick-start"><img src="docs/assets/powershell.svg" alt="PowerShell on Windows"></a>
+  <a href="lib/cli/index.ts"><img src="docs/assets/typescript.svg" alt="TypeScript command registry"></a>
+  <a href="#development"><img src="docs/assets/tests.svg" alt="321 offline tests passed"></a>
+  <a href="#development"><img src="docs/assets/coverage.svg" alt="99.27% TypeScript line coverage"></a>
+</p>
 
-[Quick start](#quick-start) · [Connect to Live](#connect-to-live) · [Write clips](#write-clips) · [API map](#api-map) · [Development](#development)
+<p align="center">
+  <a href="#quick-start">Quick&nbsp;start</a> ·
+  <a href="#connect-to-live">Setup</a> ·
+  <a href="#write-clips">Workflows</a> ·
+  <a href="#api-map">API</a> ·
+  <a href="#development">Tests</a>
+</p>
 
 ## Quick start
 
-Use **Node.js 24** and **pnpm 10.28.2**. Run these commands in PowerShell from the repository root. The workspace applies a [local patch](patches/ableton-js@4.1.0.patch) to `ableton-js` during installation.
+Use **Windows**, **Node.js 24** and **pnpm 10.28.2**. Run these commands in PowerShell from the repository root. The workspace applies a [local patch](patches/ableton-js@4.1.0.patch) to `ableton-js` during installation.
 
 ```powershell
 pnpm.cmd install --frozen-lockfile
@@ -17,30 +32,46 @@ pnpm.cmd install --frozen-lockfile
 
 ### Generate an eight-bar bass line
 
-This example runs offline. Each `:2` holds a chord for two bars. Change `--seed` to try another rhythm, or keep the same inputs to reproduce the phrase.
+This UK garage example runs with Live closed and returns 32 MIDI notes as JSON. Each `:2` holds a chord for two bars. Keep the seed to reproduce the phrase or change it to try another rhythm.
 
 ```powershell
 $chords = "Em9:2 Cmaj9:2 Am11:2 Bm7:2"
-$part = .\bin\able.cmd gen ukg bass --key "E minor" --chords $chords --bars 8 --seed 7 --report | ConvertFrom-Json
+$part = .\bin\able.cmd gen ukg bass `
+  --key "E minor" --chords $chords `
+  --bars 8 --seed 7 --report |
+  ConvertFrom-Json
 $part.notes | Select-Object -First 3
 ```
 
-The result contains 32 notes over 32 beats at a suggested 132 BPM. The first three notes should match this output.
+![Piano roll of the 32 generated bass notes over Em9, Cmaj9, Am11 and Bm7. Brighter notes have higher velocity.](docs/assets/ukg-bass.svg)
 
-| Pitch | Start (beats) | Duration (beats) | Velocity |
+<p align="center">
+  <strong>E&nbsp;minor</strong> · 132&nbsp;BPM ·
+  <a href="docs/assets/ukg-bass.mid?raw=true">Download&nbsp;MIDI</a>
+</p>
+
+<details>
+<summary>Check the first three notes against the example</summary>
+
+| MIDI pitch | Start (beats) | Duration (beats) | Velocity |
 | ---: | ---: | ---: | ---: |
 | 40 | 0 | 0.75 | 111 |
 | 40 | 1.5 | 0.5 | 107 |
 | 40 | 2.5 | 0.5 | 110 |
 
-Use `$part.report.checks` to review the generated phrase and `.\bin\able.cmd help gen` to explore the available options.
+The full phrase spans 32 beats. Inspect `$part.report.checks` for the results of the 12 phrase checks.
 
-| Option | Values |
+</details>
+
+### Try another part
+
+Replace `ukg bass` with a different style and part, such as `house keys`. Run `.\bin\able.cmd help gen` for the full list of options.
+
+| Style | Part |
 | --- | --- |
-| Style | `ukg`, `house`, `trap`, `boombap` |
-| Part | `drums`, `hats`, `bass`, `keys`, `keysCalm`, `hook` |
+| `ukg`, `house`, `trap`, `boombap` | `drums`, `hats`, `bass`, `keys`, `keysCalm`, `hook` |
 
-By default, `gen` works from your arguments. Adding `--from-set` reads MIDI from the open Set to infer harmony.
+By default, `gen` works offline. Use `--from-set` to infer harmony from MIDI in the open Set.
 
 ## Connect to Live
 
@@ -73,18 +104,24 @@ To place the bass line from the quick start on an existing MIDI track named `Bas
 
 ```powershell
 $chords = "Em9:2 Cmaj9:2 Am11:2 Bm7:2"
-.\bin\able.cmd gen ukg bass --key "E minor" --chords $chords --bars 8 --seed 7 | .\bin\able.cmd notes "Bass" --bar auto
+.\bin\able.cmd gen ukg bass `
+  --key "E minor" --chords $chords `
+  --bars 8 --seed 7 |
+  .\bin\able.cmd notes "Bass" --bar auto
 ```
 
 To build all three parts together, run `loop`. It creates missing tracks, loads instruments on new tracks and aligns fills across parts. It also saves MIDI files in `out/` and records the loop in `graph/loops.yaml`.
 
 ```powershell
-.\bin\able.cmd loop ukg --key "E minor" --chords "Em9:2 Cmaj9:2 Am11:2 Bm7:2" --bars 8 --seed 7 --bar auto
+$chords = "Em9:2 Cmaj9:2 Am11:2 Bm7:2"
+.\bin\able.cmd loop ukg `
+  --key "E minor" --chords $chords `
+  --bars 8 --seed 7 --bar auto
 ```
 
 `--bar auto` leaves one empty bar after the last Arrangement clip. Replace it with `--scene 2` to write to the second Session scene without launching it. Bars and scenes start at **1**. Object paths and `--slot` start at **0**.
 
-## Other workflows
+### Other workflows
 
 | Command after `.\bin\able.cmd` | Effect |
 | --- | --- |
@@ -97,9 +134,13 @@ To build all three parts together, run `loop`. It creates missing tracks, loads 
 
 ## API map
 
-The [API map](docs/api-map.md#coverage-by-class) compares the TypeScript client and Python bridge with the Live Object Model. The saved scan from 2026-12-14 matches **476 of 588 members (81.0%)** in version 12.4.5. The 112 gaps include 91 functions. Matches include partial and read-only bindings. Running the corresponding operations in Live requires separate verification.
+The [API map](docs/api-map.md#coverage-by-class) compares the TypeScript client and Python bridge with the Live Object Model. The scan includes partial and read-only bindings. Each operation still needs verification in Live.
 
-Query the [saved snapshot](lib/api-snapshot.json) with Live closed. The first query groups missing functions by class. The second lists missing functions on `Clip`.
+| Reference | Matched | Gaps | Missing functions |
+| --- | ---: | ---: | ---: |
+| Live Object Model 12.4.5 | **476 / 588** (81.0%) | 112 | 91 |
+
+Query the [2026-12-14 snapshot](lib/api-snapshot.json) with Live closed. The first query groups missing functions by class. The second lists missing functions on `Clip`.
 
 ```powershell
 .\bin\able.cmd api --kind function --gaps --classes
@@ -118,7 +159,12 @@ pnpm.cmd run test:coverage
 
 The suite uses temporary directories and simulated Live objects. On 2026-12-14, **321 tests passed** with **99.27% line coverage** (8,418 of 8,480 lines). The coverage report lists missed lines in `out/test-coverage.json`.
 
+<details>
+<summary>How line coverage is calculated</summary>
+
 The [coverage reporter](scripts/coverage.ts) counts physical lines in `lib/**/*.ts`, including modules that tests never import. It excludes the interface-only `lib/cli/types.ts` and ignores rewritten copies of `live.ts` and `paths.ts` when merging results. V8 can count blank lines and comments. The metric excludes Python, standalone scripts, branch coverage and behavior inside Live.
+
+</details>
 
 ### CLI troubleshooting
 

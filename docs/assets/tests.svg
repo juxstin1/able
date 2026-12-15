@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="32" viewBox="0 -2 132 32" role="img">
+  <title>321 tests</title>
+  <rect x=".5" y=".5" width="131" height="27" rx="6" fill="#191a1d" stroke="#393b40"/>
+  <g transform="translate(16)"><circle cx="16" cy="14" r="7.5" fill="#85dab6"/><path d="M12.4 14l2.5 2.5 4.7-5" stroke="#142821" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+  <text x="78" y="18.6" text-anchor="middle" fill="#f6f5ef" font-family="Arial, 'Liberation Sans', sans-serif" font-size="13" font-weight="bold">321 tests</text>
+</svg>
