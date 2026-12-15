@@ -113,6 +113,37 @@ test("readMidi: format 1 with several tracks, running status and note-on velocit
   assert.deepEqual(r.notes.map((n) => [n.pitch, n.time, n.duration, n.velocity]).sort((a, b) => a[0] - b[0]), [[36, 0, 2, 100], [38, 1, 1, 80], [60, 0, 2, 90]]);
 });
 
+for (const [status, length] of [[0xf0, 3], [0xf7, 128]]) {
+  test("readMidi preserves notes and delta times after a " + length + "-byte SysEx event", () => {
+    const file = path.join(tmp, "sysex-" + length + ".mid");
+    const body = [
+      0, 0x90, 60, 100,
+      24, status, ...vlq(length), ...Array(length - 1).fill(0x01), 0xf7,
+      72, 0x80, 60, 0,
+      0, 0x90, 64, 80,
+      48, 0x80, 64, 0,
+      0, 0xff, 0x2f, 0,
+    ];
+    fs.writeFileSync(file, smf(0, 96, [trkRaw(body)]));
+    assert.deepEqual(readMidi(file).notes, [
+      { pitch: 60, time: 0, duration: 1, velocity: 100 },
+      { pitch: 64, time: 1, duration: 0.5, velocity: 80 },
+    ]);
+  });
+}
+
+test("readMidi rejects a SysEx payload that would cross into the next track", () => {
+  const file = path.join(tmp, "short-sysex.mid");
+  fs.writeFileSync(file, smf(1, 96, [trkRaw([0, 0xf0, 6, 0x01]), trk([])]));
+  assert.throws(() => readMidi(file), /truncated SysEx/);
+});
+
+test("readMidi reports an unsupported event instead of parsing the remaining bytes as notes", () => {
+  const file = path.join(tmp, "bad-status.mid");
+  fs.writeFileSync(file, smf(0, 96, [trkRaw([0, 0xf4, 0, 0xff, 0x2f, 0])]));
+  assert.throws(() => readMidi(file), /unhandled status byte 0xf4/);
+});
+
 test("readMidi rejects files that are not MIDI or use SMPTE time", () => {
   const a = path.join(tmp, "not.mid");
   fs.writeFileSync(a, "RIFF....");

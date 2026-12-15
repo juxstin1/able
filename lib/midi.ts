@@ -182,7 +182,10 @@ export function readMidi(file: string): { notes: Note[]; ppq: number; bpm?: numb
         if (metaType === 0x51 && len === 3) bpm = 60_000_000 / ((buf[pos] << 16) | (buf[pos + 1] << 8) | buf[pos + 2]);
         pos += len;
       } else if (status === 0xf0 || status === 0xf7) {
-        pos += vlqRead();
+        // Read the length first so the skip starts after the variable-width length field.
+        const size = vlqRead();
+        if (size < 0 || pos + size > Math.min(trackEnd, buf.length)) throw new Error(`${file}: truncated SysEx event`);
+        pos += size;
       } else if (type === 0x90 || type === 0x80) {
         const note = u8();
         const vel = u8();
