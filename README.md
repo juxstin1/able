@@ -61,6 +61,19 @@ node_modules/.bin/tsx scripts/loop.ts house --scene 2 --seed 7    # full loop in
 node_modules/.bin/tsx scripts/arrange-build.ts songs/ukg.yaml     # lines built scenes up in Arrangement
 ```
 
+## Offline tests
+
+Run `npm.cmd test` for the suite or `npm.cmd run test:coverage` for the suite with line coverage
+on Node 24. Both use temporary directories and simulated Live objects. The coverage command
+uses Node's built-in test runner and source maps. It writes missed line numbers to
+`out/test-coverage.json` and prints per-file totals.
+
+The report counts physical lines in `lib/**/*.ts` including files no test imports. It skips
+the interface-only `lib/cli/types.ts`. It merges line hits from disposable copies by source path,
+ignoring the sandbox versions of `live.ts` and `paths.ts` because those can be rewritten.
+V8 ranges can include comments and blank lines. The percentage measures line coverage only.
+Python, standalone scripts, branch coverage and checks in Ableton are outside this metric.
+
 ## Layout
 
 | | |

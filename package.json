@@ -6,7 +6,8 @@
   "scripts": {
     "tsx": "tsx",
     "map:api": "python scripts/api_snapshot.py && tsx scripts/api-map.ts",
-    "test": "node --import tsx --test \"test/**/*.test.ts\""
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "test:coverage": "node --enable-source-maps --import tsx --test --test-concurrency=4 --experimental-test-coverage --test-coverage-include=\"lib/**/*.ts\" --test-coverage-include=\"**/able-test-*/lib/**/*.ts\" --test-reporter=./scripts/coverage.ts \"test/**/*.test.ts\""
   },
   "keywords": [],
   "author": "",
