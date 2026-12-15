@@ -29,6 +29,7 @@ export interface Snapshot {
   inspection: {
     children?: Record<string, Record<string, [string, boolean]>>;
     fields?: Record<string, string[]>;
+    devices?: Record<string, string[]>;
   };
 }
 
@@ -50,6 +51,7 @@ export interface Member {
   getter?: string;
   namespace?: string;
   path?: string;
+  command?: string;
   direct?: string;
   handler?: string;
   note?: string;
@@ -60,6 +62,9 @@ type Kind = keyof typeof NS;
 const inspectKinds: Record<string, Kind> = {
   Chain: "chain", DrumChain: "chain", ChainMixerDevice: "chainMixer",
   DrumPad: "pad", Sample: "sample", TakeLane: "lane",
+};
+const reportKinds: Record<string, Kind> = {
+  Song: "song", Scene: "scene", Track: "track", Clip: "clip", Device: "device", DeviceParameter: "param",
 };
 
 // Follow each kind once, even when a rack contains another rack. The inspect
@@ -120,14 +125,20 @@ export function members(data: Snapshot, surface: Surface): Member[] {
     const edge = edges.get(pathKind + "." + name);
     const call = kind === "function";
     const inspected = !call && parent && (edge?.inspect || (inspectKind && data.inspection.fields?.[inspectKind]?.includes(name)));
+    const profile = device ? "device" : reportKinds[object];
+    const report = installed.reports && parent && profile && profile === pathKind && kind === "property" &&
+      (surface === "python" || access.includes("get")) && (device
+        ? data.inspection.devices?.[object]?.includes(name)
+        : data.inspection.fields?.[profile]?.includes(name));
+    const command = report ? `able inspect "${parent}" ${name}` : undefined;
     if (inspected) namespace = "inspect";
     const routed = namespace && reachable.has(namespace);
     const method = call ? binding?.calls[name] : undefined;
     const pooled = installed.groove && ((object === "Song" && name === "groove_pool") ||
       (object === "Clip" && name === "groove") || (object === "Groove" && name !== "canonical_parent"));
-    const direct = inspected ? "remote-script/Inspect.py" : pooled ? "remote-script/patch.py" : viaEnvelope ? "lib/envelope.ts"
+    const direct = inspected || report ? "remote-script/Inspect.py" : pooled ? "remote-script/patch.py" : viaEnvelope ? "lib/envelope.ts"
       : call ? data.direct[namespace + "." + name] : undefined;
-    const handler = inspected ? "get_prop" : viaEnvelope ? "insert_envelope_step"
+    let handler = inspected ? "get_prop" : viaEnvelope ? "insert_envelope_step"
       : namespace && handlers[namespace]?.find((fn) => call ? fn === name : fn === "get_" + name);
     // Application's version methods arrive via get_prop, whose dispatch looks up get_<prop>.
     const getter = call && handler?.startsWith("get_") && binding?.get.includes(name.slice(4)) ? name.slice(4) : undefined;
@@ -137,7 +148,7 @@ export function members(data: Snapshot, surface: Surface): Member[] {
     const eventOnly = surface === "lom" && access.length === 1 && access[0] === "observe";
     const type = ref.lom[object]?.[name]?.type;
     const child = type && Object.hasOwn(ref.pages, type.replace(/^list of /, ""));
-    const path = !routed || call || eventOnly || !parent || (inspectKind && !inspected) ? undefined :
+    const path = !routed || call || eventOnly || !parent || (inspectKind && !inspected) || (report && !typed.length) ? undefined :
       edge?.example ?? (child && !pooled ? undefined : parent + "." + name);
     let status: Status;
     let note: string | undefined;
@@ -149,6 +160,11 @@ export function members(data: Snapshot, surface: Surface): Member[] {
       if (child && !handler && name !== "view") note = "Typed name only. Child ID conversion is missing";
     } else if (direct) {
       status = "direct";
+      if (report) {
+        namespace = "inspect";
+        handler = "describe";
+        note = device ? "Read-only. Requires this device class at the example index" : "Read-only inspection";
+      }
       if (inspected) note = "Read-only inspection";
       if (pooled) note = "Groove patch. The pool returns a list of groove summaries";
       if (viaEnvelope) note = "Used inside the Session clip step writer. No standalone envelope ID";
@@ -164,7 +180,7 @@ export function members(data: Snapshot, surface: Surface): Member[] {
     }
     const url = surface === "lom" ? ref.lomUrl + ref.pages[object] + "/#" + name
       : ref.pythonUrl + "Live." + py.module + ".runtime/";
-    rows.push({ object, name, kind, status, access, typed, method, getter, namespace, path, direct, handler, note, url,
+    rows.push({ object, name, kind, status, access, typed, method, getter, namespace, path, command, direct, handler, note, url,
       type: surface === "lom" ? type : undefined });
   }
   if (surface === "lom") {
@@ -194,9 +210,10 @@ export function counts(rows: Member[]) {
   return result;
 }
 
-export function patches({ handlers: h }: Snapshot) {
+export function patches({ handlers: h, direct }: Snapshot) {
   return {
     inspection: h.inspect?.includes("get_prop") ?? false,
+    reports: !!(h.inspect?.includes("describe") && direct["inspect.describe"]),
     batch: !!h.batch?.includes("run"),
     groove: !!h.groove && h.song?.includes("get_groove_pool") && h.clip?.includes("get_groove") && h.clip?.includes("set_groove"),
     sessionEnvelope: h.clip?.includes("insert_envelope_step") && h.clip?.includes("clear_envelope_for_param"),

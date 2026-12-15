@@ -4,10 +4,38 @@ import { getOp, batch, results, getProps, deviceParams } from "../batch.js";
 import { NOTE_NAMES, isOurClip, OWN_MARK } from "../midi.js";
 import { padsFor } from "../kits.js";
 import { parseArgs, str } from "./args.js";
+import { parsePath, resolve } from "./path.js";
 import { resolveDevice, resolveTrack } from "./refs.js";
 import type { Command } from "./types.js";
 
 const clean = (n: string) => n.replace(OWN_MARK, "");
+
+export const inspect: Command = {
+  summary: "read settings and option labels for a song, track, scene, clip, device or nested object",
+  usage: "able inspect [object-path] [field ...]",
+  help: [
+    "Defaults to song. Omit fields to read the object's available settings in one report.",
+    "Also accepts parameters, samples, rack chains, pads and take lanes. See able help paths.",
+    "Values retain numeric indices. Labels resolve option names. Unavailable lists individual read errors.",
+    'able inspect "track[Keys].device[Drift]" voice_mode_index voice_count_index',
+    'able inspect "track[0].device[0].chain[0].device[0]"',
+    "Requires the inspection patch and a running Live instance.",
+  ].join("\n"),
+  async run([path = "song", ...fields], ctx) {
+    const steps = parsePath(path);
+    if (fields.some((f) => !/^[a-z][a-z0-9_]*$/.test(f)) || new Set(fields).size !== fields.length) {
+      throw new Error(this.usage);
+    }
+    const live = await ctx.live();
+    const { node, prop } = await resolve(live, steps);
+    if (prop) throw new Error("Use an object path and separate field names with spaces. " + this.usage);
+    if (node.raw === null) throw new Error(path + " is empty");
+    if (["mixer", "chainMixer", "slot", "groove"].includes(node.kind)) {
+      throw new Error("Use able get for " + node.kind + " paths");
+    }
+    return live.sendCommand({ ns: "inspect", nsid: node.nsid, name: "describe", args: { kind: node.kind, fields } });
+  },
+};
 
 export const status: Command = {
   summary: "tempo, transport, every track with its devices",

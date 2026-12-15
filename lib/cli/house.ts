@@ -21,7 +21,7 @@ export const JOURNAL = path.join(OUT, "able-journal.jsonl");
 const JOURNAL_MAX = 2_000_000; // bytes; past this the file rolls over to able-journal.1.jsonl
 
 /** Commands that never write to Live. Not journaled, and never open an undo step in `batch`. */
-export const READ_ONLY: ReadonlySet<string> = new Set(["status", "track", "params", "find", "tags", "get", "clips", "help", "gen", "levels", "liked", "verdict", "harmony", "log", "daemon", "melodies", "patches", "api"]);
+export const READ_ONLY: ReadonlySet<string> = new Set(["status", "track", "params", "find", "tags", "get", "clips", "help", "gen", "levels", "liked", "verdict", "harmony", "log", "daemon", "melodies", "patches", "api", "inspect"]);
 /** Read-only commands that write to Live when given one of these flags (`patches --check-live` loads devices on lab tracks). */
 const WRITES_WITH: Readonly<Record<string, string>> = { patches: "--check-live" };
 

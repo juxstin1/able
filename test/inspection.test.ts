@@ -1,13 +1,15 @@
 // Real path resolution and real Python handlers on each side of an offline JSON pipe.
-import { test } from "node:test";
+import { test, type TestContext } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 import type { Ableton } from "ableton-js";
 import { getPath, setPath } from "../lib/cli/path.js";
+import { lookup } from "../lib/cli/index.js";
+import type { Ctx } from "../lib/cli/types.js";
 import { ROOT } from "../lib/paths.js";
 
-test("read-only rack, sample, groove and take lane paths against the staged bridge", { timeout: 15000 }, async (t) => {
+function fixture(t: TestContext) {
   const child = spawn("python", ["-B", "test/helpers/inspection.py"], { cwd: ROOT, windowsHide: true });
   let stderr = "";
   child.stderr.on("data", (chunk) => { stderr += chunk; });
@@ -17,9 +19,9 @@ test("read-only rack, sample, groove and take lane paths against the staged brid
     assert.equal(await closed, 0, stderr);
   });
   const replies = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
-  const live = {
-    async sendCommand(op: { name: string }) {
-      assert.equal(op.name, "get_prop");
+  return {
+    async sendCommand(op: { name: string; ns: string }) {
+      assert.ok(op.name === "get_prop" || (op.ns === "inspect" && op.name === "describe"));
       child.stdin.write(JSON.stringify(op) + "\n");
       const reply = await replies.next();
       if (reply.done) throw new Error("Fixture closed. " + stderr);
@@ -28,6 +30,56 @@ test("read-only rack, sample, groove and take lane paths against the staged brid
       return result.value;
     },
   } as unknown as Ableton;
+}
+
+test("inspect reports with class-specific labels, partial failures and only read operations", { timeout: 15000 }, async (t) => {
+  const live = fixture(t);
+  const cmd = lookup("inspect")!;
+  const ctx = { live: async () => live } as Ctx;
+  const report = (...args: string[]) => cmd.run(args, ctx) as Promise<any>;
+  const track = "track[Drums]";
+  const drift = track + ".device[Keys]";
+  const nested = track + ".device[Kit].chain[0].device[Layers].chain[0].device[Bass]";
+  assert.deepEqual((await report()).values.scale_intervals, [0, 2, 4, 5, 7, 9, 11]);
+  assert.deepEqual((await report("scene[0]", "time_signature_enabled", "time_signature_numerator")).values,
+    { time_signature_enabled: true, time_signature_numerator: 3 });
+  assert.equal((await report(track, "performance_impact")).values.performance_impact, 0.05);
+  assert.equal((await report(track + ".arr[0]", "sample_rate")).values.sample_rate, 44100);
+  assert.equal((await report(track + ".lane[B].arr[0]", "is_take_lane_clip")).values.is_take_lane_clip, true);
+  assert.equal((await report(track + ".device[1].param[0]", "display_value")).values.display_value, -3.1);
+  assert.equal((await report(track + ".device[1].sample", "texture_flux")).values.texture_flux, 0.4);
+  assert.equal(await getPath(live, track + ".device[1].sample.beats_transient_loop_mode"), 1);
+  assert.deepEqual((await report(track + ".device[1]", "voices", "retrigger")).values, { voices: 8, retrigger: false });
+  const full = await report(drift);
+  assert.equal(full.profile, "DriftDevice");
+  assert.equal(full.values.voice_mode_index, 0);
+  assert.equal(full.labels.voice_mode_index, "Poly");
+  assert.equal(full.labels.mod_matrix_source_1_index, "LFO");
+  assert.deepEqual(full.values.mod_matrix_target_1_list, []);
+  assert.equal(full.labels.mod_matrix_target_1_index, null);
+  assert.equal(full.values.voice_count_index, -1);
+  assert.equal(full.labels.voice_count_index, null);
+  assert.match(full.unavailable.pitch_bend_range, /RuntimeError: mode not available/);
+  assert.ok(!("pitch_bend_range" in full.values));
+  assert.deepEqual(await report(nested, "oscillator_1_wavetable_index", "oscillator_1_wavetable_category"), {
+    profile: "WavetableDevice",
+    values: { oscillator_1_wavetable_index: 1, oscillator_1_wavetable_category: 0 },
+    labels: { oscillator_1_wavetable_index: "Saw", oscillator_1_wavetable_category: "Basic" },
+    unavailable: {},
+  });
+  assert.deepEqual(await getPath(live, nested + ".oscillator_1_wavetables"), ["Sine", "Saw"]);
+  assert.deepEqual((await report(track + ".device[Comp]", "available_input_routing_channels", "input_routing_type")).values,
+    { available_input_routing_channels: [{ display_name: "Post FX", layout: 2 }], input_routing_type: { display_name: "Kit", category: 1 } });
+  await assert.rejects(report(drift, "presets"), /Unsupported field for DriftDevice/);
+  await assert.rejects(report(drift, "randomize_macros"), /Unsupported field/);
+  await assert.rejects(report(drift, "name", "name"), /able inspect/);
+  await assert.rejects(report(drift, "__class__"), /able inspect/);
+  await assert.rejects(report(drift + ".name"), /object path/);
+  await assert.rejects(report(track + ".device[Empty].sample"), /is empty/);
+});
+
+test("read-only rack, sample, groove and take lane paths against the staged bridge", { timeout: 15000 }, async (t) => {
+  const live = fixture(t);
   const read = (path: string) => getPath(live, path);
   const track = "track[Drums]";
   const kit = track + ".device[Kit]";

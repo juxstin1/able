@@ -57,7 +57,7 @@ def stage(folder):
     for cls, required in {
         "Groove": {"serialize_groove"}, "Song": {"get_groove_pool"},
         "Clip": {"get_groove", "set_groove", "insert_envelope_step", "clear_envelope_for_param"},
-        "Inspect": {"get_prop", "set_prop", "get_ns"},
+        "Inspect": {"get_prop", "set_prop", "get_ns", "describe"},
     }.items():
         tree = ast.parse((folder / (cls + ".py")).read_bytes())
         methods = {fn.name for c in tree.body if isinstance(c, ast.ClassDef) and c.name == cls

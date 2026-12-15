@@ -1,7 +1,7 @@
 // Command registry for the `able` CLI. Argument parsing lives in each command, inside the daemon.
 import { parseArgs } from "./args.js";
 import { api } from "./api.js";
-import { status, track, params, clips } from "./inspect.js";
+import { status, track, params, clips, inspect } from "./inspect.js";
 import { get, set, tune, raw } from "./edit.js";
 import { newTrack, load } from "./tracks.js";
 import { gen, notes } from "./notes.js";
@@ -75,7 +75,7 @@ Numbers: paths and --slot are 0-based. fire / --scene / --bar are 1-based, as in
 
 export const COMMANDS: Record<string, Command> = {
   status, track, params, find, tags, get, set, tune, "new-track": newTrack, load, notes, gen, clips, fire, play, stop, tempo, levels, batch: batchCmd, raw, clear: clearCmd, mute: muteCmd, log: logCmd,
-  arrange, verdict, liked, harmony, loop, audition, melodies, patch, patches, api,
+  arrange, verdict, liked, harmony, loop, audition, melodies, patch, patches, api, inspect,
   help: {
     summary: "this list; `able help <command>`; `able help paths`",
     usage: "able help [command|paths]",

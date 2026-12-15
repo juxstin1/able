@@ -102,7 +102,7 @@ function render(more=false){
   const matches=data[tab].filter(r=>{
     if(tab==="commands")return [r.name,r.usage,r.summary].join(" ").toLowerCase().includes(q);
     return (!obj||r.object===obj)&&(!status||(status==="gaps"?!["typed","direct"].includes(r.status):r.status===status))&&
-      [r.object+"."+r.name,r.path,r.method,r.handler,r.kind,r.namespace,r.direct].join(" ").toLowerCase().includes(q);
+      [r.object+"."+r.name,r.path,r.command,r.method,r.handler,r.kind,r.namespace,r.direct].join(" ").toLowerCase().includes(q);
   });
   $("count").textContent=matches.length?"Showing "+Math.min(matches.length,limit)+" of "+matches.length+" results":"No matches. Try another search or reset the filters.";
   $("more").hidden=matches.length<=limit;
@@ -119,6 +119,7 @@ function render(more=false){
     if(r.namespace)el("small",r.namespace+(r.handler?" · "+r.handler:""),binding);
     const detail=cell();
     if(r.path)el("code",r.path,detail);
+    if(r.command)el("code",r.command,detail);
     if(r.note)el("small",r.note,detail);
     if(!detail.childNodes.length)detail.textContent="—";
   }

@@ -179,8 +179,8 @@ def inspection(folder, handlers):
     tree = ast.parse((folder / "Inspect.py").read_bytes())
     tables = {node.targets[0].id: ast.literal_eval(node.value) for node in tree.body
               if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)
-              and node.targets[0].id in {"CHILDREN", "FIELDS"}}
-    return dict(children=tables["CHILDREN"], fields=tables["FIELDS"])
+              and node.targets[0].id in {"CHILDREN", "FIELDS", "DEVICE_FIELDS"}}
+    return dict(children=tables["CHILDREN"], fields=tables["FIELDS"], devices=tables.get("DEVICE_FIELDS", {}))
 
 
 def main():

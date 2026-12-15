@@ -79,6 +79,38 @@ test("device members stay on the declaring class and require a real parent route
   for (const r of lom) if (r.path) assert.ok(parsePath(r.path).length);
 });
 
+test("reports require the exact profile, a reachable object and both ends of the describe command", () => {
+  const key = "DriftDevice.voice_mode_index";
+  const voice = row(key);
+  assert.equal(voice.status, "direct");
+  assert.equal(voice.handler, "describe");
+  assert.equal(voice.namespace, "inspect");
+  assert.equal(voice.command, 'able inspect "song.track[0].device[0]" voice_mode_index');
+  assert.equal(voice.path, undefined);
+  assert.deepEqual(voice.typed, []);
+  assert.equal(row(key, py).command, voice.command);
+  assert.equal(row("Device.name").status, "typed");
+  assert.equal(row("PluginDevice.is_editor_open").status, "unknown");
+  assert.equal(row("Clip.playing_status").command, undefined);
+  assert.equal(row("Sample.tones_grain_size").handler, "get_prop");
+  assert.equal(row("DeviceParameter.display_value").command, 'able inspect "song.track[0].device[0].param[0]" display_value');
+  for (const r of lom.filter((r) => r.command)) {
+    assert.equal(r.kind, "property");
+    assert.ok(r.access.includes("get"));
+    assert.ok(parsePath(r.command!.split('"')[1]).length);
+  }
+  for (const remove of ["handler", "client", "profile", "route"]) {
+    const data = structuredClone(scan);
+    if (remove === "handler") data.handlers.inspect = ["get_prop"];
+    if (remove === "client") delete data.direct["inspect.describe"];
+    if (remove === "profile") delete data.inspection.devices!.DriftDevice;
+    if (remove === "route") data.handlers.track = data.handlers.track.filter((op) => op !== "get_devices");
+    const orphan = row(key, members(data, "lom"));
+    assert.equal(orphan.status, remove === "route" ? "bridge" : "candidate");
+    assert.equal(orphan.command, undefined);
+  }
+});
+
 test("patch checks reject partial installation and inspection requests never open an undo step", async () => {
   const altered = structuredClone(scan);
   altered.handlers.clip = ["insert_envelope_step"];
@@ -86,6 +118,7 @@ test("patch checks reject partial installation and inspection requests never ope
   altered.handlers.clip.push("clear_envelope_for_param");
   assert.equal(patches(altered).sessionEnvelope, true);
   assert.equal(mayWrite(["batch"], '[["api","Track","--gaps"]]'), false);
+  assert.equal(mayWrite(["batch"], '[["inspect","track[0].device[0]"]]'), false);
   const cmd = lookup("api")!;
   const run = (...args: string[]) => cmd.run(args, { live: () => assert.fail("no Live connection") } as unknown as Ctx) as Promise<any>;
   assert.equal((await run()).total, lom.length);

@@ -14,6 +14,56 @@ from unittest.mock import MagicMock
 ROOT = Path(__file__).resolve().parents[2]
 
 
+class DriftDevice(Obj):
+    @property
+    def pitch_bend_range(self):
+        raise RuntimeError("mode not available")
+
+    @property
+    def not_declared(self):
+        raise AssertionError("inspected outside the profile")
+
+
+def verify_profiles(inspect, ids):
+    module = importlib.import_module("fixture.Inspect")
+    ref = json.loads((ROOT / "lib/api-snapshot.json").read_text())["reference"]
+    for profile, fields in module.DEVICE_FIELDS.items():
+        assert fields and len(set(fields)) == len(fields)
+        assert set(fields) <= set(ref["python"][profile]["properties"])
+        obj = type(profile, (Obj,), {})(name="Renamed", class_name="Other", type="instrument")
+        for field in fields:
+            spec = ref["lom"].get(profile, {}).get(field, {})
+            if "access" in spec:
+                assert "get" in spec["access"] and spec["kind"] == "property"
+            vector = spec.get("type") == "StringVector" or field.endswith("_list")
+            value = ("First", "Second") if vector else 1
+            if "routing_channel" in field or "routing_type" in field:
+                port = Obj(display_name="Port", category=1, layout=2)
+                value = (port,) if field.startswith("available") else port
+            if field == "macros_mapped":
+                value = (False, True)
+            setattr(obj, field, value)
+        result = inspect.describe(ids.save_obj(obj), "device", list(fields))
+        assert result["profile"] == profile
+        assert result["unavailable"] == {}, result
+        assert set(result["values"]) == set(fields)
+        json.dumps(result, allow_nan=False)
+    class Enum:
+        def __int__(self):
+            return 0
+    plugin = Obj(class_name="PluginDevice", presets=("One", "Two"), selected_preset_index=Enum())
+    key = ids.save_obj(plugin)
+    assert inspect.describe(key, "device", ["selected_preset_index"])["labels"] == {"selected_preset_index": "One"}
+    plugin.presets = "broken"
+    plugin.latency_in_ms = float("nan")
+    plugin.latency_in_samples = lambda: 1
+    bad = inspect.describe(key, "device", ["presets", "latency_in_ms", "latency_in_samples"])
+    assert not bad["values"] and len(bad["unavailable"]) == 3
+    generic = Obj(name="Drift", class_name="Unknown", voice_mode_index=0)
+    result = inspect.describe(ids.save_obj(generic), "device")
+    assert result["profile"] == "Device" and "voice_mode_index" not in result["values"]
+
+
 def fixture(folder):
     src = ROOT / "node_modules/ableton-js/midi-script"
     for f in src.glob("*.py"):
@@ -42,13 +92,25 @@ def fixture(folder):
     def handler(name):
         return getattr(importlib.import_module("fixture." + name), name)
 
-    param = Obj(name="Gain", value=0.7, min=0, max=1, is_quantized=False)
+    param = Obj(name="Gain", value=0.7, min=0, max=1, is_quantized=False, display_value=-3.1)
     mixer = Obj(volume=param, panning=param, sends=[param], chain_activator=param)
     marker = Obj(beat_time=1.5, sample_time=22050)
-    sample = Obj(file_path="Kick.wav", sample_rate=44100, length=88200, slices=(5, 109, 2000), warp_markers=[marker])
-    simpler = Obj(name="Simpler", class_name="OriginalSimpler", type="instrument", sample=sample, parameters=[param])
+    sample = Obj(file_path="Kick.wav", sample_rate=44100, length=88200, slices=(5, 109, 2000),
+                 warp_markers=[marker], texture_flux=0.4, beats_transient_loop_mode=1)
+    simpler = Obj(name="Simpler", class_name="OriginalSimpler", type="instrument", sample=sample, parameters=[param],
+                  retrigger=False, voices=8)
+    drift = DriftDevice(name="Keys", class_name="Drift", type="instrument", voice_mode_index=0,
+                        voice_mode_list=("Poly", "Mono"), mod_matrix_source_1_index=2,
+                        mod_matrix_source_1_list=("None", "Env", "LFO"), voice_count_index=-1,
+                        voice_count_list=("4", "8"), mod_matrix_target_1_list=(), mod_matrix_target_1_index=3)
+    wave = Obj(name="Bass", class_name="InstrumentVector", type="instrument",
+               oscillator_1_wavetable_index=1, oscillator_1_wavetables=("Sine", "Saw"),
+               oscillator_1_wavetable_category=0, oscillator_wavetable_categories=("Basic",))
+    channel = Obj(display_name="Post FX", layout=2)
+    compressor = Obj(name="Comp", class_name="Compressor2", type="audio_effect",
+                     available_input_routing_channels=(channel,), input_routing_type=Obj(display_name="Kit", category=1))
     empty = Obj(name="Empty", class_name="OriginalSimpler", type="instrument", sample=None)
-    inner = Obj(name="Layer", devices=[simpler, empty], mixer_device=mixer)
+    inner = Obj(name="Layer", devices=[simpler, empty, wave], mixer_device=mixer)
     rack = Obj(name="Layers", class_name="InstrumentGroupDevice", type="instrument", chains=[inner])
     kick = Obj(name="Kick chain", devices=[rack], mixer_device=mixer, in_note=36)
     clap = Obj(name="Clap chain", devices=[empty], mixer_device=mixer)
@@ -56,11 +118,14 @@ def fixture(folder):
         ("Kick", 36, [kick]), ("Clap", 39, [clap]), ("Clap", 40, []), ("Kick 2", 41, [])]]
     kit = Obj(name="Kit", type="instrument", class_name="DrumGroupDevice", drum_pads=pads,
               visible_drum_pads=pads[:2], chains=[kick, clap], return_chains=[inner], chain_selector=param)
-    clip = Obj(name="Take", start_time=4, end_time=8, is_audio_clip=True, is_midi_clip=False, file_path="Take.wav")
-    track = Obj(name="Drums", devices=[kit, simpler, empty], color=0, color_index=0, is_foldable=False, is_grouped=False,
+    clip = Obj(name="Take", start_time=4, end_time=8, is_audio_clip=True, is_midi_clip=False, file_path="Take.wav",
+               is_take_lane_clip=True, sample_rate=44100, color=0, color_index=0, muted=False)
+    track = Obj(name="Drums", devices=[kit, simpler, empty, drift, compressor], color=0, color_index=0,
+                is_foldable=False, is_grouped=False, performance_impact=0.05, arrangement_clips=[clip],
                 take_lanes=[Obj(name="A", arrangement_clips=[]), Obj(name="B", arrangement_clips=[clip])])
     groove = Obj(name="Swing", base=1, timing_amount=0.6, quantization_amount=0, random_amount=0, velocity_amount=0)
-    song = Obj(tracks=[track], groove_pool=Obj(grooves=[groove]))
+    scene = Obj(name="Intro", color=1, time_signature_enabled=True, time_signature_numerator=3)
+    song = Obj(tracks=[track], scenes=[scene], groove_pool=Obj(grooves=[groove]), scale_intervals=(0, 2, 4, 5, 7, 9, 11))
     host = Obj(song=lambda: song)
     handlers = {name.lower(): handler(name)(host, None) for name in ("Song", "Track", "Device", "Inspect", "Groove")}
 
@@ -77,9 +142,14 @@ def fixture(folder):
     session.clear_envelope.assert_called_once_with(param)
 
     inspect = handlers["inspect"]
+    verify_profiles(inspect, ids)
     key = inspect.get_prop(ids.save_obj(kit), "device", "drum_pads")[0]["id"]
     assert key not in ids.obj_ids
     for op in (lambda: inspect.set_prop(key, "name", "bad"),
+               lambda: inspect.describe(key, "device", ["name"]),
+               lambda: inspect.describe(ids.save_obj(drift), "device", ["not_declared"]),
+               lambda: inspect.describe(ids.save_obj(drift), "device", ["name", "name"]),
+               lambda: inspect.describe(ids.save_obj(drift), "device", "name"),
                lambda: inspect.get_prop(key, "chain", "name"),
                lambda: inspect.get_prop(key, "pad", "delete_all_chains"),
                lambda: inspect.get_prop("expired", "pad", "name")):
@@ -100,10 +170,14 @@ def serve():
         for line in sys.stdin:
             request = json.loads(line)
             try:
-                assert request["name"] == "get_prop"
                 handler = handlers[request["ns"]]
                 obj = handler.get_ns(request.get("nsid"))
-                value = handler.get_prop(obj, **request["args"])
+                if request["name"] == "describe" and request["ns"] == "inspect":
+                    value = handler.describe(obj, **request["args"])
+                    json.dumps(value, allow_nan=False)
+                else:
+                    assert request["name"] == "get_prop"
+                    value = handler.get_prop(obj, **request["args"])
                 result = json.dumps({"value": value}, default=list)
             except Exception as exc:
                 result = json.dumps({"error": str(exc)})

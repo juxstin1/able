@@ -32,7 +32,7 @@ Copy `node_modules/ableton-js/midi-script` into
 `Documents/Ableton/User Library/Remote Scripts/AbletonJS`, then turn it on in Live: Preferences >
 Link, Tempo & MIDI > enable **AbletonJS**.
 
-For rack, Simpler and take lane inspection, groove access and Session clip envelopes, run
+For device settings, rack and take lane inspection, groove access and Session clip envelopes, run
 the installer with Live closed. The first command checks a disposable copy. The second
 backs up the original Python files in `out/AbletonJS-before-<timestamp>` and applies the changes.
 
@@ -44,6 +44,8 @@ npm.cmd run map:api
 
 The next launch of Live loads the updated script. The installer preserves existing batch
 and sidechain handlers. See [inspection examples](docs/api-map.md#inspect-a-set) for the read-only paths.
+With Live running, `bin\able.cmd inspect "track[0].device[0]"` reads settings for that device.
+Append field names to limit the report. For example, use `voice_mode_index` on Drift to get the index and its label.
 
 ## Try it
 

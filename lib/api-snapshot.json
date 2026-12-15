@@ -1554,7 +1554,7 @@
     "device": ["get_parameters", "get_type", "get_sidechain_routing", "set_sidechain_routing", "restore_sidechain_routing"],
     "device-parameter": [],
     "groove": [],
-    "inspect": ["set_prop", "get_prop"],
+    "inspect": ["set_prop", "describe", "get_prop"],
     "internal": ["get_version"],
     "midi": ["set_midi_outputs", "add_listener"],
     "mixer-device": ["get_crossfader", "get_cue_volume", "get_left_split_stereo", "get_panning", "get_right_split_stereo", "get_sends", "get_song_tempo", "get_track_activator", "get_volume"],
@@ -1569,10 +1569,11 @@
     "batch": ["run"],
     "clip": ["clear_envelope_for_param", "get_groove", "insert_envelope_step", "set_groove"],
     "device": ["get_sidechain_routing", "restore_sidechain_routing", "set_sidechain_routing"],
-    "inspect": ["get_prop", "set_prop"],
+    "inspect": ["describe", "get_prop", "set_prop"],
     "song": ["get_groove_pool"]
   },
   "direct": {
+    "inspect.describe": "lib/cli/inspect.ts",
     "device-parameter.str_for_value": "lib/cli/patch.ts"
   },
   "inspection": {
@@ -1607,13 +1608,32 @@
       }
     },
     "fields": {
+      "song": ["name", "file_path", "tempo", "start_time", "signature_numerator", "signature_denominator", "scale_mode", "scale_name", "root_note", "scale_intervals", "is_ableton_link_enabled", "is_ableton_link_start_stop_sync_enabled"],
+      "scene": ["name", "tempo", "tempo_enabled", "time_signature_enabled", "time_signature_numerator", "time_signature_denominator"],
+      "track": ["name", "mute", "solo", "back_to_arranger", "performance_impact"],
       "lane": ["name"],
       "pad": ["name", "note", "mute", "solo"],
       "chain": ["name", "color", "color_index", "is_auto_colored", "mute", "solo", "muted_via_solo", "has_audio_input", "has_audio_output", "has_midi_input", "has_midi_output", "in_note", "out_note", "choke_group"],
-      "device": ["name", "class_name", "class_display_name", "type", "is_active", "can_have_chains", "can_have_drum_pads", "has_drum_pads", "visible_macro_count", "has_macro_mappings", "playback_mode", "slicing_playback_mode", "multi_sample_mode"],
+      "device": ["name", "class_name", "class_display_name", "type", "is_active", "can_have_chains", "can_have_drum_pads", "latency_in_samples", "latency_in_ms", "can_compare_ab", "is_using_compare_preset_b"],
       "param": ["name", "original_name", "value", "display_value", "min", "max", "default_value", "is_enabled", "is_quantized", "value_items"],
-      "sample": ["file_path", "length", "sample_rate", "start_marker", "end_marker", "gain", "slices", "slicing_style", "slicing_beat_division", "slicing_region_count", "slicing_sensitivity", "warping", "warp_mode", "warp_markers"],
-      "clip": ["name", "start_time", "end_time", "length", "muted", "is_midi_clip", "is_audio_clip", "is_take_lane_clip", "file_path", "sample_rate", "sample_length", "start_marker", "end_marker", "warping", "warp_markers", "pitch_coarse", "pitch_fine", "gain"]
+      "sample": ["file_path", "length", "sample_rate", "start_marker", "end_marker", "gain", "slices", "slicing_style", "slicing_beat_division", "slicing_region_count", "slicing_sensitivity", "warping", "warp_mode", "warp_markers", "beats_granulation_resolution", "beats_transient_envelope", "beats_transient_loop_mode", "complex_pro_envelope", "complex_pro_formants", "texture_flux", "texture_grain_size", "tones_grain_size"],
+      "clip": ["name", "start_time", "end_time", "length", "muted", "is_midi_clip", "is_audio_clip", "is_session_clip", "is_take_lane_clip", "has_groove", "legato", "file_path", "sample_rate", "sample_length", "start_marker", "end_marker", "warping", "warp_markers", "pitch_coarse", "pitch_fine", "gain"]
+    },
+    "devices": {
+      "CompressorDevice": ["available_input_routing_channels", "available_input_routing_types", "input_routing_channel", "input_routing_type"],
+      "DriftDevice": ["mod_matrix_filter_source_1_index", "mod_matrix_filter_source_1_list", "mod_matrix_filter_source_2_index", "mod_matrix_filter_source_2_list", "mod_matrix_lfo_source_index", "mod_matrix_lfo_source_list", "mod_matrix_pitch_source_1_index", "mod_matrix_pitch_source_1_list", "mod_matrix_pitch_source_2_index", "mod_matrix_pitch_source_2_list", "mod_matrix_shape_source_index", "mod_matrix_shape_source_list", "mod_matrix_source_1_index", "mod_matrix_source_1_list", "mod_matrix_source_2_index", "mod_matrix_source_2_list", "mod_matrix_source_3_index", "mod_matrix_source_3_list", "mod_matrix_target_1_index", "mod_matrix_target_1_list", "mod_matrix_target_2_index", "mod_matrix_target_2_list", "mod_matrix_target_3_index", "mod_matrix_target_3_list", "pitch_bend_range", "voice_count_index", "voice_count_list", "voice_mode_index", "voice_mode_list"],
+      "DrumCellDevice": ["gain"],
+      "Eq8Device": ["edit_mode", "global_mode", "oversample"],
+      "HybridReverbDevice": ["ir_attack_time", "ir_category_index", "ir_category_list", "ir_decay_time", "ir_file_index", "ir_file_list", "ir_size_factor", "ir_time_shaping_on"],
+      "LooperDevice": ["loop_length", "overdub_after_record", "record_length_index", "record_length_list", "tempo"],
+      "MeldDevice": ["mono_poly", "poly_voices", "selected_engine", "unison_voices"],
+      "PluginDevice": ["presets", "selected_preset_index"],
+      "RackDevice": ["can_show_chains", "has_drum_pads", "has_macro_mappings", "is_showing_chains", "macros_mapped", "variation_count", "selected_variation_index", "visible_macro_count"],
+      "RoarDevice": ["routing_mode_index", "routing_mode_list", "env_listen"],
+      "ShifterDevice": ["pitch_bend_range", "pitch_mode_index", "pitch_mode_list"],
+      "SimplerDevice": ["can_warp_as", "can_warp_double", "can_warp_half", "multi_sample_mode", "note_pitch_bend_range", "pad_slicing", "pitch_bend_range", "playback_mode", "playing_position", "playing_position_enabled", "retrigger", "slicing_playback_mode", "voices"],
+      "SpectralResonatorDevice": ["frequency_dial_mode", "frequency_dial_mode_list", "midi_gate", "midi_gate_list", "mod_mode", "mod_mode_list", "mono_poly", "mono_poly_list", "pitch_mode", "pitch_mode_list", "pitch_bend_range", "polyphony"],
+      "WavetableDevice": ["filter_routing", "mono_poly", "oscillator_1_effect_mode", "oscillator_2_effect_mode", "oscillator_1_wavetable_category", "oscillator_2_wavetable_category", "oscillator_1_wavetable_index", "oscillator_2_wavetable_index", "oscillator_1_wavetables", "oscillator_2_wavetables", "oscillator_wavetable_categories", "poly_voices", "unison_mode", "unison_voice_count", "visible_modulation_target_names"]
     }
   }
 }
