@@ -2,7 +2,7 @@
 
 See [coverage by class](#coverage-by-class) for totals, missing bindings and the installed patch check. On 2026-12-14 the installed Live executable reported 12.4.17. The published model covers 12.4.5. This is a static comparison. Host behavior remains unverified.
 
-Use `bin\able.cmd api` with Live closed. The command reads [a saved scan](../lib/api-snapshot.json). It never connects to Live. For a searchable browser view, run `npm.cmd run map:api` and open `out/able-api.html`. The same build writes the full member list to `out/able-api.json`.
+Use `bin\able.cmd api` with Live closed. The command reads [a saved scan](../lib/api-snapshot.json). It never connects to Live. For a searchable browser view of the saved scan, run `pnpm.cmd exec tsx scripts/api-map.ts` and open `out/able-api.html`. The same build writes the full member list to `out/able-api.json`.
 
 ```powershell
 bin\able.cmd api Track.create_take_lane
@@ -15,7 +15,7 @@ bin\able.cmd api Envelope --python
 
 ## Where to resume
 
-The API work is on `master`. The commits cover the map and nested objects (`b7bec4f`), device reports (`d020090`), and tuning and Max routing (`80d0141`). [Coverage by class](#coverage-by-class) is generated from the same scan as the CLI and browser. Use the **Functions** and **All gaps** filters to isolate missing calls. Use **Reset** to restore all members.
+[Coverage by class](#coverage-by-class) uses the same scan as the CLI and browser. Use the **Functions** and **All gaps** filters to isolate missing calls. Use **Reset** to restore all members. The relevant commits cover the map and nested objects (`b7bec4f`), device reports (`d020090`), and tuning and Max routing (`80d0141`).
 
 1. **Next development task for Codex.** Add a read-only MIDI note report for a clip path using `get_all_notes_extended`, `get_selected_notes_extended` and `get_notes_by_id`. The [current Arrangement writer](../lib/midi.ts) replaces overlapping owned clips. A report would let us identify individual notes before planning edits. Start with `bin\able.cmd api Clip --kind function --gaps`. Use a fixture with two notes of the same pitch and one selected note. Pass when IDs, timing, velocity and probability match across all three reads, an empty selection returns no notes, and no write or transport command is sent.
 2. **When Justin reopens Live.** Codex can run the [passive checks](#verification) on a disposable set. Start with `bin\able.cmd status` to get the actual paths. Compare values with Live's controls and record any mismatches by device and field. Leave playback to Justin. Session envelope writes are a separate test.

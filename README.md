@@ -1,121 +1,129 @@
 # Able
 
-![Live 12](https://img.shields.io/badge/Ableton-Live%2012%20Suite-000000?logo=abletonlive&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Bridge](https://img.shields.io/badge/bridge-ableton--js-1DB954)
-![Status](https://img.shields.io/badge/status-personal%2C%20live-orange)
+**A TypeScript command-line toolkit for composing and arranging MIDI in Ableton Live 12 on Windows.**
 
-**Talk to Claude, get a track built - in Arrangement, where it actually counts.**
+Sketch a bass line with Live closed and inspect each note as JSON. When you open Live, use the same key, chords and seed to build a three-part loop, compare variations or turn Session scenes into an Arrangement.
 
-<p align="center">
-  <a href="#setup">setup</a> ·
-  <a href="#try-it">try it</a> ·
-  <a href="#layout">layout</a> ·
-  <a href="#session-vs-arrangement">session vs. arrangement</a> ·
-  <a href="#what-it-cant-do">what it can't do</a> ·
-  <a href="#ground-rules">ground rules</a>
-</p>
+[Quick start](#quick-start) · [Connect to Live](#connect-to-live) · [Write clips](#write-clips) · [API map](#api-map) · [Development](#development)
 
-No plugin, nothing to install in Live beyond one small bridge. `scripts/` are plain TypeScript
-files you run, and they talk straight to whatever's open in Live right now.
+## Quick start
 
-Everything gets written to disk first (`.mid` files, YAML) and pushed into Live second, so
-nothing's hidden - you can always open the files and see exactly what got built.
+Use **Node.js 24** and **pnpm 10.28.2**. Run these commands in PowerShell from the repository root. The workspace applies a [local patch](patches/ableton-js@4.1.0.patch) to `ableton-js` during installation.
 
-## Setup
-
-```
-pnpm install
+```powershell
+pnpm.cmd install --frozen-lockfile
+.\bin\able.cmd help
 ```
 
-Copy `node_modules/ableton-js/midi-script` into
-`Documents/Ableton/User Library/Remote Scripts/AbletonJS`, then turn it on in Live: Preferences >
-Link, Tempo & MIDI > enable **AbletonJS**.
+### Generate an eight-bar bass line
 
-For device settings, rack and take lane inspection, groove access and Session clip envelopes, run
-the installer with Live closed. The first command checks a disposable copy. The second
-backs up the original Python files in `out/AbletonJS-before-<timestamp>` and applies the changes.
+This example runs offline. Each `:2` holds a chord for two bars. Change `--seed` to try another rhythm, or keep the same inputs to reproduce the phrase.
 
-```
-python remote-script/install-inspection.py
-python remote-script/install-inspection.py --apply
-npm.cmd run map:api
+```powershell
+$chords = "Em9:2 Cmaj9:2 Am11:2 Bm7:2"
+$part = .\bin\able.cmd gen ukg bass --key "E minor" --chords $chords --bars 8 --seed 7 --report | ConvertFrom-Json
+$part.notes | Select-Object -First 3
 ```
 
-The next launch of Live loads the updated script. The installer preserves existing batch
-and sidechain handlers. See [inspection examples](docs/api-map.md#inspect-a-set) for the read-only paths.
-With Live running, `bin\able.cmd inspect "track[0].device[0]"` reads settings for that device.
-Append field names to limit the report. For example, use `voice_mode_index` on Drift to get the index and its label.
+The result contains 32 notes over 32 beats at a suggested 132 BPM. The first three notes should match this output.
 
-## Try it
+| Pitch | Start (beats) | Duration (beats) | Velocity |
+| ---: | ---: | ---: | ---: |
+| 40 | 0 | 0.75 | 111 |
+| 40 | 1.5 | 0.5 | 107 |
+| 40 | 2.5 | 0.5 | 110 |
 
-For the [Live API map and next checks](docs/api-map.md), run `bin\able.cmd api` with Live closed.
-Use `bin\able.cmd api --kind function --gaps --classes` to group missing calls by class.
-`npm.cmd run map:api` rebuilds the searchable `out/able-api.html`
-from the installed client, Remote Script and pinned references.
+Use `$part.report.checks` to review the generated phrase and `.\bin\able.cmd help gen` to explore the available options.
 
+| Option | Values |
+| --- | --- |
+| Style | `ukg`, `house`, `trap`, `boombap` |
+| Part | `drums`, `hats`, `bass`, `keys`, `keysCalm`, `hook` |
+
+By default, `gen` works from your arguments. Adding `--from-set` reads MIDI from the open Set to infer harmony.
+
+## Connect to Live
+
+Able connects through the AbletonJS Remote Script. The paths in [lib/paths.ts](lib/paths.ts) assume Live 12 Suite and the default Windows library locations. Make sure Python 3.12 is available as `python` for the installer, API scanner and full test suite.
+
+1. Close Live. For a fresh installation, copy the **contents** of `node_modules/ableton-js/midi-script/` into `$HOME\Documents\Ableton\User Library\Remote Scripts\AbletonJS`. If that directory already contains `AbletonJS.py`, keep the existing installation.
+2. Add support for device inspection, grooves and Session clip envelopes. The first command checks a temporary copy. The second backs up the original Python files under `out/AbletonJS-before-<timestamp>/` before applying changes. For a custom User Library, pass `--remote "path\to\AbletonJS"` to both commands.
+
+   ```powershell
+   python .\remote-script\install-inspection.py
+   python .\remote-script\install-inspection.py --apply
+   ```
+
+3. Start Live, select **AbletonJS** as a Control Surface under **Link, Tempo & MIDI**, and open a disposable copy of a Set. Check the connection with these read-only commands.
+
+   ```powershell
+   .\bin\able.cmd status
+   .\bin\able.cmd inspect song scale_name scale_intervals
+   .\bin\able.cmd help paths
+   ```
+
+Use `status` to identify tracks and devices. For example, `.\bin\able.cmd inspect "track[0].device[0]"` reads the first device on the first track. See the [inspection examples](docs/api-map.md#inspect-a-set) for racks, samples, take lanes and routing.
+
+## Write clips
+
+> [!IMPORTANT]
+> These commands edit the open Set. Overlapping clips created by Able can be replaced. The clip writers refuse to replace other clips unless you pass `--force`. Arrangement writes can move the playhead when playback is stopped.
+
+To place the bass line from the quick start on an existing MIDI track named `Bass`, pipe the generated JSON directly into `notes`.
+
+```powershell
+$chords = "Em9:2 Cmaj9:2 Am11:2 Bm7:2"
+.\bin\able.cmd gen ukg bass --key "E minor" --chords $chords --bars 8 --seed 7 | .\bin\able.cmd notes "Bass" --bar auto
 ```
-node_modules/.bin/tsx scripts/live-tracks.ts                     # is Live even listening
-node_modules/.bin/tsx scripts/drums.ts ukg --arrangement          # 4 bars, straight into Arrangement
-node_modules/.bin/tsx scripts/loop.ts house --scene 2 --seed 7    # full loop into a Session scene
-node_modules/.bin/tsx scripts/arrange-build.ts songs/ukg.yaml     # lines built scenes up in Arrangement
+
+To build all three parts together, run `loop`. It creates missing tracks, loads instruments on new tracks and aligns fills across parts. It also saves MIDI files in `out/` and records the loop in `graph/loops.yaml`.
+
+```powershell
+.\bin\able.cmd loop ukg --key "E minor" --chords "Em9:2 Cmaj9:2 Am11:2 Bm7:2" --bars 8 --seed 7 --bar auto
 ```
 
-## Offline tests
+`--bar auto` leaves one empty bar after the last Arrangement clip. Replace it with `--scene 2` to write to the second Session scene without launching it. Bars and scenes start at **1**. Object paths and `--slot` start at **0**.
 
-Run `npm.cmd test` for the suite or `npm.cmd run test:coverage` for the suite with line coverage
-on Node 24. Both use temporary directories and simulated Live objects. The coverage command
-uses Node's built-in test runner and source maps. It writes missed line numbers to
-`out/test-coverage.json` and prints per-file totals.
+## Other workflows
 
-The report counts physical lines in `lib/**/*.ts` including files no test imports. It skips
-the interface-only `lib/cli/types.ts`. It merges line hits from disposable copies by source path,
-ignoring the sandbox versions of `live.ts` and `paths.ts` because those can be rewritten.
-V8 ranges can include comments and blank lines. The percentage measures line coverage only.
-Python, standalone scripts, branch coverage and checks in Ableton are outside this metric.
+| Command after `.\bin\able.cmd` | Effect |
+| --- | --- |
+| `patches --check` | Checks [sound recipes](catalog/patches/) against saved device parameters offline. |
+| `audition ukg bass --key "E minor" --variants 4 --seed 7` | Writes variations A through D using seeds 7 through 10 without starting playback. |
+| `verdict B keep` | Records a preference for variant B from the latest audition. |
+| `arrange songs/ukg.yaml --dry-run` | Checks the [32-bar song outline](songs/ukg.yaml) against Session scenes 1–5 and previews the Arrangement. Omit `--dry-run` to write clips. |
 
-## Layout
+**Playback and automation.** `play`, `stop` and `fire` control the transport. `levels` can start playback and always stops it afterward. The [envelope writer](lib/envelope.ts) supports Session clips only. Able does not write Arrangement automation.
 
-| | |
-|---|---|
-| `lib/live.ts` | connects to Live |
-| `lib/midi.ts` | builds notes, writes `.mid` files, drops clips into Session |
-| `lib/song.ts` | tracks, scenes, live parameter moves |
-| `lib/envelope.ts` | bakes real automation into a clip (Session only, needs the patch) |
-| `lib/patterns.ts` | the drum, bass, and chord generators |
-| `lib/kits.ts` | figures out which pad is the kick/snare/hat for a given kit |
-| `lib/styles.ts` | one genre = one recipe: tempo, kit, which generators to call |
-| `catalog/` | every instrument, effect, and pack you own, tagged |
-| `graph/` | keep / bin / meh verdicts on loops, sounds, and chains |
-| `songs/*.yaml` | track structures for `arrange-build.ts` |
-| `scripts/` | the actual commands - check the top of each file for usage |
+## API map
 
-## Session vs. Arrangement
+The [API map](docs/api-map.md#coverage-by-class) compares the TypeScript client and Python bridge with the Live Object Model. The saved scan from 2026-12-14 matches **476 of 588 members (81.0%)** in version 12.4.5. The 112 gaps include 91 functions. Matches include partial and read-only bindings. Running the corresponding operations in Live requires separate verification.
 
-`loop.ts` / `section.ts` build into Session - good for trying ideas out, not where a real track
-lives. To actually land in Arrangement:
+Query the [saved snapshot](lib/api-snapshot.json) with Live closed. The first query groups missing functions by class. The second lists missing functions on `Clip`.
 
-- `scripts/drums.ts <style> --arrangement [--start N]` writes straight in.
-- `scripts/arrange-build.ts <song.yaml>` takes scenes you've already built and lines them up in
-  the real timeline, back to back.
+```powershell
+.\bin\able.cmd api --kind function --gaps --classes
+.\bin\able.cmd api Clip --kind function --gaps
+```
 
-Skip `arrange.ts` - despite the name it just performs a scene sequence live, it never actually
-touches Arrangement.
+Run `pnpm.cmd exec tsx scripts/api-map.ts` to rebuild the tables and generate `out/able-api.html` and `out/able-api.json` from the saved scan. Use `pnpm.cmd run map:api` to rescan the installed client and Remote Script first. This also updates the tracked snapshot.
 
-## What it can't do
+## Development
 
-- **Can't write automation into Arrangement, at all.** Live just doesn't allow it - that's a
-  years-old, still-open complaint on Ableton's own forum, not something we can code around. The
-  only real workaround: move the knob live while Arrangement is recording, so Live captures it
-  the normal way, same as if you'd done it by hand.
-- The step writer in `lib/envelope.ts` targets Session clips. The offline bridge test covers
-  envelope creation, insertion and clearing. Verify the stored points in a disposable Live set.
-- Don't ask Live "how many scenes exist" right after adding one and loop until the number looks
-  right - Live's a beat slower than the reply, and that loop can spam real scenes into a real
-  set. Found that out the hard way.
+```powershell
+pnpm.cmd exec tsc --noEmit
+pnpm.cmd test
+pnpm.cmd run test:coverage
+```
 
-## Ground rules
+The suite uses temporary directories and simulated Live objects. On 2026-12-14, **321 tests passed** with **99.27% line coverage** (8,418 of 8,480 lines). The coverage report lists missed lines in `out/test-coverage.json`.
 
-- Check `catalog/` before picking a device. `chain.ts with <id>` before pairing two.
-- Log a verdict (`verdict.ts keep|bin|meh`) the moment you have one - that's the whole point.
-- Live's probably open with other stuff going on. Don't touch tracks or clips you didn't create.
+The [coverage reporter](scripts/coverage.ts) counts physical lines in `lib/**/*.ts`, including modules that tests never import. It excludes the interface-only `lib/cli/types.ts` and ignores rewritten copies of `live.ts` and `paths.ts` when merging results. V8 can count blank lines and comments. The metric excludes Python, standalone scripts, branch coverage and behavior inside Live.
+
+### CLI troubleshooting
+
+The [CLI](lib/cli/index.ts) starts a local Node.js process for each checkout on first use. Commands that need Live share one connection.
+
+- After editing CLI code, run `.\bin\able.cmd daemon restart` to reload it.
+- If a command cannot connect, check `.\bin\able.cmd daemon status` and `out/able-daemon.log`.
+- To review recent commands that could change the Set, run `.\bin\able.cmd log --last 10`.
