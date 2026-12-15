@@ -46,6 +46,31 @@ function setLive() {
 }
 const names = (t: FakeTrack) => t.arrangement.map((c) => c.raw.name.replace(OWN_MARK, ""));
 
+test("an undo step that fails to open never attempts a close", async (t) => {
+  const live = new FakeLive();
+  t.mock.method(live.song, "beginUndoStep", async () => { throw new Error("unavailable"); });
+  assert.equal(await house.openUndoStep(ctxFor(live)), null);
+  assert.deepEqual(live.undoSteps, []);
+});
+
+test("a hung undo closer logs the timeout without hiding the original error", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const live = new FakeLive();
+  const ctx = ctxFor(live);
+  const logs: string[] = [];
+  ctx.log = (s: string) => logs.push(s);
+  t.mock.method(live.song, "endUndoStep", () => new Promise<void>(() => {}));
+  const close = await house.openUndoStep(ctx);
+  assert.ok(close);
+  const original = new Error("write failed");
+  const finish = (async () => {
+    try { throw original; } finally { await close(); }
+  })();
+  t.mock.timers.tick(3000);
+  await assert.rejects(finish, original);
+  assert.match(logs[0], /could not close.*no answer in 3s/);
+});
+
 // ---- clear
 
 test("clear --bar: removes our clips overlapping the range, leaves foreign ones and lists them", async () => {

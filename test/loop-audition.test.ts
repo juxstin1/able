@@ -46,6 +46,22 @@ const visible = (n: string) => n.replace(OWN_MARK, "");
 
 // ---- loop
 
+test("a missing instrument returns a warning and the next loop retries on the same track", async (t) => {
+  quiet(t);
+  const live = liveWith();
+  live.browserItems.instruments = [];
+  const argv = ["loop", "ukg", "--only", "bass", "--key", "F minor", "--bar", "1", "--seed", "4"];
+  const first = await run(live, argv);
+  assert.match(first.warnings[0], /UKG Bass.*Operator.*failed/);
+  assert.equal(live.tracks[0].devices.length, 0);
+  live.browserItems.instruments = ["Operator"];
+  const second = await run(live, argv);
+  assert.equal(second.warnings, undefined);
+  assert.equal(live.tracks.length, 1);
+  assert.equal(live.tracks[0].arrangement.length, 1);
+  assert.deepEqual(live.loaded, ["UKG Bass <- Operator"]);
+});
+
 test("loop: three parts from one plan into the Arrangement at --bar auto; new tracks loaded, bass preset set", async (t) => {
   quiet(t);
   const other = new FakeTrack("Vocal");

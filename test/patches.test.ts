@@ -317,6 +317,70 @@ test("audition --vary patch: refusals happen before anything is written", async 
   assert.deepEqual(values(theirs), [driftParams().map((p) => p.value)], "no param set either");
 });
 
+test("patch validation rolls back an invalid recipe and rejects broken parameter files", () => {
+  usePatches("test-drift-keys");
+  const file = path.join(PATCHES, "test-drift-keys.yaml");
+  const before = fs.readFileSync(file, "utf8") + "\nbroken: [\n";
+  fs.writeFileSync(file, before);
+  assert.throws(() => pt.markNamesChecked(file), /could not set names_checked.*|left as it was/);
+  assert.equal(fs.readFileSync(file, "utf8"), before);
+  sb.write("catalog/params/drift.json", "bad JSON");
+  assert.throws(() => pt.loadParams("drift"), /not valid JSON/);
+  sb.write("catalog/params/drift.json", { params: [{ name: "Gain", min: 0 }] });
+  assert.throws(() => pt.loadParams("drift"), /not a params file/);
+});
+
+test("planning reports every invalid control and rounds percentage values for discrete knobs", () => {
+  const specs = ["Bad", "Gain", "Switch", "Shape"].map((name) =>
+    ({ name, min: 1, max: 4, quantized: name === "Switch" || name === "Shape" }));
+  const plan = pt.planValues("Synth", specs, { Bad: "101%", Gain: "loud", Switch: 1.5, Shape: "50%" });
+  assert.equal(plan.errors.length, 3);
+  assert.match(plan.errors[0], /Bad.*outside/);
+  assert.match(plan.errors[1], /Gain.*continuous/);
+  assert.match(plan.errors[2], /Switch.*whole step/);
+  assert.deepEqual(plan.fixed, [{ name: "Shape", value: 3 }]);
+  assert.deepEqual(plan.display, []);
+});
+
+test("display matching rejects wrong units and nonmonotonic controls without losing a valid result", async () => {
+  const targets = ["Unit", "Fold", "Down"].map((key) =>
+    ({ key, name: key, text: "1.5 dB", min: 0, max: 4, quantized: false }));
+  const result = await pt.resolveDisplays(targets, async (asks) => asks.map(({ key, value }) =>
+    key === "Unit" ? value + " Hz" : (key === "Fold" ? Math.abs(2 - value) : 4 - value) + " dB"),
+  { points: 4 });
+  assert.equal(result.errors.length, 2);
+  assert.match(result.errors[0], /Unit.*not in those units/);
+  assert.match(result.errors[1], /Fold.*does not move one way/);
+  assert.deepEqual([...result.resolved], [["Down", { value: 2.5, shown: "1.5 dB" }]]);
+});
+
+test("a numeric patch target cannot create a track when the index is out of range", async () => {
+  usePatches("test-drift-keys");
+  const live = patchLive([new FakeTrack("Patch Keys")]);
+  await assert.rejects(run(live, ["patch", "test-drift-keys", "--track", "1"]), /no track 1/);
+  assert.deepEqual(live.calls, []);
+  const result = await run(live, ["patch", "test-drift-keys", "--track", "0"]);
+  assert.equal(result.track, "Patch Keys");
+  assert.equal(live.tracks.length, 1);
+  assert.equal(param(live.tracks[0].devices[0], "Osc 1 Shape"), 3);
+});
+
+test("a missing catalog path fails before patching and is reported during parameter discovery", async (t) => {
+  usePatches("test-drift-keys");
+  const file = sb.p("catalog", "instruments", "drift.yaml");
+  const original = fs.readFileSync(file);
+  t.after(() => fs.writeFileSync(file, original));
+  fs.writeFileSync(file, YAML.stringify({ id: "drift", kind: "instrument", name: "Drift" }));
+  const live = patchLive();
+  const ctx = ctxFor(live);
+  await assert.rejects(run(live, ["patch", "test-drift-keys"], ctx), /nothing touched.*no load path/);
+  assert.equal(ctx.liveCalls, 0);
+  const checked = await run(live, ["patches", "--check-live"]);
+  assert.match(checked.skipped[0], /drift.*no load path/);
+  assert.deepEqual(checked.marked, []);
+  assert.deepEqual(live.tracks, []);
+});
+
 test("help reads: patch, patches", async () => {
   for (const c of ["patch", "patches"]) assert.match(await run(null, ["help", c]), new RegExp(`able ${c}`));
 });

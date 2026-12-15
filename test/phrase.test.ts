@@ -13,6 +13,7 @@ import { LEGACY_STYLES, STYLES } from "../lib/styles.js";
 import { chordAt, parseChords, parseKey, scalePcs } from "../lib/harmony.js";
 import path from "node:path";
 import os from "node:os";
+import fs from "node:fs";
 
 const SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const EM = { key: "E minor", chords: "Em9:2 Cmaj9:2 Am11:2 Bm7:2" };
@@ -169,6 +170,16 @@ test("hook vs the bank: over seeds 1-20 the medians sit inside the bank's q1-q3"
   }
 });
 
+test("a damaged melody bank uses fixed hook bounds and explains why", (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "able-melody-test-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(dir, "bad.yaml"), "notes: [");
+  const env = hookEnvelope("ukg", dir);
+  assert.equal(env.source, "spec-03");
+  assert.equal(env.n, 0);
+  assert.match(env.filter, /bank does not load/);
+});
+
 test("hook without the bank: spec 03's fixed numbers, checks and all", () => {
   const env = hookEnvelope("ukg", path.join(os.tmpdir(), "able-no-melodies-here"));
   assert.equal(env.source, "spec-03");
@@ -179,6 +190,24 @@ test("hook without the bank: spec 03's fixed numbers, checks and all", () => {
     assert.ok(!r.notes.some((n) => q16(n.time) % 16 === 0), `seed ${s}: on a downbeat`);
   }
 });
+
+for (const style of ["trap", "boombap"]) {
+  test(style + " pocket bass aligns 25–50% of attacks with the generated kicks", () => {
+    for (const s of SEEDS) {
+      const drums = write(style, "drums", s);
+      const hats = write(style, "hats", s);
+      assert.equal(drums.report.engine, "legacy");
+      assert.ok(hats.notes.length > 0);
+      assert.ok(hats.notes.every((n) => n.pitch !== DRUM.kick));
+      const kicks = new Set(drums.notes.filter((n) => n.pitch === DRUM.kick).map((n) => q16(n.time)));
+      const bass = write(style, "bass", s, { key: "E minor", mode: "pocket" }).notes;
+      const share = bass.filter((n) => kicks.has(q16(n.time))).length / bass.length;
+      assert.ok(share >= 0.25 && share <= 0.5, "seed " + s + " share " + share);
+      assert.equal(new Set(bass.map((n) => q16(n.time))).size, bass.length, "no doubled attack");
+      assert.ok(bass.every((n) => n.duration > 0 && n.time >= 0 && n.time < 32));
+    }
+  });
+}
 
 test("keys, from the notes: every bar has an onset, in every style (the chords() silent-bar bug)", () => {
   for (const style of ["ukg", "house", "trap", "boombap"])

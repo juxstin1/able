@@ -5,6 +5,12 @@ import { SCALES } from "../lib/scales.js";
 import { trapHats, straightHats, kickSnare, bassline, chords, legacyChords, ostinato, hatFill, drumFill, UKG_KICKS } from "../lib/patterns.js";
 import { STYLES, LEGACY_STYLES, OP_808, OP_PULSE } from "../lib/styles.js";
 
+test("legacy spread voicing doubles the root below and puts the third an octave higher", () => {
+  seed(42);
+  const notes = legacyChords({ bars: 1, progression: [0], key: "C3", minor: true, voicing: "spread" });
+  assert.deepEqual(notes.map((n) => n.pitch).sort((a, b) => a - b), [48, 60, 67, 70, 75]);
+});
+
 /** Every note is something Live will accept, and it lands inside the clip (humanise may nudge a hair). */
 function assertValid(notes: Note[], beats: number, what: string) {
   assert.ok(notes.length > 0, `${what}: no notes`);

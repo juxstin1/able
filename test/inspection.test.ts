@@ -75,6 +75,7 @@ test("inspect reports with class-specific labels, partial failures and only read
   await assert.rejects(report(drift, "name", "name"), /able inspect/);
   await assert.rejects(report(drift, "__class__"), /able inspect/);
   await assert.rejects(report(drift + ".name"), /object path/);
+  await assert.rejects(report("song.groove[Swing]"), /Use able get for groove/);
   await assert.rejects(report(track + ".device[Empty].sample"), /is empty/);
 });
 

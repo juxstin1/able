@@ -61,6 +61,17 @@ function emSet() {
 
 // ---- able harmony
 
+test("harmony keeps empty bars visible and fills the chord timeline across silence", async () => {
+  const keys = new FakeTrack("Keys");
+  const notes = (pitches: number[], time: number) =>
+    pitches.map((pitch) => ({ pitch, time, duration: 4, velocity: 100 }));
+  keys.arrangement.push(clipOf("sparse", 0, [...notes([52, 55, 59], 4), ...notes([57, 60, 64], 12)], 16));
+  const result = await run(new FakeLive({ tracks: [keys] }), ["harmony", "--bars", "1-4"]);
+  assert.deepEqual(result.bars.map((b: any) => b.chord), ["N.C.", "Em", "N.C.", "Am"]);
+  assert.deepEqual(result.bars[2], { bar: 3, chord: "N.C.", fit: 0, lowest: null });
+  assert.equal(result.chords, "Em:3 Am:1");
+});
+
 test("harmony: key, merged chord timeline, per-bar rows; audio and muted tracks named in skipped", async () => {
   const live = emSet();
   const r = await run(live, ["harmony"]);

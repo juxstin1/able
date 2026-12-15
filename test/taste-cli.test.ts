@@ -84,6 +84,12 @@ test("verdict B keep resolves through the latest receipt", async () => {
   assert.deepEqual([d.subject, d.context], ["part:ukg-bass-2026-12-12-2/D-s9", "late night"]);
   const before = rows().length;
   await assert.rejects(run(["verdict", "E", "keep"]), /audition ukg-bass-2026-12-12-2 has no variant E \(it has A, B, C, D\)/);
+  fs.writeFileSync(tc.LATEST_AUDITION, "{");
+  await assert.rejects(run(["verdict", "A", "keep"]), /latest.json is not valid JSON.*full subject/);
+  fs.writeFileSync(tc.LATEST_AUDITION, JSON.stringify({ receipt: "out/auditions/broken.json" }));
+  sb.write("out/auditions/broken.json", "not json");
+  await assert.rejects(run(["verdict", "A", "keep"]), /broken.json is not valid JSON.*full subject/);
+  assert.equal(rows().length, before);
   fs.writeFileSync(tc.LATEST_AUDITION, JSON.stringify({ receipt: "out/auditions/gone.json" }));
   await assert.rejects(run(["verdict", "A", "keep"]), /latest audition receipt out\/auditions\/gone\.json does not exist - give the full subject/);
   assert.equal(rows().length, before);
