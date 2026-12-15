@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { counts, members, patches, snapshot } from "../lib/api.js";
+import { counts, coverage, members, patches, snapshot } from "../lib/api.js";
 import { lookup } from "../lib/cli/index.js";
 import { mayWrite } from "../lib/cli/house.js";
 import { parsePath } from "../lib/cli/path.js";
@@ -30,6 +30,44 @@ test("each reference counts a member once, even for multiple access modes", () =
   assert.equal(row("Clip.create_automation_envelope", py).method, undefined, "ignore empty client stub");
   assert.equal(row("Browser.load_item", py).method, "loadItem");
   assert.ok(!lom.some((r) => r.object === "Browser"));
+});
+
+test("published and Python coverage each reconcile across member kinds", () => {
+  for (const rows of [lom, py, []]) {
+    const report = coverage(rows);
+    assert.equal(report.matched + report.gaps, report.total);
+    assert.equal(report.gaps, report.candidate + report.bridge + report.unknown);
+    for (const key of ["total", "matched", "gaps", "typed", "direct"] as const) {
+      assert.equal(report.byKind.reduce((sum, group) => sum + group[key], 0), report[key]);
+    }
+    assert.ok(report.inspectionReads <= report.direct);
+  }
+  assert.equal(coverage(py).byKind.some((r) => r.kind === "child"), false);
+  const mix = coverage([row("Device.name"), row("DriftDevice.voice_mode_index"), row("DeviceParameter.str_for_value"),
+    row("Sample.insert_slice"), row("Clip.playing_status")]);
+  assert.equal(mix.matched, 3);
+  assert.equal(mix.inspectionReads, 1);
+  assert.equal(mix.gaps, 2);
+});
+
+test("offline kind filters combine with class selection and gap status", async () => {
+  const cmd = lookup("api")!;
+  const ctx = { live: () => assert.fail("no Live connection") } as unknown as Ctx;
+  const run = (...args: string[]) => cmd.run(args, ctx) as Promise<any>;
+  const summary = await run();
+  assert.deepEqual(summary.byKind, coverage(lom).byKind);
+  const calls = await run("--kind", "function", "--gaps");
+  assert.equal(calls.total, summary.byKind.find((g: any) => g.kind === "function").gaps);
+  assert.equal(calls.matched, 0);
+  assert.ok(calls.members.every((r: any) => r.kind === "function"));
+  const clips = await run("Clip", "--kind=function", "--gaps");
+  assert.deepEqual(clips.members, calls.members.filter((r: any) => r.object === "Clip"));
+  assert.ok(clips.members.some((r: any) => r.name === "get_notes_by_id"));
+  const groups = await run("--classes", "--kind", "child");
+  assert.equal(groups.classes.reduce((n: number, c: any) => n + c.total, 0), groups.total);
+  assert.equal((await run("--python", "--kind", "child")).total, 0);
+  await assert.rejects(run("--kind", "invalid"), /--kind/);
+  await assert.rejects(run("--kind"), /needs a value/);
 });
 
 test("partial operations and observe-only events do not invent read or write support", () => {

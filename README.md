@@ -49,8 +49,9 @@ Append field names to limit the report. For example, use `voice_mode_index` on D
 
 ## Try it
 
-For the [Live API map](docs/api-map.md), run `bin\able.cmd api` or `bin\able.cmd api Track --gaps`.
-Both work with Live closed. `npm.cmd run map:api` rebuilds the searchable `out/able-api.html`
+For the [Live API map and next checks](docs/api-map.md), run `bin\able.cmd api` with Live closed.
+Use `bin\able.cmd api --kind function --gaps --classes` to group missing calls by class.
+`npm.cmd run map:api` rebuilds the searchable `out/able-api.html`
 from the installed client, Remote Script and pinned references.
 
 ```

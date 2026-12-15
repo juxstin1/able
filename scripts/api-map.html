@@ -36,6 +36,7 @@ details{margin-top:14px;font-size:14px;color:#425257}summary{cursor:pointer;font
   <div id="overview">
     <div class="numbers"><div id="headline"></div><small>Static matches · No host tests</small></div>
     <div class="bar" id="bar"></div><div class="legend" id="legend"></div>
+    <p class="muted" id="breakdown"></p>
     <details><summary>How to read the results</summary>
       <p>Typed means one or more operations have an explicit client binding. Direct includes custom handlers and named operations. Candidates still need checks in Live. Bridge gaps lack a route, child IDs or a permitted operation. Unknown names need independent confirmation.</p>
       <p>The member column lists published access. Inspection paths only read data, including when Live documents write access.</p>
@@ -45,6 +46,7 @@ details{margin-top:14px;font-size:14px;color:#425257}summary{cursor:pointer;font
   <div class="filters">
     <input type="search" id="query" aria-label="Search" placeholder="Search members, paths or methods" autocomplete="off">
     <select id="object" aria-label="Object class"></select>
+    <select id="kind" aria-label="Member kind"></select>
     <select id="status" aria-label="Binding status"><option value="">All statuses</option><option value="gaps">All gaps</option></select>
     <button id="reset">Reset</button>
   </div>
@@ -56,6 +58,7 @@ details{margin-top:14px;font-size:14px;color:#425257}summary{cursor:pointer;font
 <script>
 const data=/*DATA*/;
 const statuses={typed:["Typed","#097669"],direct:["Direct","#20455d"],candidate:["Candidate","#6489b9"],bridge:["Bridge gap","#db8738"],unknown:["Unknown","#9c698f"]};
+const kinds={property:"Properties",child:"Children",function:"Functions"};
 const $=id=>document.getElementById(id);
 function el(tag,text,parent){
   const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
@@ -74,17 +77,21 @@ function selectTab(next){
   $("description").textContent=commands?"Command registry · Usage only. This page cannot run commands.":
     tab==="lom"?"Cycling ’74 · Live "+data.version+" · Children, properties and functions":
     "Live 12 · Python runtime reference by Julien Bayle · Public properties and functions";
-  $("overview").hidden=$("object").hidden=$("status").hidden=commands;
+  $("overview").hidden=$("object").hidden=$("kind").hidden=$("status").hidden=commands;
   $("object").replaceChildren(new Option("All classes",""));
+  $("kind").replaceChildren(new Option("All kinds",""));
   $("query").placeholder=commands?"Search commands and usage":"Search members, paths or methods";
   if(!commands){
-    const totals=Object.fromEntries(Object.keys(statuses).map(k=>[k,rows.filter(r=>r.status===k).length]));
-    const n=totals.typed+totals.direct;
+    const totals=data.coverage[tab];
+    const n=totals.matched;
     $("headline").replaceChildren();
     el("strong",n+" / "+rows.length,$("headline"));
     $("headline").append("   explicit matches · "+(100*n/rows.length).toFixed(1)+"%");
     $("legend").replaceChildren();$("bar").replaceChildren();
-    for(const [k,num] of Object.entries(totals)){
+    $("breakdown").textContent=totals.gaps+" gaps   ·   "+totals.byKind.map(c=>kinds[c.kind]+" "+c.gaps).join("   ·   ");
+    for(const c of totals.byKind)$("kind").add(new Option(kinds[c.kind],c.kind));
+    for(const k of Object.keys(statuses)){
+      const num=totals[k];
       if(!num)continue;
       const segment=el("span","",$("bar"));segment.style.flex=num;segment.style.background=statuses[k][1];
       label($("legend"),k,"  "+num);
@@ -98,10 +105,10 @@ function selectTab(next){
 }
 function render(more=false){
   if(!more)limit=60;
-  const q=$("query").value.trim().toLowerCase(),obj=$("object").value,status=$("status").value;
+  const q=$("query").value.trim().toLowerCase(),obj=$("object").value,status=$("status").value,kind=$("kind").value;
   const matches=data[tab].filter(r=>{
     if(tab==="commands")return [r.name,r.usage,r.summary].join(" ").toLowerCase().includes(q);
-    return (!obj||r.object===obj)&&(!status||(status==="gaps"?!["typed","direct"].includes(r.status):r.status===status))&&
+    return (!obj||r.object===obj)&&(!kind||r.kind===kind)&&(!status||(status==="gaps"?!["typed","direct"].includes(r.status):r.status===status))&&
       [r.object+"."+r.name,r.path,r.command,r.method,r.handler,r.kind,r.namespace,r.direct].join(" ").toLowerCase().includes(q);
   });
   $("count").textContent=matches.length?"Showing "+Math.min(matches.length,limit)+" of "+matches.length+" results":"No matches. Try another search or reset the filters.";
@@ -124,9 +131,9 @@ function render(more=false){
     if(!detail.childNodes.length)detail.textContent="—";
   }
 }
-function reset(){$("query").value=$("status").value=$("object").value="";render()}
+function reset(){$("query").value=$("status").value=$("object").value=$("kind").value="";render()}
 for(const btn of document.querySelectorAll("nav button"))btn.onclick=()=>selectTab(btn.dataset.tab);
-for(const id of ["query","object","status"])$(id).oninput=()=>render();
+for(const id of ["query","object","kind","status"])$(id).oninput=()=>render();
 $("reset").onclick=reset;$("more").onclick=()=>{limit+=100;render(true)};
 $("footer").textContent="Reference snapshot "+data.date+" · ableton-js "+data.client+" · "+data.namespaces.length+" installed namespaces · "+Object.entries(data.patches).map(([k,v])=>k+" "+(v?"present":"missing")).join(" · ");
 selectTab("lom");

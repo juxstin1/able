@@ -208,7 +208,18 @@ function callInEnvelope(object: string, name: string): boolean {
 export function counts(rows: Member[]) {
   const result = { total: rows.length, typed: 0, direct: 0, candidate: 0, bridge: 0, unknown: 0 };
   for (const row of rows) result[row.status]++;
-  return result;
+  const matched = result.typed + result.direct;
+  return { ...result, matched, gaps: result.total - matched };
+}
+
+// Every row belongs to one kind. The Python reference groups children with properties.
+export const memberKinds = ["property", "child", "function"] as const;
+export function coverage(rows: Member[]) {
+  const byKind = memberKinds.map((kind) => ({
+    kind, ...counts(rows.filter((r) => r.kind === kind)),
+  })).filter((group) => group.total > 0);
+  const inspectionReads = rows.filter((r) => r.status === "direct" && r.namespace === "inspect").length;
+  return { ...counts(rows), byKind, inspectionReads };
 }
 
 export function patches({ handlers: h, direct }: Snapshot) {
