@@ -78,6 +78,51 @@ test("inspect reports with class-specific labels, partial failures and only read
   await assert.rejects(report(track + ".device[Empty].sample"), /is empty/);
 });
 
+test("tuning details and Max routing work on top-level and nested devices without setting routes", { timeout: 15000 }, async (t) => {
+  const live = fixture(t);
+  const read = (path: string) => getPath(live, path);
+  const inspect = (path: string) => lookup("inspect")!.run([path], { live: async () => live } as Ctx) as Promise<any>;
+  const top = "track[0].device[Router]";
+  const nested = "track[0].device[Kit].returnChain[0].device[Router]";
+  const tuning = await inspect("song.tuning");
+  assert.deepEqual(tuning.unavailable, {});
+  assert.deepEqual(tuning.values, {
+    name: "Test scale", pseudo_octave_in_cents: 1200, number_of_notes_in_pseudo_octave: 3,
+    lowest_note: { index_in_octave: 0, octave: -2 }, highest_note: { index_in_octave: 2, octave: 8 },
+    reference_pitch: { index_in_octave: 1, octave: 4, frequency: 442 }, note_tunings: [0, 386.31, 701.96],
+  });
+  assert.deepEqual(await read("song.tuning.reference_pitch"), tuning.values.reference_pitch);
+  const bus = await inspect(nested + ".audioInput[1]");
+  const channel = { display_name: "Post FX", layout: 2 };
+  const route = { display_name: "Bass", category: 4 };
+  assert.deepEqual(bus.unavailable, {});
+  assert.deepEqual(bus.values, {
+    routing_type: route, routing_channel: channel, available_routing_channels: [channel],
+    available_routing_types: [route], default_external_routing_channel_is_none: false,
+  });
+  const list = await read(top + ".audio_inputs") as any[];
+  assert.equal(list.length, 2);
+  assert.match(list[0].unavailable.routing_channel, /AttributeError/);
+  assert.deepEqual(list[1].routing_type, route);
+  assert.deepEqual(await read(top + ".audioOutput[0].routing_channel"), channel);
+  assert.deepEqual(await read(nested + ".midi_inputs"), []);
+  assert.equal(await read(top + ".midiOutput[0].routing_type"), null);
+  await assert.rejects(read(top + ".audioInput[Bass]"), /no audioInput/);
+  await assert.rejects(read(nested + ".midiInput[0]"), /no midiInput 0/);
+  await assert.rejects(read(top + ".audioOutput[0].file_path"), /Unsupported inspection property/);
+  for (const path of ["song.tuning.name", "song.tuning_system", top + ".audio_outputs",
+    top + ".audioInput[1].routing_channel", nested + ".midiOutput[0].routing_type"]) {
+    await assert.rejects(setPath(live, path, "1"), /read-only/);
+  }
+});
+
+test("empty tuning systems do not produce invalid IDs", async () => {
+  const live = { sendCommand: async () => null } as unknown as Ableton;
+  assert.equal(await getPath(live, "song.tuning"), null);
+  await assert.rejects(getPath(live, "song.tuning.name"), /no tuning \(empty\)/);
+  await assert.rejects(lookup("inspect")!.run(["song.tuning"], { live: async () => live } as Ctx), /is empty/);
+});
+
 test("read-only rack, sample, groove and take lane paths against the staged bridge", { timeout: 15000 }, async (t) => {
   const live = fixture(t);
   const read = (path: string) => getPath(live, path);

@@ -6,6 +6,7 @@ from .Interface import Interface
 
 # The offline map reads these literals. Child values are (kind, is_list).
 CHILDREN = {
+    "song": {"tuning_system": ("tuning", False)},
     "track": {"take_lanes": ("lane", True)},
     "lane": {"arrangement_clips": ("clip", True)},
     "device": {
@@ -15,6 +16,10 @@ CHILDREN = {
         "visible_drum_pads": ("pad", True),
         "chain_selector": ("param", False),
         "sample": ("sample", False),
+        "audio_inputs": ("deviceIO", True),
+        "audio_outputs": ("deviceIO", True),
+        "midi_inputs": ("deviceIO", True),
+        "midi_outputs": ("deviceIO", True),
         "parameters": ("param", True),
     },
     "pad": {"chains": ("chain", True)},
@@ -32,6 +37,10 @@ FIELDS = {
     "scene": ("name", "tempo", "tempo_enabled", "time_signature_enabled", "time_signature_numerator",
               "time_signature_denominator"),
     "track": ("name", "mute", "solo", "back_to_arranger", "performance_impact"),
+    "tuning": ("name", "pseudo_octave_in_cents", "number_of_notes_in_pseudo_octave",
+               "lowest_note", "highest_note", "reference_pitch", "note_tunings"),
+    "deviceIO": ("routing_type", "routing_channel", "available_routing_types", "available_routing_channels",
+                 "default_external_routing_channel_is_none"),
     "lane": ("name",),
     "pad": ("name", "note", "mute", "solo"),
     "chain": ("name", "color", "color_index", "is_auto_colored", "mute", "solo", "muted_via_solo",
@@ -140,18 +149,33 @@ def routing(value, detail):
     return {"display_name": scalar(value.display_name), detail: scalar(getattr(value, detail))}
 
 
+def pitch(value, reference):
+    # Live.TuningSystem.PitchClassAndOctave and ReferencePitch share the first two fields.
+    names = ("index_in_octave", "octave", "frequency") if reference else ("index_in_octave", "octave")
+    if isinstance(value, (tuple, list)):
+        if len(value) != len(names):
+            raise ValueError("Unexpected tuning pitch length")
+        return dict(zip(names, map(scalar, value)))
+    return {key: scalar(value[key] if isinstance(value, dict) else getattr(value, key)) for key in names}
+
+
 def read_field(obj, prop):
     value = getattr(obj, prop)
     if prop == "warp_markers":
         return [{"beat_time": scalar(m.beat_time), "sample_time": scalar(m.sample_time)} for m in value]
-    if prop in ("input_routing_channel", "input_routing_type"):
+    if prop in ("lowest_note", "highest_note", "reference_pitch"):
+        return pitch(value, prop == "reference_pitch")
+    if prop == "note_tunings" and isinstance(value, dict) and len(value) == 1:
+        value = next(iter(value.values()))
+    if prop in ("input_routing_channel", "input_routing_type", "routing_channel", "routing_type"):
         return routing(value, "layout" if prop.endswith("channel") else "category")
-    if prop in ("available_input_routing_channels", "available_input_routing_types"):
+    if prop in ("available_input_routing_channels", "available_input_routing_types",
+                "available_routing_channels", "available_routing_types"):
         return [routing(item, "layout" if prop.endswith("channels") else "category") for item in value]
     if prop == "type":
         return str(value)
     if prop.endswith(("_list", "_wavetables")) or prop in (
-            "slices", "value_items", "scale_intervals", "macros_mapped", "presets",
+            "slices", "value_items", "scale_intervals", "note_tunings", "macros_mapped", "presets",
             "oscillator_wavetable_categories", "visible_modulation_target_names"):
         if isinstance(value, (str, bytes, dict)):
             raise ValueError("Expected a vector")
@@ -185,7 +209,7 @@ class Inspect(Interface):
         if len(self._reads) > self.LIMIT:
             self._reads.popitem(last=False)
         item = {"id": key}
-        if kind in ("device", "param", "chain", "pad", "lane", "clip"):
+        if kind in ("device", "param", "chain", "pad", "lane", "clip", "tuning"):
             item["name"] = obj.name
         if kind == "pad":
             item.update(note=obj.note, chain_count=len(obj.chains))
@@ -195,6 +219,13 @@ class Inspect(Interface):
             item.update(value=obj.value, is_quantized=obj.is_quantized)
         elif kind == "sample":
             item.update(file_path=obj.file_path, length=obj.length, sample_rate=obj.sample_rate)
+        elif kind == "deviceIO":
+            # An unavailable channel on one bus must not hide the other buses.
+            for field in ("routing_type", "routing_channel"):
+                try:
+                    item[field] = read_field(obj, field)
+                except Exception as exc:
+                    item.setdefault("unavailable", {})[field] = "%s: %s" % (type(exc).__name__, exc)
         elif kind == "clip":
             item.update(start_time=obj.start_time, end_time=obj.end_time,
                         is_audio_clip=obj.is_audio_clip, is_midi_clip=obj.is_midi_clip)

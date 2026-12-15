@@ -110,7 +110,14 @@ def fixture(folder):
     compressor = Obj(name="Comp", class_name="Compressor2", type="audio_effect",
                      available_input_routing_channels=(channel,), input_routing_type=Obj(display_name="Kit", category=1))
     empty = Obj(name="Empty", class_name="OriginalSimpler", type="instrument", sample=None)
-    inner = Obj(name="Layer", devices=[simpler, empty, wave], mixer_device=mixer)
+    route = Obj(display_name="Bass", category=4)
+    bus = Obj(routing_type=route, routing_channel=channel, available_routing_channels=(channel,),
+              available_routing_types=(route,), default_external_routing_channel_is_none=False)
+    unassigned = Obj(routing_type=None, routing_channel=None, available_routing_channels=())
+    max_device = Obj(name="Router", class_name="MaxAudioEffect", type="audio_effect",
+                     audio_inputs=(Obj(routing_type=None), bus), audio_outputs=(bus,),
+                     midi_inputs=(), midi_outputs=(unassigned,))
+    inner = Obj(name="Layer", devices=[simpler, empty, wave, max_device], mixer_device=mixer)
     rack = Obj(name="Layers", class_name="InstrumentGroupDevice", type="instrument", chains=[inner])
     kick = Obj(name="Kick chain", devices=[rack], mixer_device=mixer, in_note=36)
     clap = Obj(name="Clap chain", devices=[empty], mixer_device=mixer)
@@ -120,12 +127,16 @@ def fixture(folder):
               visible_drum_pads=pads[:2], chains=[kick, clap], return_chains=[inner], chain_selector=param)
     clip = Obj(name="Take", start_time=4, end_time=8, is_audio_clip=True, is_midi_clip=False, file_path="Take.wav",
                is_take_lane_clip=True, sample_rate=44100, color=0, color_index=0, muted=False)
-    track = Obj(name="Drums", devices=[kit, simpler, empty, drift, compressor], color=0, color_index=0,
+    track = Obj(name="Drums", devices=[kit, simpler, empty, drift, compressor, max_device], color=0, color_index=0,
                 is_foldable=False, is_grouped=False, performance_impact=0.05, arrangement_clips=[clip],
                 take_lanes=[Obj(name="A", arrangement_clips=[]), Obj(name="B", arrangement_clips=[clip])])
     groove = Obj(name="Swing", base=1, timing_amount=0.6, quantization_amount=0, random_amount=0, velocity_amount=0)
     scene = Obj(name="Intro", color=1, time_signature_enabled=True, time_signature_numerator=3)
-    song = Obj(tracks=[track], scenes=[scene], groove_pool=Obj(grooves=[groove]), scale_intervals=(0, 2, 4, 5, 7, 9, 11))
+    tuning = Obj(name="Test scale", pseudo_octave_in_cents=1200.0, number_of_notes_in_pseudo_octave=3,
+                 lowest_note=(0, -2), highest_note=Obj(index_in_octave=2, octave=8),
+                 reference_pitch=Obj(index_in_octave=1, octave=4, frequency=442.0), note_tunings=(0, 386.31, 701.96))
+    song = Obj(tracks=[track], scenes=[scene], tuning_system=tuning, groove_pool=Obj(grooves=[groove]),
+               scale_intervals=(0, 2, 4, 5, 7, 9, 11))
     host = Obj(song=lambda: song)
     handlers = {name.lower(): handler(name)(host, None) for name in ("Song", "Track", "Device", "Inspect", "Groove")}
 

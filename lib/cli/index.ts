@@ -55,8 +55,9 @@ const GRAMMAR = `Paths (for get / set)
   scene    -> slot[N]          slot -> clip          device -> param[ref]
   mixer    -> volume panning send[N]                      (all params)
   Read-only (inspection patch required)
-  song     -> groove[ref]              track -> lane[ref] -> arr[ref]
+  song     -> groove[ref] tuning       track -> lane[ref] -> arr[ref]
   device   -> chain[ref] returnChain[ref] pad[ref] visiblePad[ref] selector sample
+  Max for Live device -> audioInput[N] audioOutput[N] midiInput[N] midiOutput[N]
   pad      -> chain[ref]               chain -> device[ref] mixer
   chain mixer -> volume panning activator send[N]
   List shallow objects with .drum_pads, .chains, .devices or .take_lanes.

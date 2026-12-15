@@ -1578,6 +1578,9 @@
   },
   "inspection": {
     "children": {
+      "song": {
+        "tuning_system": ["tuning", false]
+      },
       "track": {
         "take_lanes": ["lane", true]
       },
@@ -1591,6 +1594,10 @@
         "visible_drum_pads": ["pad", true],
         "chain_selector": ["param", false],
         "sample": ["sample", false],
+        "audio_inputs": ["deviceIO", true],
+        "audio_outputs": ["deviceIO", true],
+        "midi_inputs": ["deviceIO", true],
+        "midi_outputs": ["deviceIO", true],
         "parameters": ["param", true]
       },
       "pad": {
@@ -1611,6 +1618,8 @@
       "song": ["name", "file_path", "tempo", "start_time", "signature_numerator", "signature_denominator", "scale_mode", "scale_name", "root_note", "scale_intervals", "is_ableton_link_enabled", "is_ableton_link_start_stop_sync_enabled"],
       "scene": ["name", "tempo", "tempo_enabled", "time_signature_enabled", "time_signature_numerator", "time_signature_denominator"],
       "track": ["name", "mute", "solo", "back_to_arranger", "performance_impact"],
+      "tuning": ["name", "pseudo_octave_in_cents", "number_of_notes_in_pseudo_octave", "lowest_note", "highest_note", "reference_pitch", "note_tunings"],
+      "deviceIO": ["routing_type", "routing_channel", "available_routing_types", "available_routing_channels", "default_external_routing_channel_is_none"],
       "lane": ["name"],
       "pad": ["name", "note", "mute", "solo"],
       "chain": ["name", "color", "color_index", "is_auto_colored", "mute", "solo", "muted_via_solo", "has_audio_input", "has_audio_output", "has_midi_input", "has_midi_output", "in_note", "out_note", "choke_group"],

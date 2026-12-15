@@ -34,6 +34,11 @@ The following examples require a running Live instance with the updated AbletonJ
 ```powershell
 bin\able.cmd status
 bin\able.cmd inspect song scale_name scale_intervals
+bin\able.cmd inspect song.tuning
+bin\able.cmd get song.tuning.reference_pitch
+bin\able.cmd get "track[Keys].device[0].audio_inputs"
+bin\able.cmd inspect "track[Keys].device[0].audioInput[0]"
+bin\able.cmd get "track[Keys].device[0].midiOutput[0].available_routing_types"
 bin\able.cmd inspect "scene[0]" tempo tempo_enabled time_signature_numerator time_signature_denominator
 bin\able.cmd inspect "track[Keys].device[Drift]" voice_mode_index mod_matrix_source_1_index
 bin\able.cmd inspect "track[Bass].device[Wavetable]" oscillator_1_wavetable_category oscillator_1_wavetable_index
@@ -58,6 +63,8 @@ bin\able.cmd get "song.groove[0].timing_amount"
 For example, a [Drift](https://docs.cycling74.com/apiref/lom/driftdevice/) report can return `values.voice_mode_index` equal to `0` and the first option's name in `labels.voice_mode_index`. Missing or out-of-range choices give a null label. The same lookup handles [Wavetable](https://docs.cycling74.com/apiref/lom/wavetabledevice/) categories and waveforms. A getter that fails in the current mode appears under `unavailable`. A field outside the profile rejects the request. Use `api DriftDevice.voice_mode_index` offline to see the example command.
 
 - [Racks](https://docs.cycling74.com/apiref/lom/rackdevice/) can nest. Follow `.chain[ref].device[ref]` again as needed. Pads report their MIDI note and chain count. A numeric reference selects a list position unless an exact name matches. Duplicate names require an index.
+- [Tuning](https://docs.cycling74.com/apiref/lom/tuningsystem/) reports the pitch index and octave, reference frequency in Hz and an array of note tunings in cents. `get song.tuning` returns `null` when Live supplies no tuning object. The scale name and intervals are separate song properties.
+- On a [Max for Live device](https://docs.cycling74.com/apiref/lom/maxdevice/), use `audioInput[N]`, `audioOutput[N]`, `midiInput[N]` or `midiOutput[N]` with a zero-based index. Each [bus](https://docs.cycling74.com/apiref/lom/deviceio/) exposes its current and available routing types and channels. A list can be empty and a route can be unassigned. These paths and the tuning paths refuse writes.
 - An unloaded [Simpler](https://docs.cycling74.com/apiref/lom/simplerdevice/#sample) returns `null` for `.sample`. A loaded sample without slices returns `[]` for `.sample.slices`. Slice positions use sample time. Length is in sample frames.
 - Inspection handles expire and are local to the inspection handler. Use the path again to refresh them. `set` rejects paths through a rack child, a sample, a [take lane](https://docs.cycling74.com/apiref/lom/takelane/) or the indexed groove shortcut. The handler’s registered `set_prop` explicitly refuses writes. Existing top-level parameter edits are unchanged.
 - The [groove patch](../remote-script/patch.py) returns the pool as a list. It does not produce a separate GroovePool ID. The [Session envelope patch](../remote-script/patch-automation.py) handles one step at a time through `lib/envelope.ts`. Arrangement automation remains outside this writer.
@@ -66,7 +73,7 @@ For example, a [Drift](https://docs.cycling74.com/apiref/lom/driftdevice/) repor
 
 On 2026-12-14 the installer backed up 26 original Python files, updated AbletonJS.py, Clip.py and Song.py, and added Inspect.py and Groove.py. Device.py and Batch.py remained byte-identical. The integration test runs TypeScript paths through real Python handlers against simulated Live objects in a disposable copy. It checks two populated pads, nested devices, sample data, groove timing, two take lanes and refused writes.
 
-The device report update changed only Inspect.py. Offline tests check all 14 field lists against the Python reference, exercise vector and routing conversion and confirm that missing getters leave other results intact. Removing the client call, installed handler, device profile or object route from the test scan removes the corresponding coverage.
+The device report and tuning updates each changed only Inspect.py. Offline tests check all 14 field lists against the Python reference, exercise vector, pitch and routing conversion and confirm that missing getters leave other results intact. Removing the client call, installed handler, device profile or object route from the test scan removes the corresponding coverage.
 
 The next host check needs a set with two populated Drum Rack pads, a known Simpler file, two take lanes and a pooled groove. Compare pad notes, chain IDs, sample path, slices, lane clips and timing with the open set. Also compare a Drift voice mode and Wavetable oscillator selection to their displayed names. These reads require no playback. Verify the Session writer separately on a disposable MIDI clip by checking the inserted step on the intended parameter.
 
@@ -81,10 +88,10 @@ Reference snapshot from 2026-12-14. The local scan found ableton-js 4.1.0 and 21
 
 | Reference | Total | Typed | Direct | Candidate | Bridge | Unknown |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Live Object Model 12.4.5 | 588 | 271 | 189 | 70 | 56 | 2 |
-| Python Live 12 · 43 modules | 843 | 296 | 201 | 126 | 220 | 0 |
+| Live Object Model 12.4.5 | 588 | 271 | 205 | 70 | 40 | 2 |
+| Python Live 12 · 43 modules | 843 | 296 | 218 | 126 | 203 | 0 |
 
-Of the typed matches in the published model, 23 lack at least one documented operation. 233 members have an example CLI path, including candidates.
+Of the typed matches in the published model, 23 lack at least one documented operation. 249 members have an example CLI path, including candidates.
 
 | Published operation | Typed matches | Documented |
 | --- | ---: | ---: |
@@ -126,7 +133,7 @@ Additional handlers compared with the dependency’s MIDI script
 | [CuePoint](https://docs.cycling74.com/apiref/lom/cuepoint/) | 3 | 3 | 0 | 0 | 0 | 0 |
 | [Device](https://docs.cycling74.com/apiref/lom/device/) | 15 | 8 | 4 | 2 | 1 | 0 |
 | [Device.View](https://docs.cycling74.com/apiref/lom/device_view/) | 1 | 0 | 0 | 0 | 1 | 0 |
-| [DeviceIO](https://docs.cycling74.com/apiref/lom/deviceio/) | 5 | 0 | 0 | 0 | 5 | 0 |
+| [DeviceIO](https://docs.cycling74.com/apiref/lom/deviceio/) | 5 | 0 | 5 | 0 | 0 | 0 |
 | [DeviceParameter](https://docs.cycling74.com/apiref/lom/deviceparameter/) | 15 | 11 | 2 | 1 | 0 | 1 |
 | [DriftDevice](https://docs.cycling74.com/apiref/lom/driftdevice/) | 29 | 0 | 29 | 0 | 0 | 0 |
 | [DrumCellDevice](https://docs.cycling74.com/apiref/lom/drumcelldevice/) | 1 | 0 | 1 | 0 | 0 | 0 |
@@ -138,7 +145,7 @@ Additional handlers compared with the dependency’s MIDI script
 | [GroovePool](https://docs.cycling74.com/apiref/lom/groovepool/) | 1 | 0 | 0 | 0 | 1 | 0 |
 | [HybridReverbDevice](https://docs.cycling74.com/apiref/lom/hybridreverbdevice/) | 8 | 0 | 8 | 0 | 0 | 0 |
 | [LooperDevice](https://docs.cycling74.com/apiref/lom/looperdevice/) | 16 | 0 | 5 | 11 | 0 | 0 |
-| [MaxDevice](https://docs.cycling74.com/apiref/lom/maxdevice/) | 7 | 0 | 0 | 3 | 4 | 0 |
+| [MaxDevice](https://docs.cycling74.com/apiref/lom/maxdevice/) | 7 | 0 | 4 | 3 | 0 | 0 |
 | [MeldDevice](https://docs.cycling74.com/apiref/lom/melddevice/) | 4 | 0 | 4 | 0 | 0 | 0 |
 | [MixerDevice](https://docs.cycling74.com/apiref/lom/mixerdevice/) | 11 | 11 | 0 | 0 | 0 | 0 |
 | [PluginDevice](https://docs.cycling74.com/apiref/lom/plugindevice/) | 3 | 0 | 2 | 0 | 0 | 1 |
@@ -150,13 +157,13 @@ Additional handlers compared with the dependency’s MIDI script
 | [ShifterDevice](https://docs.cycling74.com/apiref/lom/shifterdevice/) | 2 | 0 | 2 | 0 | 0 | 0 |
 | [SimplerDevice](https://docs.cycling74.com/apiref/lom/simplerdevice/) | 19 | 0 | 12 | 7 | 0 | 0 |
 | [SimplerDevice.View](https://docs.cycling74.com/apiref/lom/simplerdevice_view/) | 1 | 0 | 0 | 0 | 1 | 0 |
-| [Song](https://docs.cycling74.com/apiref/lom/song/) | 91 | 73 | 8 | 9 | 1 | 0 |
+| [Song](https://docs.cycling74.com/apiref/lom/song/) | 91 | 73 | 9 | 9 | 0 | 0 |
 | [Song.View](https://docs.cycling74.com/apiref/lom/song_view/) | 11 | 9 | 0 | 0 | 2 | 0 |
 | [SpectralResonatorDevice](https://docs.cycling74.com/apiref/lom/spectralresonatordevice/) | 7 | 0 | 7 | 0 | 0 | 0 |
 | [TakeLane](https://docs.cycling74.com/apiref/lom/takelane/) | 4 | 0 | 2 | 0 | 2 | 0 |
 | [Track](https://docs.cycling74.com/apiref/lom/track/) | 57 | 49 | 3 | 5 | 0 | 0 |
 | [Track.View](https://docs.cycling74.com/apiref/lom/track_view/) | 4 | 4 | 0 | 0 | 0 | 0 |
-| [TuningSystem](https://docs.cycling74.com/apiref/lom/tuningsystem/) | 6 | 0 | 0 | 0 | 6 | 0 |
+| [TuningSystem](https://docs.cycling74.com/apiref/lom/tuningsystem/) | 6 | 0 | 6 | 0 | 0 | 0 |
 | [WavetableDevice](https://docs.cycling74.com/apiref/lom/wavetabledevice/) | 20 | 0 | 15 | 5 | 0 | 0 |
 
 ### Able commands (35)

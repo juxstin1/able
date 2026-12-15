@@ -85,6 +85,7 @@ export const NS = {
   song: "song", track: "track", scene: "scene", slot: "clip_slot", clip: "clip", device: "device",
   param: "device-parameter", mixer: "mixer-device", groove: "groove",
   pad: "inspect", chain: "inspect", chainMixer: "inspect", sample: "inspect", lane: "inspect",
+  tuning: "inspect", deviceIO: "inspect",
 };
 type Kind = keyof typeof NS;
 
@@ -102,6 +103,7 @@ export const CHILDREN: Partial<Record<Kind, Record<string, Child>>> = {
     scene: { kind: "scene", prop: "scenes", list: true },
     master: { kind: "track", prop: "master_track" },
     groove: { kind: "groove", prop: "groove_pool", list: true },
+    tuning: { kind: "tuning", prop: "tuning_system", inspect: true },
   },
   track: {
     device: { kind: "device", prop: "devices", list: true },
@@ -120,6 +122,10 @@ export const CHILDREN: Partial<Record<Kind, Record<string, Child>>> = {
     visiblePad: { kind: "pad", prop: "visible_drum_pads", list: true, inspect: true },
     selector: { kind: "param", prop: "chain_selector", inspect: true },
     sample: { kind: "sample", prop: "sample", inspect: true },
+    audioInput: { kind: "deviceIO", prop: "audio_inputs", list: true, indexOnly: true, inspect: true },
+    audioOutput: { kind: "deviceIO", prop: "audio_outputs", list: true, indexOnly: true, inspect: true },
+    midiInput: { kind: "deviceIO", prop: "midi_inputs", list: true, indexOnly: true, inspect: true },
+    midiOutput: { kind: "deviceIO", prop: "midi_outputs", list: true, indexOnly: true, inspect: true },
   },
   pad: { chain: { kind: "chain", prop: "chains", list: true } },
   chain: {
@@ -180,7 +186,9 @@ export async function resolve(live: Ableton, steps: Step[]): Promise<Resolved> {
       if (!Array.isArray(got)) throw new Error(`${node.kind}.${name} did not return a list. Check the Remote Script installation.`);
       item = pick(got, ref!, (x) => x?.name, name, child.indexOnly).item;
     } else {
-      if (got == null && child.kind === "sample" && i === rest.length - 1) return { node: { kind: "sample", inspect, raw: null } };
+      if (got == null && (child.kind === "sample" || child.kind === "tuning") && i === rest.length - 1) {
+        return { node: { kind: child.kind, inspect, raw: null } };
+      }
       if (got == null) throw new Error(`${node.kind} has no ${name} (empty)`);
     }
     if (!item?.id) throw new Error(`${node.kind}.${name} returned no object ID. Check the Remote Script installation.`);
@@ -192,7 +200,7 @@ export async function resolve(live: Ableton, steps: Step[]): Promise<Resolved> {
 export async function getPath(live: Ableton, src: string): Promise<unknown> {
   const { node, prop } = await resolve(live, parsePath(src));
   if (prop) return call(live, node, prop);
-  if (node.kind === "sample" && node.raw === null) return null;
+  if (node.raw === null) return null;
   if (node.kind === "param") {
     const [min, max, value] = await Promise.all(["min", "max", "value"].map((p) => call(live, node, p)));
     return { name: node.raw.name?.trim(), value, min, max, is_quantized: node.raw.is_quantized };

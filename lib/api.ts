@@ -62,6 +62,7 @@ type Kind = keyof typeof NS;
 const inspectKinds: Record<string, Kind> = {
   Chain: "chain", DrumChain: "chain", ChainMixerDevice: "chainMixer",
   DrumPad: "pad", Sample: "sample", TakeLane: "lane",
+  TuningSystem: "tuning", DeviceIO: "deviceIO",
 };
 const reportKinds: Record<string, Kind> = {
   Song: "song", Scene: "scene", Track: "track", Clip: "clip", Device: "device", DeviceParameter: "param",

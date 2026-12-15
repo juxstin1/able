@@ -15,7 +15,7 @@ export const inspect: Command = {
   usage: "able inspect [object-path] [field ...]",
   help: [
     "Defaults to song. Omit fields to read the object's available settings in one report.",
-    "Also accepts parameters, samples, rack chains, pads and take lanes. See able help paths.",
+    "Also accepts parameters, samples, rack chains, pads, take lanes, song.tuning and Max I/O. See able help paths.",
     "Values retain numeric indices. Labels resolve option names. Unavailable lists individual read errors.",
     'able inspect "track[Keys].device[Drift]" voice_mode_index voice_count_index',
     'able inspect "track[0].device[0].chain[0].device[0]"',

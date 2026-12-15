@@ -79,6 +79,23 @@ test("device members stay on the declaring class and require a real parent route
   for (const r of lom) if (r.path) assert.ok(parsePath(r.path).length);
 });
 
+test("tuning and Max bus fields require working read-only child paths", () => {
+  assert.equal(row("Song.tuning_system").path, "song.tuning");
+  assert.equal(row("TuningSystem.reference_pitch").path, "song.tuning.reference_pitch");
+  assert.equal(row("MaxDevice.midi_outputs").path, "song.track[0].device[0].midiOutput[0]");
+  assert.equal(row("DeviceIO.routing_type").path, "song.track[0].device[0].audioInput[0].routing_type");
+  assert.equal(row("DeviceIO.available_routing_types", py).handler, "get_prop");
+  const altered = structuredClone(scan);
+  const children = altered.inspection.children!;
+  delete children.song.tuning_system;
+  for (const name of ["audio_inputs", "audio_outputs", "midi_inputs", "midi_outputs"]) delete children.device[name];
+  const rows = members(altered, "lom");
+  for (const key of ["Song.tuning_system", "TuningSystem.name", "MaxDevice.audio_outputs", "DeviceIO.routing_channel"]) {
+    assert.equal(row(key, rows).status, "bridge");
+    assert.equal(row(key, rows).path, undefined);
+  }
+});
+
 test("reports require the exact profile, a reachable object and both ends of the describe command", () => {
   const key = "DriftDevice.voice_mode_index";
   const voice = row(key);
