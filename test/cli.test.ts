@@ -354,6 +354,24 @@ test("new-track: creates once, then finds it; a bad --load fails before any trac
   await assert.rejects(run(live, ["load", "sounds:Bass/x.adv"]), /able load/);
 });
 
+test("new-track retries a failed load on the empty track and load appends to the requested track", async () => {
+  const live = new FakeLive({ tracks: [new FakeTrack("Drums")] });
+  const create = ["new-track", "Keys", "--load", "instruments:Analog"];
+  await assert.rejects(run(live, create), /browser path not found/);
+  assert.equal(live.tracks.length, 2);
+  live.browserItems.instruments.push("Analog");
+  assert.deepEqual(await run(live, create), {
+    track: "Keys", index: 1, type: "midi", created: false, loaded: "Analog", devices: ["Analog"],
+  });
+  live.browserItems.audio_effects = ["Delay"];
+  assert.deepEqual(await run(live, ["load", "audio_effects:Delay", "--track", "1"]), {
+    track: "Keys", loaded: "Delay", devices: ["Analog", "Delay"],
+  });
+  assert.deepEqual(live.loaded, ["Keys <- Analog", "Keys <- Delay"]);
+  assert.deepEqual(live.tracks[0].devices, []);
+  assert.deepEqual(live.calls, ["createMidiTrack"]);
+});
+
 test("new-track: an existing track of the other kind is an error, not a silent wrong answer", async () => {
   const live = new FakeLive({ tracks: [new FakeTrack("Keys"), new FakeTrack("Vox", [], 0, false)] });
   await assert.rejects(run(live, ["new-track", "Keys", "--audio"]), /track "Keys" exists and is MIDI/);
