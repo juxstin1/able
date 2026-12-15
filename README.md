@@ -32,17 +32,24 @@ Copy `node_modules/ableton-js/midi-script` into
 `Documents/Ableton/User Library/Remote Scripts/AbletonJS`, then turn it on in Live: Preferences >
 Link, Tempo & MIDI > enable **AbletonJS**.
 
-Two optional upgrades, both safe to run (they back up what's installed first):
+For rack, Simpler and take lane inspection, groove access and Session clip envelopes, run
+the installer with Live closed. The first command checks a disposable copy. The second
+backs up the original Python files in `out/AbletonJS-before-<timestamp>` and applies the changes.
 
 ```
-python remote-script/patch.py              # lets scripts read/write your grooves
-python remote-script/patch-automation.py   # lets scripts write real automation into a clip
+python remote-script/install-inspection.py
+python remote-script/install-inspection.py --apply
+npm.cmd run map:api
 ```
 
-After either one, flip AbletonJS off and back on in Live's settings - or just restart Live.
-A soft toggle alone won't always pick up the change.
+The next launch of Live loads the updated script. The installer preserves existing batch
+and sidechain handlers. See [inspection examples](docs/api-map.md#inspect-a-set) for the read-only paths.
 
 ## Try it
+
+For the [Live API map](docs/api-map.md), run `bin\able.cmd api` or `bin\able.cmd api Track --gaps`.
+Both work with Live closed. `npm.cmd run map:api` rebuilds the searchable `out/able-api.html`
+from the installed client, Remote Script and pinned references.
 
 ```
 node_modules/.bin/tsx scripts/live-tracks.ts                     # is Live even listening
@@ -85,8 +92,8 @@ touches Arrangement.
   years-old, still-open complaint on Ableton's own forum, not something we can code around. The
   only real workaround: move the knob live while Arrangement is recording, so Live captures it
   the normal way, same as if you'd done it by hand.
-- Baked-in automation (`lib/envelope.ts`) only works in Session, never Arrangement. Might not
-  even work at all - it's untested. Try it and see.
+- The step writer in `lib/envelope.ts` targets Session clips. The offline bridge test covers
+  envelope creation, insertion and clearing. Verify the stored points in a disposable Live set.
 - Don't ask Live "how many scenes exist" right after adding one and loop until the number looks
   right - Live's a beat slower than the reply, and that loop can spam real scenes into a real
   set. Found that out the hard way.

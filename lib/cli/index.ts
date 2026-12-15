@@ -1,5 +1,6 @@
 // Command registry for the `able` CLI. Argument parsing lives in each command, inside the daemon.
 import { parseArgs } from "./args.js";
+import { api } from "./api.js";
 import { status, track, params, clips } from "./inspect.js";
 import { get, set, tune, raw } from "./edit.js";
 import { newTrack, load } from "./tracks.js";
@@ -53,6 +54,17 @@ const GRAMMAR = `Paths (for get / set)
   track    -> device[ref] slot[N] arr[ref] mixer          (arr = Arrangement clip)
   scene    -> slot[N]          slot -> clip          device -> param[ref]
   mixer    -> volume panning send[N]                      (all params)
+  Read-only (inspection patch required)
+  song     -> groove[ref]              track -> lane[ref] -> arr[ref]
+  device   -> chain[ref] returnChain[ref] pad[ref] visiblePad[ref] selector sample
+  pad      -> chain[ref]               chain -> device[ref] mixer
+  chain mixer -> volume panning activator send[N]
+  List shallow objects with .drum_pads, .chains, .devices or .take_lanes.
+  A pad index is its position in the list. Check .note for its MIDI note.
+  Examples
+    track[0].device[0].pad[Kick].chain[0].device[0].sample.file_path
+    track[0].device[0].chain[0].mixer.volume.value
+    track[0].device[0].sample.slices      track[0].lane[0].arr[0].name
   Any LAST step that is not a child is a property:
     song.tempo   track[Bass].mute   scene[2].name   track[Bass].slot[3].clip.name
     track[0].device[Operator].param[Filter Freq].value   master.device[Limiter].param[Gain].value
@@ -61,9 +73,9 @@ const GRAMMAR = `Paths (for get / set)
   set: param .value accepts "40%" = 40% of min..max. Other values are JSON (1, true, "x") or bare text; .name is always text.
 Numbers: paths and --slot are 0-based. fire / --scene / --bar are 1-based, as in scripts/.`;
 
-const COMMANDS: Record<string, Command> = {
+export const COMMANDS: Record<string, Command> = {
   status, track, params, find, tags, get, set, tune, "new-track": newTrack, load, notes, gen, clips, fire, play, stop, tempo, levels, batch: batchCmd, raw, clear: clearCmd, mute: muteCmd, log: logCmd,
-  arrange, verdict, liked, harmony, loop, audition, melodies, patch, patches,
+  arrange, verdict, liked, harmony, loop, audition, melodies, patch, patches, api,
   help: {
     summary: "this list; `able help <command>`; `able help paths`",
     usage: "able help [command|paths]",

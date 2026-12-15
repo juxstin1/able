@@ -1,0 +1,153 @@
+# Able API map
+
+See [coverage by class](#coverage-by-class) for totals, missing bindings and the installed patch check. On 2026-12-14 the installed Live executable reported 12.4.17. The published model covers 12.4.5. This is a static comparison. Host behavior remains unverified.
+
+Use `bin\able.cmd api` with Live closed. The command reads [a saved scan](../lib/api-snapshot.json). It never connects to Live. For a searchable browser view, run `npm.cmd run map:api` and open `out/able-api.html`. The same build writes the full member list to `out/able-api.json`.
+
+```powershell
+bin\able.cmd api Track.create_take_lane
+bin\able.cmd api RackDevice --gaps
+bin\able.cmd api --classes
+bin\able.cmd api Envelope --python
+```
+
+## What the numbers measure
+
+The main comparison uses [Cycling ’74’s Live Object Model](https://docs.cycling74.com/apiref/lom/). Each named child, property or function counts once on its declaring class. The root alias `this_device` has no members. Members shared by all devices appear under Device. A parameter like Operator’s filter cutoff is an instance of DeviceParameter, so a thousand synth knobs do not add a thousand methods.
+
+The second comparison uses [Julien Bayle’s Live 12 Python runtime reference](https://midiremotescripts.structure-void.com/). Able uses a Python Remote Script. Its interface overlaps with the Max for Live model and includes additional operations such as [clip envelope editing](https://midiremotescripts.structure-void.com/reference/live12/Live.Clip.runtime/) and browser functions. Python counts include public properties, functions and module functions. They exclude enums, private names, inherited duplicates, nested type constructors and listener helpers. Nested View classes lack separate Python listings. Listener names are recorded as metadata. The reference does not specify setter permissions or an exact Live patch version. Keep the two totals separate.
+
+| Label | Evidence |
+| --- | --- |
+| Typed | The installed client declares at least one matching get, set or observe operation, or implements a declared method with a matching wire command. This includes version getters dispatched by the installed script and methods Able has yet to use. Some bindings are partial. |
+| Direct | Able sends a named operation or uses an installed custom handler for this member. Inspection exposes reads only, even when Live also documents writes or listeners. |
+| Candidate | The object has a route and a matching Python name or handler. Test argument types, return conversion and host restrictions before relying on it. |
+| Bridge | The scan found no object route, no child ID conversion or an operation outside the inspection handler’s read-only list. |
+| Unknown | Object route found, member unresolved in the Python reference. |
+
+The categories are exclusive. `--gaps` returns the last three. A typed match only establishes a name and access mode. `Song.View.selected_chain`, for example, is declared but lacks a child ID converter. Path examples follow [the resolver](../lib/cli/path.ts) with zero-based example indices. They describe valid syntax. The set must contain a matching object. Device-specific properties require the right device. A path into a list and a subscription to that list are different operations. CLI paths, typed bindings and named commands overlap.
+
+## Inspect a set
+
+The following examples require a running Live instance with the updated AbletonJS control surface. `status` lists the track and device names. Substitute the actual names or zero-based indices. Use quotes around paths in PowerShell.
+
+```powershell
+bin\able.cmd status
+bin\able.cmd get "track[Drums].device[0].drum_pads"
+bin\able.cmd get "track[Drums].device[0].pad[Kick].chains"
+bin\able.cmd get "track[Drums].device[0].pad[Kick].chain[0].devices"
+bin\able.cmd get "track[Drums].device[0].pad[Kick].chain[0].device[0].sample.file_path"
+bin\able.cmd get "track[Drums].device[0].chain[0].mixer.volume.value"
+bin\able.cmd get "track[Keys].device[0].chain[0].device[0].param[Gain]"
+bin\able.cmd get "track[Chops].device[0].sample.slices"
+bin\able.cmd get "track[Chops].device[0].sample.warp_markers"
+bin\able.cmd get "track[Vocal].take_lanes"
+bin\able.cmd get "track[Vocal].lane[1].arrangement_clips"
+bin\able.cmd get "song.groove_pool"
+bin\able.cmd get "song.groove[0].timing_amount"
+```
+
+- [Racks](https://docs.cycling74.com/apiref/lom/rackdevice/) can nest. Follow `.chain[ref].device[ref]` again as needed. Pads report their MIDI note and chain count. A numeric reference selects a list position unless an exact name matches. Duplicate names require an index.
+- An unloaded [Simpler](https://docs.cycling74.com/apiref/lom/simplerdevice/#sample) returns `null` for `.sample`. A loaded sample without slices returns `[]` for `.sample.slices`. Slice positions use sample time. Length is in sample frames.
+- Inspection handles expire and are local to the inspection handler. Use the path again to refresh them. `set` rejects paths through a rack child, a sample, a [take lane](https://docs.cycling74.com/apiref/lom/takelane/) or the indexed groove shortcut. The handler’s registered `set_prop` explicitly refuses writes. Existing top-level parameter edits are unchanged.
+- The [groove patch](../remote-script/patch.py) returns the pool as a list. It does not produce a separate GroovePool ID. The [Session envelope patch](../remote-script/patch-automation.py) handles one step at a time through `lib/envelope.ts`. Arrangement automation remains outside this writer.
+
+## Verification
+
+On 2026-12-14 the installer backed up 26 original Python files, updated AbletonJS.py, Clip.py and Song.py, and added Inspect.py and Groove.py. Device.py and Batch.py remained byte-identical. The integration test runs TypeScript paths through real Python handlers against simulated Live objects in a disposable copy. It checks two populated pads, nested devices, sample data, groove timing, two take lanes and refused writes.
+
+The next host check needs a set with two populated Drum Rack pads, a known Simpler file, two take lanes and a pooled groove. Compare pad notes, chain IDs, sample path, slices, lane clips and timing with the open set. These reads require no playback. Verify the Session writer separately on a disposable MIDI clip by checking the inserted step on the intended parameter.
+
+## Rebuild
+
+`npm.cmd run map:api` reads the pinned references, local `node_modules/ableton-js`, the default User Library’s AbletonJS Python files, the command registry and the path grammar. It only writes repository files. To use a copied script folder, run `python scripts/api_snapshot.py --remote PATH` followed by `node --import tsx scripts/api-map.ts`. Use `python scripts/api_snapshot.py --refresh` to replace the public reference data from the web, then rebuild. The reference snapshot contains API identifiers and access flags, with no documentation prose or Live set data.
+
+<!-- generated -->
+## Coverage by class
+
+Reference snapshot from 2026-12-14. The local scan found ableton-js 4.1.0 and 21 registered Python namespaces.
+
+| Reference | Total | Typed | Direct | Candidate | Bridge | Unknown |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Live Object Model 12.4.5 | 588 | 271 | 57 | 194 | 64 | 2 |
+| Python Live 12 · 43 modules | 843 | 296 | 60 | 259 | 228 | 0 |
+
+Of the typed matches in the published model, 23 lack at least one documented operation. 349 members have an example CLI path, including candidates.
+
+| Published operation | Typed matches | Documented |
+| --- | ---: | ---: |
+| get | 194 | 422 |
+| set | 76 | 209 |
+| observe | 115 | 313 |
+| call | 71 | 163 |
+
+### Installed script checks
+
+- inspection handlers present
+- batch handlers present
+- groove handlers present
+- sessionEnvelope handlers present
+- sidechain handlers present
+
+Additional handlers compared with the dependency’s MIDI script
+
+- `batch` — `run`
+- `clip` — `clear_envelope_for_param`, `get_groove`, `insert_envelope_step`, `set_groove`
+- `device` — `get_sidechain_routing`, `restore_sidechain_routing`, `set_sidechain_routing`
+- `inspect` — `get_prop`, `set_prop`
+- `song` — `get_groove_pool`
+
+### Live Object Model
+
+| Reference | Total | Typed | Direct | Candidate | Bridge | Unknown |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Application](https://docs.cycling74.com/apiref/lom/application/) | 13 | 8 | 0 | 4 | 1 | 0 |
+| [Application.View](https://docs.cycling74.com/apiref/lom/application_view/) | 10 | 10 | 0 | 0 | 0 | 0 |
+| [Chain](https://docs.cycling74.com/apiref/lom/chain/) | 15 | 0 | 13 | 0 | 2 | 0 |
+| [ChainMixerDevice](https://docs.cycling74.com/apiref/lom/chainmixerdevice/) | 4 | 0 | 4 | 0 | 0 | 0 |
+| [Clip](https://docs.cycling74.com/apiref/lom/clip/) | 77 | 59 | 1 | 16 | 1 | 0 |
+| [Clip.View](https://docs.cycling74.com/apiref/lom/clip_view/) | 6 | 0 | 0 | 0 | 6 | 0 |
+| [ClipSlot](https://docs.cycling74.com/apiref/lom/clipslot/) | 19 | 18 | 0 | 1 | 0 | 0 |
+| [CompressorDevice](https://docs.cycling74.com/apiref/lom/compressordevice/) | 4 | 0 | 0 | 4 | 0 | 0 |
+| [ControlSurface](https://docs.cycling74.com/apiref/lom/controlsurface/) | 10 | 0 | 0 | 0 | 10 | 0 |
+| [CuePoint](https://docs.cycling74.com/apiref/lom/cuepoint/) | 3 | 3 | 0 | 0 | 0 | 0 |
+| [Device](https://docs.cycling74.com/apiref/lom/device/) | 15 | 8 | 0 | 6 | 1 | 0 |
+| [Device.View](https://docs.cycling74.com/apiref/lom/device_view/) | 1 | 0 | 0 | 0 | 1 | 0 |
+| [DeviceIO](https://docs.cycling74.com/apiref/lom/deviceio/) | 5 | 0 | 0 | 0 | 5 | 0 |
+| [DeviceParameter](https://docs.cycling74.com/apiref/lom/deviceparameter/) | 15 | 11 | 1 | 2 | 0 | 1 |
+| [DriftDevice](https://docs.cycling74.com/apiref/lom/driftdevice/) | 29 | 0 | 0 | 29 | 0 | 0 |
+| [DrumCellDevice](https://docs.cycling74.com/apiref/lom/drumcelldevice/) | 1 | 0 | 0 | 1 | 0 | 0 |
+| [DrumChain](https://docs.cycling74.com/apiref/lom/drumchain/) | 3 | 0 | 3 | 0 | 0 | 0 |
+| [DrumPad](https://docs.cycling74.com/apiref/lom/drumpad/) | 6 | 0 | 5 | 0 | 1 | 0 |
+| [Eq8Device](https://docs.cycling74.com/apiref/lom/eq8device/) | 3 | 0 | 0 | 3 | 0 | 0 |
+| [Eq8Device.View](https://docs.cycling74.com/apiref/lom/eq8device_view/) | 1 | 0 | 0 | 0 | 1 | 0 |
+| [Groove](https://docs.cycling74.com/apiref/lom/groove/) | 6 | 0 | 6 | 0 | 0 | 0 |
+| [GroovePool](https://docs.cycling74.com/apiref/lom/groovepool/) | 1 | 0 | 0 | 0 | 1 | 0 |
+| [HybridReverbDevice](https://docs.cycling74.com/apiref/lom/hybridreverbdevice/) | 8 | 0 | 0 | 8 | 0 | 0 |
+| [LooperDevice](https://docs.cycling74.com/apiref/lom/looperdevice/) | 16 | 0 | 0 | 16 | 0 | 0 |
+| [MaxDevice](https://docs.cycling74.com/apiref/lom/maxdevice/) | 7 | 0 | 0 | 3 | 4 | 0 |
+| [MeldDevice](https://docs.cycling74.com/apiref/lom/melddevice/) | 4 | 0 | 0 | 4 | 0 | 0 |
+| [MixerDevice](https://docs.cycling74.com/apiref/lom/mixerdevice/) | 11 | 11 | 0 | 0 | 0 | 0 |
+| [PluginDevice](https://docs.cycling74.com/apiref/lom/plugindevice/) | 3 | 0 | 0 | 2 | 0 | 1 |
+| [RackDevice](https://docs.cycling74.com/apiref/lom/rackdevice/) | 21 | 0 | 5 | 16 | 0 | 0 |
+| [RackDevice.View](https://docs.cycling74.com/apiref/lom/rackdevice_view/) | 4 | 0 | 0 | 0 | 4 | 0 |
+| [RoarDevice](https://docs.cycling74.com/apiref/lom/roardevice/) | 3 | 0 | 0 | 3 | 0 | 0 |
+| [Sample](https://docs.cycling74.com/apiref/lom/sample/) | 28 | 0 | 14 | 0 | 14 | 0 |
+| [Scene](https://docs.cycling74.com/apiref/lom/scene/) | 14 | 8 | 0 | 6 | 0 | 0 |
+| [ShifterDevice](https://docs.cycling74.com/apiref/lom/shifterdevice/) | 2 | 0 | 0 | 2 | 0 | 0 |
+| [SimplerDevice](https://docs.cycling74.com/apiref/lom/simplerdevice/) | 19 | 0 | 1 | 18 | 0 | 0 |
+| [SimplerDevice.View](https://docs.cycling74.com/apiref/lom/simplerdevice_view/) | 1 | 0 | 0 | 0 | 1 | 0 |
+| [Song](https://docs.cycling74.com/apiref/lom/song/) | 91 | 73 | 1 | 16 | 1 | 0 |
+| [Song.View](https://docs.cycling74.com/apiref/lom/song_view/) | 11 | 9 | 0 | 0 | 2 | 0 |
+| [SpectralResonatorDevice](https://docs.cycling74.com/apiref/lom/spectralresonatordevice/) | 7 | 0 | 0 | 7 | 0 | 0 |
+| [TakeLane](https://docs.cycling74.com/apiref/lom/takelane/) | 4 | 0 | 2 | 0 | 2 | 0 |
+| [Track](https://docs.cycling74.com/apiref/lom/track/) | 57 | 49 | 1 | 7 | 0 | 0 |
+| [Track.View](https://docs.cycling74.com/apiref/lom/track_view/) | 4 | 4 | 0 | 0 | 0 | 0 |
+| [TuningSystem](https://docs.cycling74.com/apiref/lom/tuningsystem/) | 6 | 0 | 0 | 0 | 6 | 0 |
+| [WavetableDevice](https://docs.cycling74.com/apiref/lom/wavetabledevice/) | 20 | 0 | 0 | 20 | 0 | 0 |
+
+### Able commands (34)
+
+The registry includes offline helpers and help itself. The client handles daemon management separately. The browser map includes command usage.
+
+`status` · `track` · `params` · `find` · `tags` · `get` · `set` · `tune` · `new-track` · `load` · `notes` · `gen` · `clips` · `fire` · `play` · `stop` · `tempo` · `levels` · `batch` · `raw` · `clear` · `mute` · `log` · `arrange` · `verdict` · `liked` · `harmony` · `loop` · `audition` · `melodies` · `patch` · `patches` · `api` · `help`

@@ -142,6 +142,13 @@ test("first call starts the daemon; no args means help", async () => {
   assert.match(offC.log(), /listening on /);
 });
 
+test("api can look up Live members through an offline daemon", async () => {
+  const r = await offC.able(["api", "Track.create_midi_clip"]);
+  assert.equal(r.code, 0, r.err);
+  assert.equal(r.json.members[0].method, "createMidiClip");
+  assert.equal(r.json.total, 1);
+});
+
 test("gen runs with no Live at all and prints JSON", async () => {
   const r = await offC.able(["gen", "house", "bass", "--bars", "1", "--root", "G1"]);
   assert.equal(r.code, 0, r.err);

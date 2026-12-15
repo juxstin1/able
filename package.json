@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "tsx": "tsx",
+    "map:api": "python scripts/api_snapshot.py && tsx scripts/api-map.ts",
     "test": "node --import tsx --test \"test/**/*.test.ts\""
   },
   "keywords": [],

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Able · Live API map</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f5f2;color:#202a2e;font:15px/1.5 system-ui,sans-serif;margin:0}
+main{max-width:1240px;margin:auto;padding:32px 4% 60px}
+header,nav,.filters,.numbers,.bar,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #cfd6d6;padding-bottom:18px}
+b.brand{font-size:21px;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}
+.brand i{display:block;width:28px;height:22px;background:repeating-linear-gradient(90deg,#056f5e 0 4px,transparent 4px 6px);transform:skew(-12deg)}
+small,.muted{color:#556469;font-size:13px}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.4px;line-height:1.15;margin:28px 0 8px}
+p{margin:6px 0 16px}nav{gap:5px}button,input,select{font:inherit;color:inherit;background:white;padding:9px 14px;border:1px solid #c7d0cf;border-radius:6px}
+button,select{cursor:pointer}button:hover,select:hover{border-color:#095d53}button[aria-pressed=true]{color:white;background:#1e3437;border-color:#1e3437}
+button{font-size:14px;font-weight:550}.numbers{margin-top:26px;justify-content:space-between}.numbers strong{font-size:26px;letter-spacing:-1px}
+.bar{gap:0;flex-wrap:nowrap;border-radius:5px;overflow:hidden;height:12px;background:#dfe4e3;margin:10px 0 14px}
+.bar span{height:100%}.legend{gap:8px 24px;margin-bottom:25px;font-size:14px}
+.dot{display:inline-block;height:10px;width:10px;background:var(--tone);border-radius:2px;margin-right:7px}
+.filters{margin:20px 0 12px}.filters input{flex:1;min-width:180px}select{max-width:100%}#count{margin:12px 0}
+section{background:white;border:1px solid #d6dcda;border-radius:9px;overflow:auto}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:13px 16px;border-bottom:1px solid #e4e9e8;vertical-align:top}
+th{font-size:12px;color:#536265;background:#e9eeeb;letter-spacing:.04em;text-transform:uppercase}
+td:first-child{width:32%}td:last-child{width:34%}tr:hover td{background:#f8faf9}td small{display:block;margin-top:4px}td a{color:#154d50;font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}code,td a{font:13px/1.5 Consolas,monospace;overflow-wrap:anywhere}td a{font-weight:700}td code{display:block;white-space:pre-wrap}
+details{margin-top:14px;font-size:14px;color:#425257}summary{cursor:pointer;font-weight:600}summary:hover{color:#046458}
+#more{display:block;margin:18px auto}footer{font-size:13px;color:#59696d;margin-top:24px}a{color:#175755}[hidden]{display:none!important}
+@media(max-width:720px){main{padding:16px}nav button{padding:8px 10px}.filters>*{flex:1 1 42%}.filters input{flex-basis:100%}table,tbody,tr,td{display:block}thead{display:none}tr{padding:10px;border-bottom:1px solid #dde3e2}td,td:first-child,td:last-child{border:none;padding:4px;width:auto}}
+</style>
+<main>
+  <header><b class="brand"><i></i>Able</b><nav aria-label="Reference">
+    <button data-tab="lom">Live Object Model</button><button data-tab="python">Python</button><button data-tab="commands">Able commands</button>
+  </nav></header>
+  <h1>Live API map</h1>
+  <p id="description" class="muted"></p>
+  <div id="overview">
+    <div class="numbers"><div id="headline"></div><small>Static matches · No host tests</small></div>
+    <div class="bar" id="bar"></div><div class="legend" id="legend"></div>
+    <details><summary>How to read the results</summary>
+      <p>Typed means one or more operations have an explicit client binding. Direct includes custom handlers and named operations. Candidates still need checks in Live. Bridge gaps lack a route, child IDs or a permitted operation. Unknown names need independent confirmation.</p>
+      <p>The member column lists published access. Inspection paths only read data, including when Live documents write access.</p>
+      <p>Paths show the resolver’s grammar. Device-specific paths require a matching device at the example index. The Python reference lists listener names but does not specify write permissions. The references overlap. Count each separately.</p>
+    </details>
+  </div>
+  <div class="filters">
+    <input type="search" id="query" aria-label="Search" placeholder="Search members, paths or methods" autocomplete="off">
+    <select id="object" aria-label="Object class"></select>
+    <select id="status" aria-label="Binding status"><option value="">All statuses</option><option value="gaps">All gaps</option></select>
+    <button id="reset">Reset</button>
+  </div>
+  <div id="count" class="muted" aria-live="polite"></div>
+  <section><table><thead id="head"></thead><tbody id="body"></tbody></table></section>
+  <button id="more">Show more</button>
+  <footer id="footer"></footer>
+</main>
+<script>
+const data=/*DATA*/;
+const statuses={typed:["Typed","#097669"],direct:["Direct","#20455d"],candidate:["Candidate","#6489b9"],bridge:["Bridge gap","#db8738"],unknown:["Unknown","#9c698f"]};
+const $=id=>document.getElementById(id);
+function el(tag,text,parent){
+  const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
+}
+function label(parent,status,count=""){
+  const span=el("span","",parent);
+  el("i","",span).className="dot";span.style.setProperty("--tone",statuses[status][1]);
+  span.append(statuses[status][0]+count);
+}
+for(const [k,[v]] of Object.entries(statuses))$("status").add(new Option(v,k));
+let tab="lom",limit=60;
+function selectTab(next){
+  tab=next;
+  const commands=tab==="commands",rows=data[tab];
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
+  $("description").textContent=commands?"Command registry · Usage only. This page cannot run commands.":
+    tab==="lom"?"Cycling ’74 · Live "+data.version+" · Children, properties and functions":
+    "Live 12 · Python runtime reference by Julien Bayle · Public properties and functions";
+  $("overview").hidden=$("object").hidden=$("status").hidden=commands;
+  $("object").replaceChildren(new Option("All classes",""));
+  $("query").placeholder=commands?"Search commands and usage":"Search members, paths or methods";
+  if(!commands){
+    const totals=Object.fromEntries(Object.keys(statuses).map(k=>[k,rows.filter(r=>r.status===k).length]));
+    const n=totals.typed+totals.direct;
+    $("headline").replaceChildren();
+    el("strong",n+" / "+rows.length,$("headline"));
+    $("headline").append("   explicit matches · "+(100*n/rows.length).toFixed(1)+"%");
+    $("legend").replaceChildren();$("bar").replaceChildren();
+    for(const [k,num] of Object.entries(totals)){
+      if(!num)continue;
+      const segment=el("span","",$("bar"));segment.style.flex=num;segment.style.background=statuses[k][1];
+      label($("legend"),k,"  "+num);
+    }
+    for(const name of [...new Set(rows.map(r=>r.object))].sort())$("object").add(new Option(name,name));
+  }
+  $("head").replaceChildren();
+  const tr=el("tr","",$("head"));
+  for(const col of commands?["Command","Purpose","Usage"]:["Member","Status","Client binding","CLI path or detail"])el("th",col,tr);
+  reset();
+}
+function render(more=false){
+  if(!more)limit=60;
+  const q=$("query").value.trim().toLowerCase(),obj=$("object").value,status=$("status").value;
+  const matches=data[tab].filter(r=>{
+    if(tab==="commands")return [r.name,r.usage,r.summary].join(" ").toLowerCase().includes(q);
+    return (!obj||r.object===obj)&&(!status||(status==="gaps"?!["typed","direct"].includes(r.status):r.status===status))&&
+      [r.object+"."+r.name,r.path,r.method,r.handler,r.kind,r.namespace,r.direct].join(" ").toLowerCase().includes(q);
+  });
+  $("count").textContent=matches.length?"Showing "+Math.min(matches.length,limit)+" of "+matches.length+" results":"No matches. Try another search or reset the filters.";
+  $("more").hidden=matches.length<=limit;
+  $("body").replaceChildren();
+  for(const r of matches.slice(0,limit)){
+    const row=el("tr","",$("body")),cell=()=>el("td","",row);
+    if(tab==="commands"){el("b",r.name,cell());cell().textContent=r.summary;el("code",r.usage,cell());continue}
+    const member=cell(),link=el("a",r.object+"."+r.name,member);
+    link.href=r.url;link.target="_blank";link.rel="noopener noreferrer";
+    el("small",[r.kind,r.type,r.access.join(" / ")].filter(Boolean).join(" · "),member);
+    label(cell(),r.status);
+    const binding=cell();
+    el("code",r.getter?'get("'+r.getter+'")':r.method?r.method+"()":r.typed.join(" / ")||r.direct||"—",binding);
+    if(r.namespace)el("small",r.namespace+(r.handler?" · "+r.handler:""),binding);
+    const detail=cell();
+    if(r.path)el("code",r.path,detail);
+    if(r.note)el("small",r.note,detail);
+    if(!detail.childNodes.length)detail.textContent="—";
+  }
+}
+function reset(){$("query").value=$("status").value=$("object").value="";render()}
+for(const btn of document.querySelectorAll("nav button"))btn.onclick=()=>selectTab(btn.dataset.tab);
+for(const id of ["query","object","status"])$(id).oninput=()=>render();
+$("reset").onclick=reset;$("more").onclick=()=>{limit+=100;render(true)};
+$("footer").textContent="Reference snapshot "+data.date+" · ableton-js "+data.client+" · "+data.namespaces.length+" installed namespaces · "+Object.entries(data.patches).map(([k,v])=>k+" "+(v?"present":"missing")).join(" · ");
+selectTab("lom");
+</script>
+</html>
